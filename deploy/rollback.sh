@@ -7,7 +7,7 @@
 # it is always the same version as the deploy logic that produced the releases.
 #
 #   loomiui-rollback            flip to the previous release
-#   loomiui-rollback <sha>      flip to that release (any unique prefix works)
+#   loomiui-rollback <sha>      flip to that release (<sha>-<version>; any unique prefix works)
 #   loomiui-rollback --list     show releases, newest first, marking the live one
 #
 # Override the target site with LOOMIUI_SITE=/var/www/html/other.com.
