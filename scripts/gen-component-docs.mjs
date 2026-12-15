@@ -13,7 +13,7 @@
 //
 //   node scripts/gen-component-docs.mjs
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 import {
   COMPONENT_NAMES,
@@ -24,6 +24,121 @@ import {
 
 const PACKAGES = resolve(import.meta.dirname, "../../components/packages");
 const DOCS = resolve(import.meta.dirname, "../src/content/docs/components");
+const PUBLIC = resolve(import.meta.dirname, "../public");
+
+// Components the site chrome already loads on every page (src/components/Head.astro and
+// Header.astro). A preview that uses one of these needs no extra import.
+const LOADED_BY_SITE = new Set(["alert", "button", "card", "icon", "tab", "dropmenu"]);
+
+// Which package defines which custom element tag, read from each package's
+// @customElement("loomi-...") decorators. Package tags don't always follow the package
+// name (`tab` defines <loomi-tabs>, `card` defines <loomi-card-header>, ...), so the
+// source is the only reliable map.
+function buildTagOwners() {
+  const owners = new Map();
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(resolve(dir, e.name)) : [resolve(dir, e.name)],
+    );
+  for (const name of COMPONENT_NAMES) {
+    const src = resolve(PACKAGES, name, "src");
+    if (!existsSync(src)) continue;
+    for (const file of walk(src)) {
+      if (!file.endsWith(".ts")) continue;
+      for (const m of readFileSync(file, "utf8").matchAll(/@customElement\(\s*["'](loomi-[a-z0-9-]+)["']/g)) {
+        if (!owners.has(m[1])) owners.set(m[1], name);
+      }
+    }
+  }
+  return owners;
+}
+const TAG_OWNERS = buildTagOwners();
+
+// The other @loomidev/* packages a README's live previews use. Each docs page imports
+// only its own package, so without these a demo that puts, say, a <loomi-tag> inside a
+// card renders that part blank.
+function extraPackagesFor(name, md) {
+  const extra = new Set();
+  for (const [, , code] of md.matchAll(/```html(\.skip)?\n([\s\S]*?)\n```/g)) {
+    if (/type=["']importmap["']/.test(code)) continue;
+    for (const [, tag] of code.matchAll(/<(loomi-[a-z0-9-]+)/g)) {
+      const owner = TAG_OWNERS.get(tag);
+      if (owner && owner !== name && !LOADED_BY_SITE.has(owner)) extra.add(owner);
+    }
+  }
+  return [...extra].sort();
+}
+
+// The READMEs use short illustrative asset paths (`/cover.jpg`, `/photos/lake-full.jpg`).
+// The fenced code keeps them as written; the live preview swaps them for real files under
+// public/ so the demo shows an image instead of a broken-image icon.
+const PREVIEW_ASSETS = {
+  "/banner.jpg": "/examples/photos/coast.jpg",
+  "/cover.jpg": "/examples/photos/city.jpg",
+  "/rice.jpg": "/examples/photos/rice.jpg",
+  "/poster.jpg": "/examples/video/poster.jpg",
+  "/demo.mp4": "/examples/video/demo.mp4",
+  "/demo.webm": "/examples/video/demo.webm",
+  "/captions-en.vtt": "/examples/video/captions-en.vtt",
+  "/captions-fr.vtt": "/examples/video/captions-fr.vtt",
+  "/logo.svg": "/examples/logos/acme.svg",
+  "/logos/atlas.svg": "/examples/logos/atlas.svg",
+  "/logos/northstar.svg": "/examples/logos/northstar.svg",
+  "/logos/cedar.svg": "/examples/logos/cedar.svg",
+  "/logos/orbit.svg": "/examples/logos/orbit.svg",
+  "/illustrations/no-code.svg": "/examples/illustrations/no-code.svg",
+  "/illustrations/no-activity.svg": "/examples/illustrations/no-activity.svg",
+  "/illustrations/empty-inbox.png": "/examples/illustrations/empty-inbox.svg",
+  "/photos/lake-full.jpg": "/examples/photos/lake.jpg",
+  "/photos/lake-thumb.jpg": "/examples/photos/lake-thumb.jpg",
+  "/photos/trail-full.jpg": "/examples/photos/trail.jpg",
+  "/photos/trail-thumb.jpg": "/examples/photos/trail-thumb.jpg",
+  "/photos/peak-full.jpg": "/examples/photos/peak.jpg",
+  "/photos/peak-thumb.jpg": "/examples/photos/peak-thumb.jpg",
+  "/photos/a1.jpg": "/examples/photos/coast.jpg",
+  "/photos/a2.jpg": "/examples/photos/city.jpg",
+  "/photos/b1.jpg": "/examples/photos/meadow.jpg",
+  "/photos/coast.jpg": "/examples/photos/coast.jpg",
+  "/photos/city.jpg": "/examples/photos/city.jpg",
+  "/photos/forest.jpg": "/examples/photos/forest.jpg",
+  "/a-full.jpg": "/examples/photos/meadow.jpg",
+  "/a-thumb.jpg": "/examples/photos/meadow-thumb.jpg",
+  "/b-full.jpg": "/examples/photos/desert.jpg",
+  "/b-thumb.jpg": "/examples/photos/desert-thumb.jpg",
+  "/c-full.jpg": "/examples/photos/forest.jpg",
+  "/c-thumb.jpg": "/examples/photos/forest-thumb.jpg",
+  "/avatar.png": "/avatars/male.jpg",
+  "/me.jpg": "/avatars/female.jpg",
+  "/sara.jpg": "/avatars/sara.svg",
+  "/john.jpg": "/avatars/john.svg",
+  "/avatars/ada.jpg": "/avatars/ada.svg",
+  "/avatars/grace.jpg": "/avatars/female2.jpg",
+  "/avatars/nina.jpg": "/avatars/female.jpg",
+  "/avatars/alex.jpg": "/avatars/male2.jpg",
+  "/avatars/me.jpg": "/avatars/female.jpg",
+  "/avatars/rep.jpg": "/avatars/female2.jpg",
+};
+const ASSET_PATH = /(["'(])(\/[A-Za-z0-9_./-]+\.(?:jpe?g|png|webp|avif|gif|svg|mp4|webm|vtt))(?=["')])/g;
+
+function withPreviewAssets(code, name) {
+  return code.replace(ASSET_PATH, (match, quote, path) => {
+    if (existsSync(resolve(PUBLIC, path.slice(1)))) return match;
+    const mapped = PREVIEW_ASSETS[path];
+    if (mapped && existsSync(resolve(PUBLIC, mapped.slice(1)))) return quote + mapped;
+    console.warn(`[gen-component-docs] ${name}: preview asset ${path} is not in public/ and has no PREVIEW_ASSETS entry`);
+    return match;
+  });
+}
+
+// Plain text for the frontmatter description, which the components gallery shows as-is.
+// README first paragraphs use inline markdown that would otherwise show up literally.
+function plainText(md) {
+  return md
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/(\*\*|__)(.+?)\1/g, "$2")
+    .replace(/(^|[\s(])[*_]([^*_\s][^*_]*?)[*_](?=[\s.,;:!?)]|$)/g, "$1$2");
+}
 
 // One flat directory, sorted alphabetically by Starlight's autogenerate (which sorts by
 // slug) — categoryOf() is still used elsewhere (the MCP server manifest) but no longer
@@ -366,7 +481,7 @@ function fixLinks(md) {
   return out;
 }
 
-function importScript(name) {
+function importScript(name, extraPackages = []) {
   const setup = PREVIEW_SETUP[name];
   const setupCall = setup
     ? [
@@ -382,6 +497,7 @@ function importScript(name) {
   return [
     '<script type="module">',
     `  import "${PACKAGE_PREFIX}/${name}";`,
+    ...extraPackages.map((pkg) => `  import "${PACKAGE_PREFIX}/${pkg}";`),
     setupCall,
     "</script>",
     "",
@@ -394,7 +510,7 @@ function importScript(name) {
  * output — for READMEs that already show the markup/script split into separate ```js
  * blocks above and only need this one to drive the combined preview.
  */
-function withLivePreviews(md) {
+function withLivePreviews(md, name) {
   return md.replace(/```html(\.skip)?\n([\s\S]*?)\n```/g, (fullMatch, skip, code) => {
     // The "Plain HTML" CDN sample brings its own <script type="importmap"> and a
     // <script src="https://esm.sh/..."> for the component. Both are illustrative of a
@@ -411,7 +527,7 @@ function withLivePreviews(md) {
     // (mangled text, smart quotes, stray <p>/<blockquote> tags). Collapsing blank lines
     // only in this copy keeps the live preview as one unbroken HTML block; the fenced
     // code shown to the reader (via fullMatch, below) keeps its original formatting.
-    const previewCode = code.replace(/\n{2,}/g, "\n");
+    const previewCode = withPreviewAssets(code.replace(/\n{2,}/g, "\n"), name);
     const preview = `<div class="loomi-preview" data-label="Preview">\n${previewCode}\n</div>`;
     return skip ? preview : `${preview}\n\n${fullMatch}`;
   });
@@ -442,15 +558,15 @@ for (const name of COMPONENT_NAMES) {
   // markdown escape (e.g. `\`` or `\-`) never leaves a dangling backslash next to
   // whatever character follows once the backtick is gone — that's what previously
   // broke YAML parsing of the double-quoted frontmatter description.
-  let description = firstParagraph(body).replace(/"/g, "'").replace(/`/g, "").replace(/\\/g, "");
+  let description = plainText(firstParagraph(body)).replace(/"/g, "'").replace(/`/g, "").replace(/\\/g, "");
   if (description.length > 160) {
     description = description.slice(0, 160).replace(/\s+\S*$/, "") + "…";
   }
 
   const frontmatter = ["---", `title: ${titleCase(name)}`, `description: "${description}"`, "---", ""].join("\n");
-  const finalBody = withLivePreviews(fixLinks(body));
+  const finalBody = withLivePreviews(fixLinks(body), name);
 
-  writeFileSync(resolve(DOCS, `${name}.md`), frontmatter + importScript(name) + finalBody);
+  writeFileSync(resolve(DOCS, `${name}.md`), frontmatter + importScript(name, extraPackagesFor(name, body)) + finalBody);
   written++;
 }
 console.log(`Generated ${written} component doc pages with live previews.`);
