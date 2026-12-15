@@ -130,7 +130,6 @@ jobs:
           DEPLOY_PATH="${{ secrets.DROPLET_DEPLOY_PATH }}"
           DEPLOY_PATH="${DEPLOY_PATH%/}"
           RELEASES="${DEPLOY_PATH}.releases"
-          RELEASE="${RELEASES}/${GITHUB_SHA}"
           REMOTE="${{ secrets.DROPLET_USER }}@${{ secrets.DROPLET_HOST }}"
           SSH_CMD="ssh -i ~/.ssh/deploy_key -p ${{ secrets.DROPLET_PORT || 22 }}"
 
@@ -146,6 +145,11 @@ jobs:
           # overwritten, so a rollback followed by a redeploy can't clobber it.
           line_of() { echo "${1%%.*}"; }
           NEW_VERSION=$(jq -r .version docs/dist/version.json)
+          # Named by docs commit *and* LoomiUI version: a new component release
+          # can be deployed without any docs commit, and naming by commit alone
+          # then wrote it over the live release folder (and the build it held).
+          # Starting with the SHA keeps `loomiui-rollback <sha prefix>` working.
+          RELEASE="${RELEASES}/${GITHUB_SHA}-${NEW_VERSION}"
           # Empty for a live build that predates /version.json: nothing to compare,
           # so nothing is archived.
           LIVE_VERSION=$($SSH_CMD "$REMOTE" "cat '$DEPLOY_PATH/version.json' 2>/dev/null" \
@@ -154,6 +158,21 @@ jobs:
           if [ -n "$LIVE_VERSION" ] && [ "$(line_of "$LIVE_VERSION")" != "$(line_of "$NEW_VERSION")" ]; then
             ARCHIVE="$(dirname "$DEPLOY_PATH")/v$(line_of "$LIVE_VERSION").$(basename "$DEPLOY_PATH")"
             echo "New version line ($LIVE_VERSION → $NEW_VERSION): archiving the live build as v$(line_of "$LIVE_VERSION") unless that archive exists"
+          fi
+
+          # Archive the outgoing line *before* anything is uploaded, so the copy is
+          # always the build that was live, never one this deploy has touched.
+          # Hardlinked like the releases, so it costs roughly nothing on disk and
+          # outlives the pruning of the release it came from.
+          if [ -n "$ARCHIVE" ]; then
+            $SSH_CMD "$REMOTE" "
+              set -eu
+              if [ ! -e '$ARCHIVE' ] && [ -L '$DEPLOY_PATH' ]; then
+                rm -rf '${ARCHIVE}.tmp'
+                cp -al \"\$(readlink -f '$DEPLOY_PATH')\" '${ARCHIVE}.tmp'
+                mv -T '${ARCHIVE}.tmp' '$ARCHIVE'
+              fi
+            "
           fi
 
           # Ship the rollback tool with every deploy so it can never drift from
@@ -188,13 +207,6 @@ jobs:
               echo \"The new release is already uploaded at '$RELEASE'.\" >&2
               echo \"Replace the directory with a symlink to it to go live.\" >&2
               exit 1
-            fi
-            # Hardlinked like the releases, so the archive costs roughly nothing
-            # on disk and outlives the pruning of the release it came from.
-            if [ -n '$ARCHIVE' ] && [ ! -e '$ARCHIVE' ]; then
-              rm -rf '${ARCHIVE}.tmp'
-              cp -al \"\$(readlink -f '$DEPLOY_PATH')\" '${ARCHIVE}.tmp'
-              mv -T '${ARCHIVE}.tmp' '$ARCHIVE'
             fi
             ln -sfn '$RELEASE' '${DEPLOY_PATH}.new'
             mv -T '${DEPLOY_PATH}.new' '$DEPLOY_PATH'
