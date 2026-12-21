@@ -7,22 +7,42 @@ const customers = [
   { id: "c4", name: "Kumasi Freight", email: "accounts@kfreight.example", plan: "Scale", mrr: "$3,410", status: "Past due", color: "orange", avatar: "/avatars/robert.svg" },
   { id: "c5", name: "Foundry & Co", email: "hello@foundry.example", plan: "Starter", mrr: "$290", status: "Churned", color: "red", avatar: "/avatars/male2.jpg" },
 ];
+const more = [
+  { id: "c6", name: "Lagoon Studio", email: "team@lagoon.example", plan: "Starter", mrr: "$340", status: "Active", color: "green", avatar: "/avatars/female2.jpg" },
+  { id: "c7", name: "Northwind Ops", email: "ap@northwind.example", plan: "Growth", mrr: "$1,780", status: "Trial", color: "blue", avatar: "/avatars/male.jpg" },
+  { id: "c8", name: "Atlas Clinics", email: "billing@atlas.example", plan: "Scale", mrr: "$5,120", status: "Active", color: "green", avatar: "/avatars/female.jpg" },
+];
+const allCustomers = [...customers, ...more];
+const invoices = [
+  { no: "INV-2041", customer: "Kumasi Freight", due: "Nov 28", amount: "$3,410", status: "Overdue", color: "red" },
+  { no: "INV-2046", customer: "Nimbus Health", due: "Dec 18", amount: "$2,140", status: "Open", color: "orange" },
+  { no: "INV-2047", customer: "Paperplane", due: "Dec 20", amount: "$1,960", status: "Open", color: "orange" },
+  { no: "INV-2043", customer: "Halcyon Labs", due: "Dec 1", amount: "$4,820", status: "Paid", color: "green" },
+  { no: "INV-2044", customer: "Atlas Clinics", due: "Dec 1", amount: "$5,120", status: "Paid", color: "green" },
+  { no: "INV-2039", customer: "Foundry & Co", due: "Nov 1", amount: "$290", status: "Void", color: "gray" },
+];
+const payouts = [
+  { date: "Dec 15", account: "Barclays ••4821", amount: "$9,640", status: "In transit", color: "blue" },
+  { date: "Dec 8", account: "Barclays ••4821", amount: "$8,215", status: "Paid", color: "green" },
+  { date: "Dec 1", account: "Barclays ••4821", amount: "$11,380", status: "Paid", color: "green" },
+  { date: "Nov 24", account: "Barclays ••4821", amount: "$7,905", status: "Paid", color: "green" },
+];
 ---
 
 <div class="ha-app" data-app="ledger">
   <aside class="ha-rail" aria-label="Ledger navigation">
     <div class="ha-logo ha-logo--ledger" aria-hidden="true"><loomi-icon name="bolt" type="solid"></loomi-icon></div>
     <nav class="ha-rail-nav">
-      <button type="button" class="ha-rail-btn is-active" aria-label="Overview" aria-current="page"><loomi-icon name="squares-2x2"></loomi-icon></button>
-      <button type="button" class="ha-rail-btn" aria-label="Customers"><loomi-icon name="users"></loomi-icon></button>
-      <button type="button" class="ha-rail-btn" aria-label="Invoices"><loomi-icon name="document-text"></loomi-icon></button>
-      <button type="button" class="ha-rail-btn" aria-label="Payouts"><loomi-icon name="banknotes"></loomi-icon></button>
+      <button type="button" class="ha-rail-btn is-active" aria-label="Overview" data-nav="overview" aria-current="page"><loomi-icon name="squares-2x2"></loomi-icon></button>
+      <button type="button" class="ha-rail-btn" aria-label="Customers" data-nav="customers"><loomi-icon name="users"></loomi-icon></button>
+      <button type="button" class="ha-rail-btn" aria-label="Invoices" data-nav="invoices"><loomi-icon name="document-text"></loomi-icon></button>
+      <button type="button" class="ha-rail-btn" aria-label="Payouts" data-nav="payouts"><loomi-icon name="banknotes"></loomi-icon></button>
     </nav>
-    <button type="button" class="ha-rail-btn" aria-label="Settings"><loomi-icon name="cog-6-tooth"></loomi-icon></button>
+    <button type="button" class="ha-rail-btn" aria-label="Settings" data-nav="settings"><loomi-icon name="cog-6-tooth"></loomi-icon></button>
     <loomi-avatar image="/avatars/female.jpg" label="Esi Owusu" size="small"></loomi-avatar>
   </aside>
 
-  <main class="ha-main">
+  <main class="ha-main" data-view="overview">
     <header class="ha-head">
       <div>
         <p class="ha-crumb">Ledger <span>/</span> Overview</p>
@@ -113,4 +133,134 @@ const customers = [
       </table>
     </section>
   </main>
+
+  <main class="ha-main" data-view="customers" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Ledger <span>/</span> Customers</p>
+        <h3 class="ha-title">Customers</h3>
+      </div>
+      <div class="ha-head-actions">
+        <loomi-button-group size="small" aria-label="Filter by status" data-ledger-status>
+          <loomi-button-group-item value="all" label="All" selected></loomi-button-group-item>
+          <loomi-button-group-item value="Active" label="Active"></loomi-button-group-item>
+          <loomi-button-group-item value="Trial" label="Trial"></loomi-button-group-item>
+          <loomi-button-group-item value="Past due" label="Past due"></loomi-button-group-item>
+        </loomi-button-group>
+        <loomi-button size="small" icon="plus" data-toast="Customer added|Lagoon Studio's invite is on its way.">Add customer</loomi-button>
+      </div>
+    </header>
+    <section class="ha-panel ha-panel--flush">
+      <table class="ha-table">
+        <thead><tr><th>Customer</th><th>Plan</th><th class="ha-num">MRR</th><th>Status</th><th aria-label="Actions"></th></tr></thead>
+        <tbody>
+          {allCustomers.map((c) => (
+            <tr tabindex="0" data-customer={c.id} data-name={c.name} data-email={c.email} data-plan={c.plan} data-mrr={c.mrr} data-status={c.status} data-color={c.color} data-avatar={c.avatar}>
+              <td><span class="ha-person"><loomi-avatar image={c.avatar} label={c.name} size="tiny"></loomi-avatar><span><strong>{c.name}</strong><small>{c.email}</small></span></span></td>
+              <td>{c.plan}</td>
+              <td class="ha-num">{c.mrr}</td>
+              <td><loomi-tag label={c.status} color={c.color} rounded tiny></loomi-tag></td>
+              <td class="ha-row-end"><loomi-icon name="chevron-right"></loomi-icon></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <main class="ha-main" data-view="invoices" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Ledger <span>/</span> Invoices</p>
+        <h3 class="ha-title">Invoices</h3>
+      </div>
+      <div class="ha-head-actions">
+        <loomi-button size="small" icon="plus" data-toast="Invoice drafted|INV-2048 is ready to review.">New invoice</loomi-button>
+      </div>
+    </header>
+    <section class="ha-kpis ha-kpis--3" aria-label="Invoice totals">
+      <div class="ha-kpi"><span class="ha-kpi-label">Outstanding</span><strong class="ha-kpi-value">$7,510</strong></div>
+      <div class="ha-kpi"><span class="ha-kpi-label">Overdue</span><strong class="ha-kpi-value">$3,410</strong></div>
+      <div class="ha-kpi"><span class="ha-kpi-label">Paid this month</span><strong class="ha-kpi-value">$9,940</strong></div>
+    </section>
+    <section class="ha-panel ha-panel--flush">
+      <table class="ha-table">
+        <thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th class="ha-num">Amount</th><th>Status</th><th aria-label="Actions"></th></tr></thead>
+        <tbody>
+          {invoices.map((i) => (
+            <tr>
+              <td><strong>{i.no}</strong></td>
+              <td>{i.customer}</td>
+              <td>{i.due}</td>
+              <td class="ha-num">{i.amount}</td>
+              <td><loomi-tag label={i.status} color={i.color} rounded tiny></loomi-tag></td>
+              <td class="ha-row-end">
+                {(i.status === "Overdue" || i.status === "Open") && (
+                  <loomi-button size="tiny" type="secondary" data-remind={i.customer}>Remind</loomi-button>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <main class="ha-main" data-view="payouts" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Ledger <span>/</span> Payouts</p>
+        <h3 class="ha-title">Payouts</h3>
+      </div>
+      <div class="ha-head-actions">
+        <loomi-button size="small" type="secondary" icon="arrow-down-tray" data-toast="Statement on its way|We'll email you December's statement.">Statement</loomi-button>
+      </div>
+    </header>
+    <section class="ha-panel ha-payout">
+      <div>
+        <span class="ha-kpi-label">Next payout</span>
+        <strong class="ha-kpi-value">$4,380</strong>
+        <small>Arrives Tuesday in Barclays ••4821</small>
+      </div>
+      <loomi-progress-bar percentage="60" color="primary" size="small"></loomi-progress-bar>
+      <small>3 of 5 days collected</small>
+    </section>
+    <section class="ha-panel ha-panel--flush">
+      <table class="ha-table">
+        <thead><tr><th>Date</th><th>Account</th><th class="ha-num">Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          {payouts.map((p) => (
+            <tr><td>{p.date}</td><td>{p.account}</td><td class="ha-num">{p.amount}</td><td><loomi-tag label={p.status} color={p.color} rounded tiny></loomi-tag></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <main class="ha-main" data-view="settings" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Ledger <span>/</span> Settings</p>
+        <h3 class="ha-title">Settings</h3>
+      </div>
+      <div class="ha-head-actions"></div>
+    </header>
+    <section class="ha-panel ha-settings">
+      <div class="ha-form-row">
+        <loomi-input label="Business name" value="Ledger Inc."></loomi-input>
+        <loomi-input label="Billing email" value="billing@ledger.example"></loomi-input>
+      </div>
+      <div class="ha-form-row">
+        <loomi-select label="Currency" selected-value="USD" data='[{"label":"US dollar","value":"USD"},{"label":"Euro","value":"EUR"},{"label":"British pound","value":"GBP"},{"label":"Ghana cedi","value":"GHS"}]'></loomi-select>
+        <loomi-select label="Payout schedule" selected-value="weekly" data='[{"label":"Daily","value":"daily"},{"label":"Weekly","value":"weekly"},{"label":"Monthly","value":"monthly"}]'></loomi-select>
+      </div>
+      <loomi-toggle label="Email customers a receipt for every payment" checked justified></loomi-toggle>
+      <loomi-toggle label="Retry failed payments automatically" checked justified></loomi-toggle>
+      <loomi-toggle label="Send me a weekly revenue summary" justified></loomi-toggle>
+      <div class="ha-drawer-actions">
+        <loomi-button size="small" data-toast="Settings saved|Your changes are live.">Save changes</loomi-button>
+      </div>
+    </section>
+  </main>
+
 </div>
