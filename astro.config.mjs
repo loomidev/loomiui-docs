@@ -21,7 +21,7 @@ export default defineConfig({
     // src/pages/index.astro) — it has nothing to do with loomi's components, which
     // compile their own scoped Tailwind into each Shadow DOM at the package level and
     // ship zero Tailwind to consumers. This is purely the docs site authoring its own
-    // page, the same boundary bladewindui.com's own site respects for its components.
+    // page.
     plugins: [tailwindcss()],
   },
   integrations: [

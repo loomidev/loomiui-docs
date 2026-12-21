@@ -25,51 +25,59 @@ import "../../styles/home.css";
 const importMap = buildImportMap();
 const title = "Icons - LoomiUI";
 const description = "Browse every icon LoomiUI ships — Heroicons, Iconsax, and Untitled UI, outline/solid/twotone — and click any icon to copy its SVG.";
-const GITHUB_URL = "https://github.com/loomidev/loomiui-docs";
+const GITHUB_URL = "https://github.com/loomidev/loomiui";
 const DEFAULT_SOURCE = "heroicons";
 
 function titleCase(s: string): string {
   return s[0].toUpperCase() + s.slice(1);
 }
 
-// --- Heroicons: parse the inlined tagged-template registry ---------------------------
-// public/loomi/icons/dist/** only exists once scripts/copy-component-assets.mjs has run
-// against the sibling @loomidev/icons checkout — the CI `astro build` step intentionally
-// skips that (see .github/workflows/ci.yml), so this page renders with zero icons there
-// instead of failing the build.
-const heroSrcPath = path.resolve("./public/loomi/icons/dist/heroicons.js");
-const heroSrc = fs.existsSync(heroSrcPath) ? fs.readFileSync(heroSrcPath, "utf8") : "";
+// --- Read every icon from the per-file SVG tree ----------------------------------------
+// @loomidev/icons ships each icon as its own file under dist/svg/<source>/<type>/<name>.svg
+// (Heroicons are also split into one lazy-loaded module per icon, so the old inlined
+// registry this page used to regex-parse no longer exists). Listing those folders is the
+// one layout that covers every source. public/loomi/icons/dist/** only exists once
+// scripts/copy-component-assets.mjs has run against the sibling @loomidev/icons checkout;
+// the CI `astro build` step skips that (see .github/workflows/ci.yml), so this page
+// renders with zero icons there instead of failing the build.
+const svgRoot = path.resolve("./public/loomi/icons/dist/svg");
 
-function extractHeroBlock(src: string, blockName: string): Record<string, string> {
-  const blockMatch = src.match(new RegExp(`const ${blockName}[^{]*\\{([\\s\\S]*?)\\n\\};`));
-  const out: Record<string, string> = {};
-  if (!blockMatch) return out;
-  const entryPattern = /"([a-z0-9-]+)":\s*svg\s*`([^`]*)`/g;
-  let entry: RegExpExecArray | null;
-  while ((entry = entryPattern.exec(blockMatch[1]))) out[entry[1]] = entry[2];
-  return out;
+function iconNames(source: string, type: string): string[] {
+  const dir = path.join(svgRoot, source, type);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".svg"))
+    .map((file) => file.slice(0, -".svg".length));
 }
 
-const heroOutlineMarkup = extractHeroBlock(heroSrc, "OUTLINE_ICONS");
-const heroSolidMarkup = extractHeroBlock(heroSrc, "SOLID_ICONS");
-
-function heroIconHtml(markup: string, variant: "outline" | "solid"): string {
-  const attrs =
-    variant === "solid"
-      ? `fill="currentColor"`
-      : `fill="none" stroke="currentColor" stroke-width="1.5"`;
-  return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" ${attrs}>${markup}</svg>`;
+function iconTypes(source: string): string[] {
+  const dir = path.join(svgRoot, source);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
 }
 
-// --- Iconsax / Untitled UI: parse the disk-icon name manifest ------------------------
-const diskManifestPath = path.resolve("./public/loomi/icons/dist/generated/disk-manifest.js");
-let DISK_ICON_NAMES: Record<string, Record<string, string[]>> = { iconsax: {}, untitledui: {} };
-if (fs.existsSync(diskManifestPath)) {
-  const diskManifestSrc = fs.readFileSync(diskManifestPath, "utf8");
-  const diskManifestMatch = diskManifestSrc.match(/export const DISK_ICON_NAMES = (\{[\s\S]*?\});/);
-  if (!diskManifestMatch) throw new Error("icons page: could not parse disk-manifest.js — has its export shape changed?");
-  DISK_ICON_NAMES = JSON.parse(diskManifestMatch[1]);
+// Heroicons are few and small, so they render inline (and copy without a fetch).
+function heroMarkup(type: string): Record<string, string> {
+  return Object.fromEntries(
+    iconNames("heroicons", type).map((name) => [
+      name,
+      fs.readFileSync(path.join(svgRoot, "heroicons", type, `${name}.svg`), "utf8").trim(),
+    ]),
+  );
 }
+const heroOutlineMarkup = heroMarkup("outline");
+const heroSolidMarkup = heroMarkup("solid");
+
+const DISK_ICON_NAMES: Record<string, Record<string, string[]>> = Object.fromEntries(
+  ["iconsax", "untitledui"].map((source) => [
+    source,
+    Object.fromEntries(iconTypes(source).map((type) => [type, iconNames(source, type)])),
+  ]),
+);
 
 function diskIconHtml(source: string, type: string, name: string): { html: string; src: string } {
   const src = `/loomi/icons/dist/svg/${source}/${type}/${encodeURIComponent(name)}.svg`;
@@ -103,7 +111,7 @@ function buildHeroTypeGroup(key: "outline" | "solid", markupByName: Record<strin
     label: titleCase(key),
     icons: names.map((name) => ({
       name,
-      html: heroIconHtml(markupByName[name], key),
+      html: markupByName[name],
       src: "",
       search: `${name} heroicons ${key}`.toLowerCase(),
     })),
@@ -216,10 +224,10 @@ const totalIcons = SOURCES.reduce((sum, s) => sum + s.total, 0);
 
         <div class="help-card">
           <div class="help-card-title">Need help?</div>
-          <p class="help-card-text">Join the conversation or report an issue on GitHub.</p>
-          <a href={`${GITHUB_URL}/discussions`} class="help-card-link">
-            <loomi-icon name="chat-bubble-left-right" style="width:0.95rem;height:0.95rem"></loomi-icon>
-            Discussions
+          <p class="help-card-text">See what changed in each release, or report an issue on GitHub.</p>
+          <a href={`${GITHUB_URL}/releases`} class="help-card-link">
+            <loomi-icon name="megaphone" style="width:0.95rem;height:0.95rem"></loomi-icon>
+            Releases
           </a>
           <a href={`${GITHUB_URL}/issues`} class="help-card-link">
             <loomi-icon name="exclamation-circle" style="width:0.95rem;height:0.95rem"></loomi-icon>

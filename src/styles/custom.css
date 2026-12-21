@@ -23,39 +23,6 @@
   --sl-color-accent: #60a5fa;
   --sl-color-accent-high: #dbeafe;
 
-  --_dark-gray-50: oklch(21% 0.034 264.665); /* gray-900 */
-  --_dark-gray-100: oklch(27.8% 0.033 256.848); /* gray-800 */
-  --_dark-gray-200: oklch(37.3% 0.034 259.733); /* gray-700 */
-  --_dark-gray-300: oklch(44.6% 0.03 256.802); /* gray-600 */
-  --_dark-gray-400: oklch(55.1% 0.027 264.364); /* gray-500 */
-  --_dark-gray-500: oklch(70.7% 0.022 261.325); /* gray-400 */
-  --_dark-gray-600: oklch(87.2% 0.01 258.338); /* gray-300 */
-  --_dark-gray-700: oklch(92.8% 0.006 264.531); /* gray-200 */
-  --_dark-gray-800: oklch(96.7% 0.003 264.542); /* gray-100 */
-  --_dark-gray-900: oklch(98.5% 0.002 247.839); /* gray-50 */
-  --_dark-white: var(--_dark-gray-50); /* gray-900 — a dark slate "surface" */
-
-  --_dark-secondary-50: oklch(20.8% 0.042 265.755); /* secondary-900 */
-  --_dark-secondary-100: oklch(27.9% 0.041 260.031); /* secondary-800 */
-  --_dark-secondary-200: oklch(37.2% 0.044 257.287); /* secondary-700 */
-  --_dark-secondary-300: oklch(44.6% 0.043 257.281); /* secondary-600 */
-  --_dark-secondary-400: oklch(55.4% 0.046 257.417); /* secondary-500 */
-  --_dark-secondary-500: oklch(70.4% 0.04 256.788); /* secondary-400 */
-  --_dark-secondary-600: oklch(86.9% 0.022 252.894); /* secondary-300 */
-  --_dark-secondary-700: oklch(92.9% 0.013 255.508); /* secondary-200 */
-  --_dark-secondary-800: oklch(96.8% 0.007 247.896); /* secondary-100 */
-  --_dark-secondary-900: oklch(98.4% 0.003 247.858); /* secondary-50 */
-
-  --_dark-black-50: oklch(20.5% 0 0); /* black-900 */
-  --_dark-black-100: oklch(26.9% 0 0); /* black-800 */
-  --_dark-black-200: oklch(37.1% 0 0); /* black-700 */
-  --_dark-black-300: oklch(43.9% 0 0); /* black-600 */
-  --_dark-black-400: oklch(55.6% 0 0); /* black-500 */
-  --_dark-black-500: oklch(70.8% 0 0); /* black-400 */
-  --_dark-black-600: oklch(87% 0 0); /* black-300 */
-  --_dark-black-700: oklch(92.2% 0 0); /* black-200 */
-  --_dark-black-800: oklch(97% 0 0); /* black-100 */
-  --_dark-black-900: oklch(98.5% 0 0); /* black-50 */
 }
 
 .hero :is(h1, .tagline) {
@@ -67,79 +34,47 @@
   max-height: 2rem;
 }
 
-:root[data-theme="dark"] :is(.loomi-preview, .loomi-pagi-card) {
-  --loomi-white: var(--_dark-white);
-  --loomi-gray-50: var(--_dark-gray-50);
-  --loomi-gray-100: var(--_dark-gray-100);
-  --loomi-gray-200: var(--_dark-gray-200);
-  --loomi-gray-300: var(--_dark-gray-300);
-  --loomi-gray-400: var(--_dark-gray-400);
-  --loomi-gray-500: var(--_dark-gray-500);
-  --loomi-gray-600: var(--_dark-gray-600);
-  --loomi-gray-700: var(--_dark-gray-700);
-  --loomi-gray-800: var(--_dark-gray-800);
-  --loomi-gray-900: var(--_dark-gray-900);
-  --loomi-secondary-50: var(--_dark-secondary-50);
-  --loomi-secondary-100: var(--_dark-secondary-100);
-  --loomi-secondary-200: var(--_dark-secondary-200);
-  --loomi-secondary-300: var(--_dark-secondary-300);
-  --loomi-secondary-400: var(--_dark-secondary-400);
-  --loomi-secondary-500: var(--_dark-secondary-500);
-  --loomi-secondary-600: var(--_dark-secondary-600);
-  --loomi-secondary-700: var(--_dark-secondary-700);
-  --loomi-secondary-800: var(--_dark-secondary-800);
-  --loomi-secondary-900: var(--_dark-secondary-900);
-  --loomi-black-50: var(--_dark-black-50);
-  --loomi-black-100: var(--_dark-black-100);
-  --loomi-black-200: var(--_dark-black-200);
-  --loomi-black-300: var(--_dark-black-300);
-  --loomi-black-400: var(--_dark-black-400);
-  --loomi-black-500: var(--_dark-black-500);
-  --loomi-black-600: var(--_dark-black-600);
-  --loomi-black-700: var(--_dark-black-700);
-  --loomi-black-800: var(--_dark-black-800);
-  --loomi-black-900: var(--_dark-black-900);
-}
-
-/* @loomidev/button is dark-mode aware on its own — --loomi-surface-border/-hover flip
-   under :host-context(.dark) in @loomidev/core, resolving through --loomi-gray-700.
-   The gray/secondary inversion above assumes components have no dark-mode logic of
-   their own, so left alone it would double-flip button's already-correct shade back to
-   a light-mode value. Reset every shade it touches so lookups fall through to the
-   theme package's own (already dark-appropriate) defaults instead. */
-:root[data-theme="dark"] .loomi-preview loomi-button {
-  --loomi-white: initial;
-  --loomi-gray-50: initial;
-  --loomi-gray-100: initial;
-  --loomi-gray-200: initial;
-  --loomi-gray-300: initial;
-  --loomi-gray-400: initial;
-  --loomi-gray-500: initial;
-  --loomi-gray-600: initial;
-  --loomi-gray-700: initial;
-  --loomi-gray-800: initial;
-  --loomi-gray-900: initial;
-  --loomi-secondary-50: initial;
-  --loomi-secondary-100: initial;
-  --loomi-secondary-200: initial;
-  --loomi-secondary-300: initial;
-  --loomi-secondary-400: initial;
-  --loomi-secondary-500: initial;
-  --loomi-secondary-600: initial;
-  --loomi-secondary-700: initial;
-  --loomi-secondary-800: initial;
-  --loomi-secondary-900: initial;
-}
-
 /* Live component preview boxes injected above each ```html code block. */
 .loomi-preview {
-  @apply mt-8 gap-[0.85rem] mb-6;
+  @apply mt-8 mb-6;
   color-scheme: light;
 }
 :root[data-theme="dark"] .loomi-preview {
-  border-color: var(--_dark-gray-100);
-  background: oklch(13% 0.028 261.692); /* gray-950, darker than the token ramp goes */
   color-scheme: dark;
+}
+
+/* Space between the examples. Most components have no outer margin, and the resets on this
+   page clear the one form fields do have, so the page adds it. Margins rather than flex,
+   which would shrink the full-width ones; an example's own wrapper keeps its own layout.
+   [data-label] lifts this above the `mt-0` list further down. */
+.sl-markdown-content .loomi-preview[data-label] > * + *:not(loomi-fab, loomi-bottom-nav) {
+  margin-top: 0.85rem;
+}
+/* Ones that sit side by side get even margins, so a row stays level. */
+.sl-markdown-content
+  .loomi-preview[data-label]
+  > :is(
+    loomi-avatar,
+    loomi-avatars,
+    loomi-bell,
+    loomi-button,
+    loomi-button-group,
+    loomi-clipboard,
+    loomi-dropmenu,
+    loomi-icon,
+    loomi-popover,
+    loomi-rating,
+    loomi-spinner,
+    loomi-split-button,
+    loomi-tag,
+    loomi-toggle,
+    loomi-tooltip
+  ) {
+  margin-block: 0.425rem;
+  margin-inline-end: 0.4rem;
+}
+.sl-markdown-content .loomi-preview[data-label] > loomi-button[full-width] {
+  margin-inline-end: 0;
 }
 
 /* `<loomi-fab>` (non-docked) and `<loomi-bottom-nav>` position themselves with
@@ -368,6 +303,9 @@ h2#starlight__on-this-page {
 .sl-markdown-content ul li, .sl-markdown-content ol li {
   @apply mb-4 leading-7 text-slate-600 text-lg;
 }
+:root[data-theme="dark"] .sl-markdown-content :is(ul, ol) li {
+  @apply text-slate-400;
+}
 
 .loomi-preview loomi-calendar {
   @apply w-full;
@@ -397,12 +335,29 @@ loomi-alert > p {
   @apply leading-none;
 }
 
-.loomi-preview > loomi-progress-bar {
-  flex: 1 1 100%;
+/* <loomi-code-block> samples (see withCodeBlocks in scripts/gen-component-docs.mjs). */
+.docs-code {
+  margin-block: 1rem;
+  --loomi-code-font-size: 0.8125rem;
 }
 
-.loomi-preview > loomi-button {
-  margin-top: 0 !important;
+.docs-code loomi-code-block {
+  border: 1px solid var(--sl-color-gray-5);
+}
+
+/* The docs' dark mode is a neutral grey, not the library's blue-grey. */
+.dark .docs-code loomi-code-block {
+  --loomi-code-bg: var(--sl-color-gray-6);
+}
+
+.dark .docs-code loomi-code-block::part(header) {
+  background: transparent;
+  border-color: var(--sl-color-gray-5);
+}
+
+/* Until the component loads, its text shows as ordinary preformatted code. */
+.docs-code loomi-code-block:not(:defined) {
+  @apply block overflow-x-auto whitespace-pre rounded-xl border border-gray-200 px-4 pb-4 pt-14 font-mono text-[0.8125rem] leading-[1.6] dark:border-gray-800;
 }
 
 .expressive-code pre {
@@ -444,7 +399,7 @@ div.loomi-preview:has(> loomi-avatar + loomi-avatar) {
   @apply flex items-center gap-4;
 }
 
-.sl-markdown-content :is(.loomi-preview div, .loomi-preview p, loomi-dropmenu-item, loomi-side-nav-item, loomi-avatar, loomi-button, loomi-card, loomi-calendar, loomi-chart, loomi-fab, loomi-bottom-nav, loomi-progress-bar, loomi-tooltip, loomi-popover, loomi-menu, loomi-speed-dial, loomi-switch, loomi-radio, loomi-checkbox, loomi-select, loomi-textarea, loomi-input, loomi-slider, loomi-tabs, loomi-accordion, loomi-badge, loomi-chip, loomi-icon-button, loomi-icon, loomi-menu-item, loomi-menu-divider, loomi-menu-group, loomi-menu-label, loomi-menu-radio, loomi-menu-checkbox, loomi-menu-submenu, loomi-menu-separator, loomi-menu-header, loomi-menu-footer, loomi-menu-content, loomi-menu-trigger, loomi-menu-overlay, loomi-menu-backdrop, loomi-menu-scroll, loomi-menu-scroll-button, loomi-menu-scroll-indicator, loomi-menu-scroll-track, loomi-menu-scroll-thumb, loomi-menu-scroll-corner, loomi-menu-scroll-corner-button, loomi-menu-scroll-corner-indicator, loomi-menu-scroll-corner-track, loomi-menu-scroll-corner-thumb, loomi-accordion-item, loomi-button-group, loomi-button-toggle, loomi-button-toggle-group, loomi-button-toggle-item, loomi-button-toggle-label, loomi-button-toggle-content, loomi-button-toggle-trigger, loomi-button-toggle-overlay, loomi-button-toggle-backdrop, loomi-button-toggle-scroll, loomi-button-toggle-scroll-button, loomi-button-toggle-scroll-indicator, loomi-button-toggle-scroll-track, loomi-button-toggle-scroll-thumb, loomi-button-toggle-scroll-corner, loomi-button-toggle-scroll-corner-button, loomi-button-toggle-scroll-corner-indicator, loomi-button-toggle-scroll-corner-track, loomi-button-toggle-scroll-corner-thumb, loomi-button-group-item, loomi-progress-step) {
+.sl-markdown-content :is(.loomi-preview div, .loomi-preview p, loomi-dropmenu-item, loomi-side-nav-item, loomi-avatar, loomi-button, loomi-card, loomi-calendar, loomi-chart, loomi-checkcard, loomi-fab, loomi-bottom-nav, loomi-progress-bar, loomi-tooltip, loomi-popover, loomi-menu, loomi-speed-dial, loomi-switch, loomi-radio, loomi-checkbox, loomi-select, loomi-textarea, loomi-input, loomi-slider, loomi-tabs, loomi-accordion, loomi-badge, loomi-chip, loomi-icon-button, loomi-icon, loomi-menu-item, loomi-menu-divider, loomi-menu-group, loomi-menu-label, loomi-menu-radio, loomi-menu-checkbox, loomi-menu-submenu, loomi-menu-separator, loomi-menu-header, loomi-menu-footer, loomi-menu-content, loomi-menu-trigger, loomi-menu-overlay, loomi-menu-backdrop, loomi-menu-scroll, loomi-menu-scroll-button, loomi-menu-scroll-indicator, loomi-menu-scroll-track, loomi-menu-scroll-thumb, loomi-menu-scroll-corner, loomi-menu-scroll-corner-button, loomi-menu-scroll-corner-indicator, loomi-menu-scroll-corner-track, loomi-menu-scroll-corner-thumb, loomi-accordion-item, loomi-button-group, loomi-button-toggle, loomi-button-toggle-group, loomi-button-toggle-item, loomi-button-toggle-label, loomi-button-toggle-content, loomi-button-toggle-trigger, loomi-button-toggle-overlay, loomi-button-toggle-backdrop, loomi-button-toggle-scroll, loomi-button-toggle-scroll-button, loomi-button-toggle-scroll-indicator, loomi-button-toggle-scroll-track, loomi-button-toggle-scroll-thumb, loomi-button-toggle-scroll-corner, loomi-button-toggle-scroll-corner-button, loomi-button-toggle-scroll-corner-indicator, loomi-button-toggle-scroll-corner-track, loomi-button-toggle-scroll-corner-thumb, loomi-button-group-item, loomi-progress-step) {
 		@apply mt-0;
 	}
 

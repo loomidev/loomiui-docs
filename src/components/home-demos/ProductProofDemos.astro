@@ -1,139 +1,109 @@
 ---
-import DashboardDemo from "./DashboardDemo.astro";
-import KanbanDemo from "./KanbanDemo.astro";
+import RevenueApp from "./RevenueApp.astro";
+import IssuesApp from "./IssuesApp.astro";
 ---
 
-<section class="proof-band border-t border-gray-100 px-6 py-20 dark:border-gray-900">
-  <div class="mx-auto max-w-3xl text-center">
-    <div>
-      <div class="text-sm font-semibold uppercase tracking-[0.18em] text-primary-600 dark:text-primary-300">
-        Live product proof
-      </div>
-      <h2 class="mt-3 text-3xl font-bold sm:text-4xl">Two real product workflows, built from LoomiUI.</h2>
-    </div>
+<section class="proof-band hx-proof">
+  <div class="mx-auto max-w-3xl px-6 text-center">
+    <div class="hx-kicker">Built entirely from LoomiUI</div>
+    <h2 class="hx-h2">Two real apps, running right here.</h2>
     <p class="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-gray-400">
-      Explore an operations dashboard and a collaborative project workspace. Both use live
-      LoomiUI components wired into realistic product interactions.
+      A revenue dashboard and an issue tracker. The charts, tables, drawers, drag and drop and form fields are
+      all LoomiUI components. Go ahead and click around.
     </p>
   </div>
 
-  <div id="product-proof-demos" class="proof-shell mx-auto mt-10 max-w-6xl">
-    <div class="proof-window-bar">
-      <div class="proof-window-dots" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-      <div class="proof-window-title">
-        <loomi-icon name="sparkles" style="width:1rem;height:1rem"></loomi-icon>
-        LoomiUI proof workspace
-      </div>
-      <loomi-tag label="Interactive" color="green"></loomi-tag>
-    </div>
-
-    <loomi-tabs class="proof-tabs" tab-style="pills" color="primary">
-      <loomi-tab label="Dashboard" icon="chart-bar-square" active>
-        <DashboardDemo />
+  <div id="product-proof-demos" class="hx-proof-shell mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+    <loomi-tabs class="proof-tabs" tab-style="pills" align="center">
+      <loomi-tab label="Revenue dashboard" icon="chart-bar-square" active>
+        <RevenueApp />
       </loomi-tab>
-      <loomi-tab label="Kanban" icon="view-columns">
-        <KanbanDemo />
+      <loomi-tab label="Issue tracker" icon="view-columns">
+        <IssuesApp />
       </loomi-tab>
     </loomi-tabs>
   </div>
 
-  <div class="proof-followup mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-between gap-3">
-    <p>Want to test individual properties instead?</p>
-    <loomi-button type="secondary" tag="a" href="/playground/" size="small" icon="arrow-right" icon-right>Open the Playground</loomi-button>
+  <div class="hx-proof-followup mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
+    <p>Want to try one component's options on its own?</p>
+    <a href="/playground/" class="hx-link">Open the playground <loomi-icon name="arrow-right"></loomi-icon></a>
   </div>
 
-  <loomi-modal name="dashboard-profile-modal" title="Profile" show-action-buttons="false" show-close-icon>
-    <div class="proof-profile-modal">
-      <loomi-avatar image="/avatars/female.jpg" label="Alice Wonderland" size="large"></loomi-avatar>
-      <div>
-        <h3>Alice Wonderland</h3>
-        <p>Supervisor - Operations command</p>
+  <loomi-drawer name="ledger-customer" title="Customer" size="small">
+    <div class="ha-drawer">
+      <div class="ha-drawer-hero">
+        <loomi-avatar data-lc-avatar size="medium"></loomi-avatar>
+        <div>
+          <h4 data-lc-name>Customer</h4>
+          <p data-lc-email></p>
+        </div>
       </div>
-      <loomi-input label="Display name" value="Alice Wonderland"></loomi-input>
-      <loomi-input label="Email" value="alice@northstarops.example"></loomi-input>
-      <loomi-button class="proof-modal-save" color="primary" data-proof-toast="Profile updated">Save profile</loomi-button>
-    </div>
-  </loomi-modal>
-
-  <loomi-modal name="dashboard-preferences-modal" title="Preferences" show-action-buttons="false" show-close-icon>
-    <div class="proof-pref-grid">
-      <div>
-        <strong>Compact density</strong>
-        <span>Fit more operational rows on screen.</span>
-      </div>
-      <loomi-toggle checked></loomi-toggle>
-      <div>
-        <strong>Daily digest</strong>
-        <span>Send a morning delivery summary.</span>
-      </div>
-      <loomi-toggle checked></loomi-toggle>
-      <div>
-        <strong>Keyboard shortcuts</strong>
-        <span>Enable power-user navigation.</span>
-      </div>
-      <loomi-toggle></loomi-toggle>
-    </div>
-  </loomi-modal>
-
-  <loomi-drawer name="kanban-task-drawer" title="Task details">
-    <div class="kanban-drawer-body">
-      <h4 data-ktd-title>Task</h4>
-      <div class="ktd-meta-grid">
-        <span class="ktd-label">Status</span>
-        <span><loomi-tag data-ktd-status label="To Do" color="primary"></loomi-tag></span>
-        <span class="ktd-label">Team</span>
-        <span data-ktd-team>-</span>
-        <span class="ktd-label">Due date</span>
-        <span data-ktd-date>-</span>
-        <span class="ktd-label">Assignee</span>
-        <button class="ktd-assignee" type="button" data-ktd-reassign>
-          <loomi-avatar data-ktd-avatar size="tiny"></loomi-avatar>
-          <span data-ktd-assignee>-</span>
-          <loomi-icon name="pencil-square"></loomi-icon>
-        </button>
-      </div>
-      <loomi-textarea rows="3" label="Notes" placeholder="Add a note for the team..."></loomi-textarea>
-      <div class="kanban-drawer-actions">
-        <loomi-button size="small" type="secondary" icon="user-circle" data-ktd-reassign>Reassign</loomi-button>
-        <loomi-button size="small" color="primary" icon="check" data-ktd-toggle>Mark as done</loomi-button>
+      <dl class="ha-facts">
+        <div><dt>Plan</dt><dd data-lc-plan>-</dd></div>
+        <div><dt>MRR</dt><dd data-lc-mrr>-</dd></div>
+        <div><dt>Status</dt><dd><loomi-tag data-lc-status tiny rounded></loomi-tag></dd></div>
+      </dl>
+      <h5 class="ha-drawer-sub">Billing history</h5>
+      <loomi-timeline color="primary">
+        <loomi-timeline-item stacked date="Dec 1" content="Invoice paid by card ending 4242" completed></loomi-timeline-item>
+        <loomi-timeline-item stacked date="Nov 14" content="Upgraded plan, prorated charge" completed></loomi-timeline-item>
+        <loomi-timeline-item stacked date="Nov 1" content="Invoice paid by bank transfer" completed></loomi-timeline-item>
+        <loomi-timeline-item stacked date="Oct 3" content="Subscription started"></loomi-timeline-item>
+      </loomi-timeline>
+      <div class="ha-drawer-actions">
+        <loomi-button size="small" type="secondary" icon="envelope" data-lc-email-btn>Email</loomi-button>
+        <loomi-button size="small" icon="receipt-percent" data-lc-credit>Issue credit</loomi-button>
       </div>
     </div>
   </loomi-drawer>
 
-  <loomi-drawer name="kanban-new-task-drawer" title="New task">
-    <div class="kanban-drawer-body">
-      <loomi-input id="knt-title" label="Title" placeholder="What needs doing?" required></loomi-input>
+  <loomi-drawer name="orbit-issue" title="Issue" size="small">
+    <div class="ha-drawer">
+      <p class="ha-issue-id" data-oi-id></p>
+      <h4 class="ha-drawer-title" data-oi-title></h4>
       <loomi-select
-        id="knt-team"
-        label="Team"
-        selected-value="UI/UX"
-        data='[{"label":"UI/UX","value":"UI/UX"},{"label":"Backend","value":"Backend"},{"label":"DevOps","value":"DevOps"},{"label":"Content","value":"Content"},{"label":"Research","value":"Research"},{"label":"Planning","value":"Planning"}]'
+        label="Status"
+        data='[{"label":"Todo","value":"todo"},{"label":"In progress","value":"doing"},{"label":"In review","value":"review"},{"label":"Done","value":"done"}]'
+        data-oi-status
       ></loomi-select>
-      <loomi-datepicker id="knt-date" label="Due date" selected-value="2026-07-21"></loomi-datepicker>
-      <loomi-autocomplete id="knt-assignee" label="Assignee" placeholder="Search teammates"></loomi-autocomplete>
-      <loomi-select
-        id="knt-column"
-        label="Add to"
-        selected-value="todo"
-        data='[{"label":"To Do","value":"todo"},{"label":"In Progress","value":"progress"},{"label":"Done","value":"done"}]'
-      ></loomi-select>
-      <div class="kanban-drawer-actions">
-        <loomi-button size="small" type="secondary" data-knt-cancel>Cancel</loomi-button>
-        <loomi-button size="small" color="primary" icon="plus" data-knt-add>Add task</loomi-button>
+      <dl class="ha-facts">
+        
+        <div><dt>Priority</dt><dd data-oi-priority>-</dd></div>
+        <div><dt>Estimate</dt><dd data-oi-points>-</dd></div>
+        <div><dt>Label</dt><dd><loomi-tag data-oi-label tiny rounded></loomi-tag></dd></div>
+      </dl>
+      <h5 class="ha-drawer-sub">Activity</h5>
+      <loomi-timeline color="primary" data-oi-activity></loomi-timeline>
+      <loomi-textarea rows="2" placeholder="Leave a comment..." data-oi-comment></loomi-textarea>
+      <div class="ha-drawer-actions">
+        <loomi-button size="small" icon="paper-airplane" data-oi-send>Comment</loomi-button>
       </div>
     </div>
   </loomi-drawer>
 
-  <loomi-modal name="kanban-assignee-modal" title="Reassign task" show-action-buttons="false" show-close-icon>
-    <div class="kanban-assignee-body">
-      <p data-kam-task class="kam-task"></p>
-      <loomi-autocomplete id="kam-picker" label="Assign to" placeholder="Search teammates"></loomi-autocomplete>
+  <loomi-modal name="orbit-new-issue" title="New issue" show-action-buttons="false" show-close-icon>
+    <div class="ha-form">
+      <loomi-input label="Title" placeholder="What needs doing?" data-on-title></loomi-input>
+      <div class="ha-form-row">
+        <loomi-select
+          label="Label"
+          selected-value="Core"
+          data='[{"label":"Core","value":"Core"},{"label":"Platform","value":"Platform"},{"label":"Design","value":"Design"},{"label":"Mobile","value":"Mobile"},{"label":"Growth","value":"Growth"}]'
+          data-on-label
+        ></loomi-select>
+        <loomi-select
+          label="Priority"
+          selected-value="medium"
+          data='[{"label":"Urgent","value":"urgent"},{"label":"High","value":"high"},{"label":"Medium","value":"medium"},{"label":"Low","value":"low"}]'
+          data-on-priority
+        ></loomi-select>
+      </div>
+      <div class="ha-drawer-actions">
+        <loomi-button size="small" type="secondary" data-on-cancel>Cancel</loomi-button>
+        <loomi-button size="small" icon="plus" data-on-create>Create issue</loomi-button>
+      </div>
     </div>
   </loomi-modal>
 
-  <div id="proof-toast" class="proof-toast hidden" role="status" aria-live="polite"></div>
+  <loomi-notification placement="bottom-right"></loomi-notification>
 </section>

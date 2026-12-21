@@ -5,6 +5,9 @@ import MarketingHeader from "../components/MarketingHeader.astro";
 import ProductProofDemos from "../components/home-demos/ProductProofDemos.astro";
 import icon from "../assets/icon.png";
 import { buildImportMap } from "../lib/import-map.mjs";
+import { COMPONENT_NAMES } from "../../scripts/loomiui-packages.mjs";
+import { DISPLAY_CATEGORIES, categoryCounts } from "../lib/component-categories.mjs";
+import currentVersion from "../lib/current-version.json";
 import "../styles/home.css";
 
 const importMap = buildImportMap();
@@ -12,15 +15,136 @@ const title = "LoomiUI - One component library for every frontend stack";
 const description =
   "LoomiUI is a framework-agnostic library of Web Components built with Lit, fully themeable through CSS custom properties. Install a single component or the entire library";
 
-const heroFeatures = [
-  { icon: "cube", title: "Framework agnostic", desc: "Works with any stack" },
-  { icon: "shield-check", title: "Accessible foundation", desc: "Keyboard-ready patterns" },
-  { icon: "adjustments-horizontal", title: "Customizable", desc: "CSS variables" },
-  { icon: "sparkles", title: "Light & Dark", desc: "Theme ready" },
-  { icon: "code-bracket", title: "TypeScript", desc: "Fully typed" },
-  { icon: "bolt", title: "Modular", desc: "Install per component" },
+const componentCount = COMPONENT_NAMES.length;
+const counts = categoryCounts();
+
+// The hero's live theme panel: each swatch swaps the --loomi-primary-* ramp on the
+// panel only (home.css holds the ramps), so the components inside recolor
+// without a reload. "indigo" is LoomiUI's own default and sets nothing.
+const brandSwatches = [
+  { key: "indigo", label: "Indigo" },
+  { key: "violet", label: "Violet" },
+  { key: "emerald", label: "Emerald" },
+  { key: "orange", label: "Orange" },
+  { key: "rose", label: "Rose" },
+];
+const radiusOptions = [
+  { key: "sharp", label: "Sharp" },
+  { key: "soft", label: "Soft" },
+  { key: "round", label: "Round" },
 ];
 
+const frameworks = [
+  {
+    key: "react",
+    language: "tsx",
+    label: "React",
+    file: "SaveButton.tsx",
+    code: `import { Button } from "@loomidev/react";
+
+export function SaveButton() {
+  return (
+    <Button color="primary" onClick={save}>
+      Save changes
+    </Button>
+  );
+}`,
+  },
+  {
+    key: "vue",
+    language: "vue",
+    label: "Vue",
+    file: "SaveButton.vue",
+    code: `<script setup>
+import "@loomidev/button";
+</script>
+
+<template>
+  <loomi-button color="primary" @click="save">
+    Save changes
+  </loomi-button>
+</template>`,
+  },
+  {
+    key: "svelte",
+    language: "svelte",
+    label: "Svelte",
+    file: "SaveButton.svelte",
+    code: `<script>
+  import "@loomidev/button";
+</script>
+
+<loomi-button color="primary" onclick={save}>
+  Save changes
+</loomi-button>`,
+  },
+  {
+    key: "angular",
+    language: "html",
+    label: "Angular",
+    file: "save-button.component.html",
+    code: `<!-- with CUSTOM_ELEMENTS_SCHEMA in the component -->
+<loomi-button color="primary" (click)="save()">
+  Save changes
+</loomi-button>`,
+  },
+  {
+    key: "html",
+    language: "html",
+    label: "HTML",
+    file: "index.html",
+    code: `<script type="module">
+  import "@loomidev/button";
+</script>
+
+<loomi-button color="primary" onclick="save()">
+  Save changes
+</loomi-button>`,
+  },
+];
+// The line that uses the button, which each sample highlights.
+const buttonLine = (code: string) =>
+  String(code.split("\n").findIndex((line) => /<(Button|loomi-button)\b/.test(line)) + 1);
+
+
+const capabilities = [
+  {
+    icon: "cursor-arrow-rays",
+    title: "Keyboard and screen readers",
+    desc: "Focus management, arrow-key navigation and ARIA roles are built in, not bolted on.",
+    href: "/foundations/",
+  },
+  {
+    icon: "swatch",
+    title: "Themed with CSS variables",
+    desc: "Change the brand ramp, radius and surfaces with tokens. No build step, no rebuild.",
+    href: "/theming/",
+  },
+  {
+    icon: "language",
+    title: "Translations and RTL",
+    desc: "Every built-in string can be translated, and layouts mirror for right-to-left scripts.",
+    href: "/i18n/",
+  },
+  {
+    icon: "code-bracket-square",
+    title: "React wrappers and types",
+    desc: "Typed React components with onLoomi* event props, or JSX types for the raw tags.",
+    href: "/react/",
+  },
+  {
+    icon: "moon",
+    title: "Light and dark built in",
+    desc: "Every component ships both modes. Add a dark class and the whole UI follows.",
+    href: "/foundations/#dark-mode",
+  },
+  {
+    icon: "sparkles",
+    title: "MCP server for AI editors",
+    desc: "Your coding assistant reads the real component API instead of guessing at attributes.",
+    href: "/mcp-server/",
+  },
+];
 ---
 
 <html lang="en">
@@ -37,360 +161,319 @@ const heroFeatures = [
     <MarketingHeader />
 
     <!-- Hero -->
-    <div class="post-hero-backdrop">
-      <section class="mx-auto max-w-7xl px-6 pb-20 pt-16 sm:pt-20">
-        <div class="grid items-center gap-16 lg:grid-cols-2">
-          <div>
-            <div class="kicker-badge">
-              <span>Open source</span><span class="kicker-dot" aria-hidden="true"></span><span>Built with Lit</span>
+    <section class="hx-hero">
+      <div class="hx-hero-grid-bg" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-24">
+        <div>
+          <a href="/components/" class="hx-release-pill">
+            <span class="hx-release-tag">v{currentVersion.version}</span>
+            <span>{componentCount} components, every one of them free</span>
+            <loomi-icon name="arrow-right" style="width:0.85rem;height:0.85rem"></loomi-icon>
+          </a>
+          <h1 class="hx-hero-title">
+            The UI kit that works
+            <span class="hx-hero-accent">wherever HTML does.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-8 text-gray-600 dark:text-gray-300">
+            LoomiUI is a library of accessible Web Components for React, Vue, Svelte, Angular or plain HTML.
+            Install one component or all of them, and theme everything with CSS variables.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-3">
+            <loomi-button color="primary" size="big" tag="a" href="/installation/" icon="arrow-right" icon-right>Get started</loomi-button>
+            <loomi-button type="secondary" size="big" tag="a" href="/components/">Browse components</loomi-button>
+          </div>
+          <div class="hx-install-line mt-8">
+            <span class="text-gray-400 select-none" aria-hidden="true">$</span>
+            <code id="hero-install-command">npm install @loomidev/components lit</code>
+            <button type="button" class="hx-copy" data-copy-target="hero-install-command" aria-label="Copy install command">
+              <loomi-icon name="clipboard-document" style="width:1rem;height:1rem"></loomi-icon>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live theme panel: real components, recolored in place by the controls above them. -->
+        <div class="hx-studio" id="hx-studio">
+          <div class="hx-studio-bar">
+            <div class="hx-studio-controls" role="group" aria-label="Brand colour">
+              {brandSwatches.map((swatch, i) => (
+                <button
+                  type="button"
+                  class={`hx-swatch hx-swatch-${swatch.key}`}
+                  data-brand={swatch.key}
+                  aria-pressed={i === 0 ? "true" : "false"}
+                  aria-label={`${swatch.label} brand`}
+                  title={swatch.label}
+                ></button>
+              ))}
             </div>
-            <h1 class="mt-5 text-5xl font-bold leading-[1.05] tracking-tight text-gray-950 dark:text-white sm:text-6xl">
-              Beautiful components.<br />
-              Built for <span class="text-primary-600 dark:text-primary-400">every</span> frontend.
-            </h1>
-            <p class="mt-6 max-w-xl text-lg leading-8 text-gray-600 dark:text-gray-300">
-              LoomiUI is a framework-agnostic Web Component library built with modern standards and styled your way.
-            </p>
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-              <loomi-button color="primary" tag="a" href="/installation/" icon="arrow-right" icon-right>Get Started</loomi-button>
-              <loomi-button type="secondary" outline tag="a" href="/components/">Explore Components</loomi-button>
+            <div class="hx-segment" role="group" aria-label="Corner radius">
+              {radiusOptions.map((option) => (
+                <button type="button" data-radius={option.key} aria-pressed={option.key === "soft" ? "true" : "false"}>{option.label}</button>
+              ))}
             </div>
-            <div class="mobile-hero-proof mt-10 lg:hidden" aria-label="LoomiUI component preview">
-              <div><span>Workspace access</span><strong>Invite your team</strong></div>
-              <loomi-input label="Work email" placeholder="you@company.com" size="small"></loomi-input>
-              <loomi-button color="primary" size="small" block>Send invitation</loomi-button>
-            </div>
+            <button type="button" class="hx-mode" id="hx-studio-mode" aria-pressed="false" aria-label="Dark mode">
+              <loomi-icon name="moon" style="width:1rem;height:1rem"></loomi-icon>
+            </button>
           </div>
 
-          <div class="hero-stage relative hidden min-h-[28rem] lg:block" aria-hidden="true">
-            <div class="hero-stage-glow"></div>
-
-            <div class="hero-float absolute left-0 top-2 w-52">
-              <div class="text-xs font-medium text-gray-500 dark:text-gray-400">Sales Overview</div>
-              <div class="mt-1 text-2xl font-bold text-gray-950 dark:text-white">$24,780</div>
-              <div class="mt-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-400">+12.6% vs last month</div>
-              <div class="mt-2 h-9">
-                <loomi-chart
-                  type="line"
-                  color="primary"
-                  style="--loomi-chart-max-height: 2.25rem"
-                  data='[{"label":"1","value":12},{"label":"2","value":18},{"label":"3","value":15},{"label":"4","value":24},{"label":"5","value":21},{"label":"6","value":30}]'
-                ></loomi-chart>
-              </div>
-            </div>
-
-            <div class="hero-float absolute right-2 top-8 flex items-center gap-1.5 font-mono text-xs text-gray-600 dark:text-gray-300">
-              <loomi-icon name="code-bracket" style="width:0.9rem;height:0.9rem"></loomi-icon>
-              loomi-button
-            </div>
-
-            <div class="hero-float absolute left-0 top-56 w-52">
-              <div class="text-xs font-medium text-gray-500 dark:text-gray-400">Weekly Signups</div>
-              <div class="mt-2 h-12">
-                <loomi-chart
-                  type="bar"
-                  color="primary"
-                  color2="success"
-                  style="--loomi-chart-max-height: 3rem"
-                  data='[{"label":"Apr","value":14,"value2":10},{"label":"May","value":18,"value2":15},{"label":"Jun","value":20,"value2":24},{"label":"Jul","value":24,"value2":28}]'
-                ></loomi-chart>
-              </div>
-            </div>
-
-            <!-- z-index bump: every .hero-float sibling shares the same z-index:1 (home.css),
-                 so paint order falls back to DOM order. This card's dropdown menu pops out
-                 over the rating card below it, which comes later in the DOM and would
-                 otherwise paint on top and clip the open menu. -->
-            <div class="hero-float absolute right-0 top-40 w-56" style="z-index:5">
-              <loomi-dropmenu position="auto" hide-after-click style="display:block;width:100%">
-                <div slot="trigger" class="flex w-full cursor-pointer items-center gap-3 border-0 bg-transparent p-0 text-left">
-                  <loomi-avatar image="/avatars/female.jpg" size="small"></loomi-avatar>
-                  <div class="min-w-0 grow">
-                    <div class="truncate text-sm font-semibold text-gray-900 dark:text-white">Alice Wonderland</div>
-                    <div class="truncate text-xs text-gray-500 dark:text-gray-400">alice@loomiui.com</div>
-                  </div>
-                  <loomi-icon name="chevron-down" style="width:1rem;height:1rem;color:#9ca3af"></loomi-icon>
+          <div class="hx-studio-stage hx-radius-soft" id="hx-studio-stage">
+            <div class="hx-studio-card">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="hx-studio-eyebrow">New workspace</div>
+                  <div class="hx-studio-heading">Invite your team</div>
                 </div>
-                <loomi-dropmenu-item icon="user-circle">Profile</loomi-dropmenu-item>
-                <loomi-dropmenu-item icon="cog-6-tooth">Settings</loomi-dropmenu-item>
-                <loomi-dropmenu-item divider></loomi-dropmenu-item>
-                <loomi-dropmenu-item icon="arrow-right-on-rectangle" variant="destructive">Log out</loomi-dropmenu-item>
-              </loomi-dropmenu>
-            </div>
-
-            <div class="hero-float absolute bottom-24 right-10 flex items-center gap-2">
-              <loomi-rating rating="5" name="hero-rating" clickable="false" color="orange"></loomi-rating>
-              <span class="text-xs font-semibold text-gray-600 dark:text-gray-300">4.9 out of 5</span>
-            </div>
-
-            <div class="hero-float hero-float-round absolute bottom-0 left-10 flex items-center gap-3">
-              <loomi-icon name="bolt" style="width:1rem;height:1rem;color:#9ca3af"></loomi-icon>
-              <loomi-toggle checked></loomi-toggle>
+                <loomi-tag label="Free plan" color="primary" shade="light"></loomi-tag>
+              </div>
+              <div class="mt-5 grid gap-4">
+                <loomi-input label="Workspace name" value="Northstar Ops"></loomi-input>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <loomi-select
+                    label="Region"
+                    selected-value="eu"
+                    data='[{"label":"Europe (Frankfurt)","value":"eu"},{"label":"US East","value":"us"},{"label":"Asia Pacific","value":"ap"}]'
+                  ></loomi-select>
+                  <loomi-datepicker label="Start date"></loomi-datepicker>
+                </div>
+                <div class="hx-studio-row">
+                  <div>
+                    <div class="text-sm font-medium">Single sign-on</div>
+                    <div class="text-xs hx-muted">Require SSO for everyone</div>
+                  </div>
+                  <loomi-toggle checked></loomi-toggle>
+                </div>
+                <div>
+                  <div class="mb-2 flex justify-between text-xs hx-muted"><span>Seats used</span><span>7 of 10</span></div>
+                  <loomi-progress-bar percentage="70"></loomi-progress-bar>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-3">
+                <div class="flex -space-x-2">
+                  <loomi-avatar image="/avatars/female.jpg" size="small"></loomi-avatar>
+                  <loomi-avatar image="/avatars/male.jpg" size="small"></loomi-avatar>
+                  <loomi-avatar image="/avatars/female2.jpg" size="small"></loomi-avatar>
+                </div>
+                <div class="flex gap-2">
+                  <loomi-button type="secondary" size="small">Cancel</loomi-button>
+                  <loomi-button color="primary" size="small" icon="paper-airplane">Send invites</loomi-button>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Hero feature strip -->
-    <section class="border-t border-gray-100 dark:border-gray-900">
-      <div class="mx-auto max-w-7xl px-6 py-12">
-        <div class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
-          {heroFeatures.map((item) => (
-            <div class="flex items-start gap-2.5">
-              <span class="hero-bullet-icon"><loomi-icon name={item.icon} style="width:1rem;height:1rem"></loomi-icon></span>
-              <div>
-                <div class="text-sm font-semibold text-gray-900 dark:text-white lg:whitespace-nowrap">{item.title}</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">{item.desc}</div>
-              </div>
-            </div>
-          ))}
+          <p class="hx-studio-caption">These are the real components. Pick a colour, radius or mode to retheme them.</p>
         </div>
       </div>
     </section>
 
-    <!-- One library, every stack -->
-    <section class="border-t border-gray-100 dark:border-gray-900">
-      <div class="mx-auto max-w-6xl px-6 py-20 text-center">
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">One component library for every frontend stack</h2>
-        <p class="mt-3 text-gray-600 dark:text-gray-400">Write once. Use anywhere.</p>
-
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {["App.jsx", "App.vue", "App.svelte", "index.html"].map((file) => (
-            <div class="stack-card">
-              <div class="stack-card-code">
-                <div class="stack-card-filename">{file}</div>
-                <pre><code>&lt;<span class="text-sky-400">loomi-button</span> <span class="text-violet-300">radius</span>=<span class="text-emerald-300">"full"</span>&gt;
-  Save User
-&lt;/<span class="text-sky-400">loomi-button</span>&gt;</code></pre>
-              </div>
-              <div class="stack-card-render">
-                <loomi-button radius="full">Save User</loomi-button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <p class="mt-10 text-sm text-gray-500 dark:text-gray-400">
-          Works with React, Vue, Svelte, Angular, Solid, Qwik and any web project.
-        </p>
-        <a href="/installation/" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300">
-          See all integrations
-          <loomi-icon name="arrow-right" style="width:0.9rem;height:0.9rem"></loomi-icon>
-        </a>
+    <!-- Facts strip -->
+    <section class="hx-facts">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-px px-6 sm:grid-cols-4">
+        <div class="hx-fact"><strong>{componentCount}</strong><span>components</span></div>
+        <div class="hx-fact"><strong>1</strong><span>dependency: Lit</span></div>
+        <div class="hx-fact"><strong>5+</strong><span>frameworks, one API</span></div>
+        <div class="hx-fact"><strong>MIT</strong><span>free and open source</span></div>
       </div>
     </section>
 
-    <!-- Everything you need to build -->
-    <section id="home-component-showcase" class="border-t border-gray-100 bg-gray-50/60 dark:border-gray-900 dark:bg-gray-900/20">
-      <div class="mx-auto max-w-6xl px-6 py-20">
-        <div class="text-center">
-          <div class="feature-kicker">Core building blocks</div>
-          <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">From a single control to a complete workflow</h2>
-          <p class="mt-3 text-gray-600 dark:text-gray-400">
-            A representative set of LoomiUI primitives. Browse the gallery when you need the full catalog.
+    <!-- Write once -->
+    <section class="hx-section">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1fr_1.15fr]">
+        <div>
+          <div class="hx-kicker">Framework agnostic</div>
+          <h2 class="hx-h2">Learn it once. Keep it when you switch stacks.</h2>
+          <p class="mt-4 text-gray-600 dark:text-gray-400">
+            LoomiUI components are standard custom elements, so the same tag, attributes and events work in every
+            framework. React gets typed wrappers on top. Rewriting your frontend no longer means replacing your
+            component library.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-gray-700 dark:text-gray-300">
+            <li class="hx-check"><loomi-icon name="check-circle"></loomi-icon>Install the whole library or a single package</li>
+            <li class="hx-check"><loomi-icon name="check-circle"></loomi-icon>Shadow DOM keeps your CSS and ours apart</li>
+            <li class="hx-check"><loomi-icon name="check-circle"></loomi-icon>Works with server rendering and plain static pages</li>
+          </ul>
+          <a href="/installation/" class="hx-link mt-7">
+            Installation for each framework
+            <loomi-icon name="arrow-right"></loomi-icon>
+          </a>
+        </div>
+
+        <div class="hx-code-window dark">
+          <div class="hx-code-tabs" role="tablist" aria-label="Framework">
+            {frameworks.map((fw, i) => (
+              <button type="button" role="tab" id={`fw-tab-${fw.key}`} aria-controls={`fw-panel-${fw.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? "0" : "-1"} data-fw={fw.key}>{fw.label}</button>
+            ))}
+          </div>
+          {frameworks.map((fw, i) => (
+            <div class="hx-code-panel" role="tabpanel" id={`fw-panel-${fw.key}`} aria-labelledby={`fw-tab-${fw.key}`} hidden={i !== 0}>
+              <loomi-code-block language={fw.language} filename={fw.file} line-numbers highlight-lines={buttonLine(fw.code)}>{fw.code}</loomi-code-block>
+            </div>
+          ))}
+          <div class="hx-code-result">
+            <span class="hx-code-result-label">Renders the same everywhere</span>
+            <loomi-button color="primary" icon="check">Save changes</loomi-button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento gallery -->
+    <section id="home-component-showcase" class="hx-section hx-section-tint">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <div class="hx-kicker">{componentCount} components</div>
+          <h2 class="hx-h2">From a single input to a whole product</h2>
+          <p class="mt-4 text-gray-600 dark:text-gray-400">
+            Form controls, data display, overlays, navigation and media. Everything below is live, so try it.
           </p>
         </div>
 
-        <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div class="component-tile" data-cat="layout" data-href="/components/button/">
-            <div class="component-tile-preview">
-              <loomi-button color="primary">Button</loomi-button>
-            </div>
-            <div class="component-tile-label">Button</div>
-          </div>
-
-          <div class="component-tile" data-cat="data-entry" data-href="/components/input/">
-            <div class="component-tile-preview">
-              <loomi-input placeholder="Type something..." size="small"></loomi-input>
-            </div>
-            <div class="component-tile-label">Input</div>
-          </div>
-
-          <div class="component-tile" data-cat="data-entry" data-href="/components/select/">
-            <div class="component-tile-preview">
-              <loomi-select placeholder="Select an option" size="small"></loomi-select>
-            </div>
-            <div class="component-tile-label">Select</div>
-          </div>
-
-
-
-
-
-
-
-          <div class="component-tile" data-cat="overlay" data-href="/components/modal/">
-            <div class="component-tile-preview">
-              <loomi-button size="small" color="primary" onclick="showLoomiModal('grid-modal-demo')">Open Modal</loomi-button>
-              <loomi-modal name="grid-modal-demo" title="A real modal">
-                This modal is the actual <code>@loomidev/modal</code> package — not a screenshot.
-              </loomi-modal>
-            </div>
-            <div class="component-tile-label">Modal</div>
-          </div>
-
-          <div class="component-tile" data-cat="data-display" data-href="/components/table/">
-            <div class="component-tile-preview w-full">
-              <loomi-table compact data='[{"Name":"Olivia Rhye","Status":"Active"},{"Name":"Liam Carter","Status":"Invited"}]'></loomi-table>
-            </div>
-            <div class="component-tile-label">Table</div>
-          </div>
-
-
-          <div class="component-tile" data-cat="feedback" data-href="/components/alert/">
-            <div class="component-tile-preview w-full">
-              <loomi-alert type="success" class="w-full text-xs">Success! Your changes were saved.</loomi-alert>
-            </div>
-            <div class="component-tile-label">Alert</div>
-          </div>
-
-          <div class="component-tile" data-cat="data-display" data-href="/components/chart/">
-            <div class="component-tile-preview w-full">
-              <loomi-chart type="line" color="primary" show-y-axis="false" data='[{"label":"Mon","value":18},{"label":"Tue","value":26},{"label":"Wed","value":22},{"label":"Thu","value":34},{"label":"Fri","value":31}]' style="height:4.5rem;width:100%;display:block"></loomi-chart>
-            </div>
-            <div class="component-tile-label">Chart</div>
-          </div>
-
-
-
-
-
-
-
-          <div class="component-tile" data-cat="data-display" data-href="/components/calendar/">
-            <div class="component-tile-preview w-full">
-              <div style="height:5.5rem;width:100%;overflow:hidden">
-                <loomi-calendar view="week" week-starts="monday" style="display:block;width:140%;transform:scale(.58);transform-origin:top left"></loomi-calendar>
+        <div class="hx-bento mt-12">
+          <article class="hx-tile hx-tile-wide">
+            <header><span>Data display</span><a href="/components/chart/">Chart</a></header>
+            <div class="hx-tile-body">
+              <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <div class="text-xs hx-muted">Monthly recurring revenue</div>
+                  <div class="text-3xl font-bold tracking-tight">$48,210</div>
+                </div>
+                <loomi-tag label="+18.2%" color="success" shade="light"></loomi-tag>
               </div>
+              <loomi-chart
+                type="line"
+                color="primary"
+                style="--loomi-chart-max-height: 9rem; display:block; margin-top:1rem"
+                data='[{"label":"Jan","value":21},{"label":"Feb","value":24},{"label":"Mar","value":23},{"label":"Apr","value":29},{"label":"May","value":34},{"label":"Jun","value":33},{"label":"Jul","value":41},{"label":"Aug","value":48}]'
+              ></loomi-chart>
             </div>
-            <div class="component-tile-label">Calendar</div>
-          </div>
+          </article>
 
+          <article class="hx-tile">
+            <header><span>Data entry</span><a href="/components/otp/">OTP</a></header>
+            <div class="hx-tile-body hx-tile-center">
+              <div class="text-sm font-medium">Enter the code we sent you</div>
+              <loomi-otp></loomi-otp>
+            </div>
+          </article>
 
+          <article class="hx-tile">
+            <header><span>Feedback</span><a href="/components/rating/">Rating</a></header>
+            <div class="hx-tile-body hx-tile-center">
+              <loomi-rating rating="4" name="bento-rating" size="medium"></loomi-rating>
+              <div class="text-xs hx-muted">Click a star to rate</div>
+            </div>
+          </article>
+
+          <article class="hx-tile">
+            <header><span>Data entry</span><a href="/components/slider/">Slider</a></header>
+            <div class="hx-tile-body hx-tile-center">
+              <loomi-slider label="Budget" range min="0" max="100" selected="20" selected-end="65" value-prefix="$" value-suffix="k" style="width:100%"></loomi-slider>
+            </div>
+          </article>
+
+          <article class="hx-tile hx-tile-tall">
+            <header><span>Data display</span><a href="/components/chat/">Chat</a></header>
+            <div class="hx-tile-body hx-chat">
+              <loomi-chat-message text="Can we ship the billing page today?" sender="Sara" sender-id="sara" show-avatar show-sender></loomi-chat-message>
+              <loomi-chat-message text="QA signed off this morning. Merging now." sender="You" sender-id="you" bubble-color="primary" outgoing></loomi-chat-message>
+              <loomi-chat-message text="🎉 Perfect, thanks!" sender="Sara" sender-id="sara" show-avatar></loomi-chat-message>
+            </div>
+          </article>
+
+          <article class="hx-tile hx-tile-wide">
+            <header><span>Navigation</span><a href="/components/navbar/">Navbar <em>New</em></a></header>
+            <div class="hx-tile-body">
+              <div class="hx-nav-frame">
+                <loomi-navbar collapse-below="30rem">
+                  <a slot="brand" href="#" onclick="return false">Northstar</a>
+                  <a href="#" aria-current="page" onclick="return false">Overview</a>
+                  <a href="#" onclick="return false">Orders</a>
+                  <a href="#" onclick="return false">Reports</a>
+                  <loomi-button slot="actions" size="small" color="primary">New order</loomi-button>
+                </loomi-navbar>
+              </div>
+              <p class="mt-3 text-xs hx-muted">Links move into a drawer on narrow screens.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="hx-categories mt-10">
+          {DISPLAY_CATEGORIES.map((cat) => (
+            <a href={`/components/?category=${cat.key}`} class="hx-category">
+              <loomi-icon name={cat.icon}></loomi-icon>
+              <span>{cat.label}</span>
+              <span class="hx-count">{counts[cat.key]}</span>
+            </a>
+          ))}
         </div>
 
         <div class="mt-10 flex flex-wrap justify-center gap-3">
-          <loomi-button color="primary" tag="a" href="/components/">Explore all components</loomi-button>
-          <loomi-button type="secondary" tag="a" href="/playground/">Try the Playground</loomi-button>
+          <loomi-button color="primary" tag="a" href="/components/">Explore all {componentCount} components</loomi-button>
+          <loomi-button type="secondary" tag="a" href="/playground/">Open the playground</loomi-button>
         </div>
-      </div>
-    </section>
-
-    <!-- Themed with CSS variables -->
-    <section id="home-theme-showcase" class="border-t border-gray-100 dark:border-gray-900">
-      <div class="mx-auto max-w-6xl px-6 py-20 text-center">
-        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Themed with CSS variables</h2>
-        <p class="mt-3 text-gray-600 dark:text-gray-400">Fully customizable. Works with your design system.</p>
-
-        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div class="theme-preview-card">
-              <div class="theme-mini-stack">
-                <loomi-button color="primary" size="small">Primary</loomi-button>
-                <loomi-input placeholder="Input field" size="small"></loomi-input>
-                <loomi-select placeholder="Dropdown" size="small"></loomi-select>
-              </div>
-            </div>
-            <div class="theme-preview-label">Light</div>
-          </div>
-
-          <div>
-            <div class="dark theme-preview-card">
-              <div class="theme-mini-stack">
-                <loomi-button color="primary" size="small">Primary</loomi-button>
-                <loomi-input placeholder="Input field" size="small"></loomi-input>
-                <loomi-select placeholder="Dropdown" size="small"></loomi-select>
-              </div>
-            </div>
-            <div class="theme-preview-label">Dark</div>
-          </div>
-
-          <div>
-            <div class="theme-preview-card theme-preview-card-split">
-              <div class="theme-mini-stack">
-                <loomi-button color="primary" size="small">Primary</loomi-button>
-                <loomi-input placeholder="Input field" size="small"></loomi-input>
-                <loomi-select placeholder="Dropdown" size="small"></loomi-select>
-              </div>
-              <div class="dark theme-mini-stack">
-                <loomi-button color="primary" size="small">Primary</loomi-button>
-                <loomi-input placeholder="Input field" size="small"></loomi-input>
-                <loomi-select placeholder="Dropdown" size="small"></loomi-select>
-              </div>
-            </div>
-            <div class="theme-preview-label">Auto (System)</div>
-          </div>
-
-          <div>
-            <div class="theme-preview-card theme-card-brand">
-              <div class="theme-mini-stack">
-                <loomi-button color="primary" size="small">Primary</loomi-button>
-                <loomi-input placeholder="Input field" size="small"></loomi-input>
-                <loomi-select placeholder="Dropdown" size="small"></loomi-select>
-              </div>
-            </div>
-            <div class="theme-preview-label">Brand</div>
-          </div>
-        </div>
-
-        <a href="/theming/" class="mt-10 inline-flex items-center gap-1 text-sm font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300">
-          Learn how theming works
-          <loomi-icon name="arrow-right" style="width:0.9rem;height:0.9rem"></loomi-icon>
-        </a>
       </div>
     </section>
 
     <ProductProofDemos />
 
-    <section class="border-t border-gray-100 dark:border-gray-900">
-      <div class="mx-auto max-w-6xl px-6 py-20">
-        <div class="mx-auto max-w-2xl text-center">
-          <div class="feature-kicker">Choose your starting point</div>
-          <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Use the open library. Add Pro when the product needs more.</h2>
-          <p class="mt-4 text-gray-600 dark:text-gray-400">The same LoomiUI component foundation supports both paths, so you can start small without rebuilding later.</p>
+    <!-- Capabilities -->
+    <section class="hx-section">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="max-w-2xl">
+          <div class="hx-kicker">Production ready</div>
+          <h2 class="hx-h2">The parts you'd otherwise build yourself</h2>
         </div>
-        <div class="home-path-grid mt-10">
-          <article class="home-path-card">
-            <span>Open source</span>
-            <h3>Build with individual components</h3>
-            <p>Install only what you need, customize it with CSS variables, and use it in any frontend stack.</p>
+        <div class="hx-cap-grid mt-12">
+          {capabilities.map((cap) => (
+            <a href={cap.href} class="hx-cap">
+              <span class="hx-cap-icon"><loomi-icon name={cap.icon}></loomi-icon></span>
+              <h3>{cap.title}</h3>
+              <p>{cap.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Open source / Pro -->
+    <section class="hx-section hx-section-tint">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="hx-paths">
+          <article class="hx-path">
+            <div class="hx-path-label">Open source · MIT</div>
+            <h3>Every component, free</h3>
+            <p>All {componentCount} components, the theme tokens, React wrappers and the MCP server. No component is held back for a paid plan.</p>
             <loomi-button type="secondary" tag="a" href="/components/">Explore components</loomi-button>
           </article>
-          <article class="home-path-card is-pro">
-            <span>LoomiUI Pro</span>
-            <h3>Start from complete product foundations</h3>
-            <p>Add application templates, production theme presets, design resources, and private tooling.</p>
-            <loomi-button color="primary" tag="a" href="/pro/">Explore LoomiUI Pro</loomi-button>
+          <article class="hx-path hx-path-pro">
+            <div class="hx-path-label">LoomiUI Pro</div>
+            <h3>Start from a complete app</h3>
+            <p>Complete apps, starting with a SaaS Starter, plus templates, themes and a Figma library. All built from the same open components.</p>
+            <loomi-button color="primary" tag="a" href="/pro/">See what's in Pro</loomi-button>
           </article>
         </div>
       </div>
     </section>
 
     <!-- Install CTA -->
-    <section class="cta-band">
-      <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-2">
-        <div>
-          <h2 class="text-3xl font-bold text-white sm:text-4xl">Install LoomiUI and ship your first component.</h2>
-          <p class="mt-4 max-w-md text-gray-300">Choose your package manager, add the library, and follow the installation guide for your stack.</p>
-          <a href="/installation/" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-300 hover:text-primary-200">
-            Read the installation guide
-            <loomi-icon name="arrow-right" style="width:1rem;height:1rem"></loomi-icon>
-          </a>
-        </div>
-
-        <div class="cta-install-card">
-          <div class="flex flex-wrap gap-1" id="pm-tabs" role="tablist">
+    <section class="hx-cta">
+      <div class="mx-auto max-w-4xl px-6 py-24 text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-5xl">Ship your first component in a minute.</h2>
+        <p class="mx-auto mt-5 max-w-xl text-gray-300">Add the library with your package manager, import a component, and drop its tag into your page.</p>
+        <div class="hx-cta-install mx-auto mt-10">
+          <div class="flex flex-wrap justify-center gap-1" id="pm-tabs" role="group" aria-label="Package manager">
             {["npm", "pnpm", "yarn", "bun"].map((pm, i) => (
-              <button type="button" role="tab" class="pm-tab" aria-selected={i === 0 ? "true" : "false"} data-pm={pm}>{pm}</button>
+              <button type="button" class="pm-tab" aria-pressed={i === 0 ? "true" : "false"} data-pm={pm}>{pm}</button>
             ))}
           </div>
-          <div class="mt-3 flex items-center justify-between gap-3 rounded-lg bg-gray-950 px-4 py-3">
-            <code id="pm-install-command" class="overflow-x-auto whitespace-nowrap font-mono text-sm text-gray-100">npm install @loomidev/components lit</code>
-            <button type="button" id="pm-copy" aria-label="Copy install command" class="shrink-0 rounded-md p-1.5 text-gray-400 hover:bg-white/10 hover:text-white">
+          <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/40 px-5 py-4">
+            <code id="pm-install-command" class="overflow-x-auto whitespace-nowrap text-left font-mono text-sm text-gray-100">npm install @loomidev/components lit</code>
+            <button type="button" class="hx-copy hx-copy-dark" data-copy-target="pm-install-command" aria-label="Copy install command">
               <loomi-icon name="clipboard-document" style="width:1rem;height:1rem"></loomi-icon>
             </button>
           </div>
+        </div>
+        <div class="mt-10 flex flex-wrap justify-center gap-3">
+          <loomi-button color="primary" size="big" tag="a" href="/installation/" icon="arrow-right" icon-right>Read the installation guide</loomi-button>
         </div>
       </div>
     </section>
@@ -405,10 +488,10 @@ const heroFeatures = [
               loomi UI
             </a>
             <p class="mt-3 max-w-xs text-sm text-gray-400">
-              A modern, accessible, and customizable Web Component library for every frontend stack.
+              Accessible, themeable Web Components for every frontend stack.
             </p>
             <a
-              href="https://github.com/loomidev/loomiui-docs"
+              href="https://github.com/loomidev/loomiui"
               aria-label="GitHub"
               class="mt-4 inline-flex rounded-lg p-2 text-gray-400 hover:bg-white/5 hover:text-white"
             >
@@ -436,7 +519,7 @@ const heroFeatures = [
           <div>
             <div class="footer-heading">Resources</div>
             <ul class="mt-4 space-y-3 text-sm">
-              <li><a href="https://github.com/loomidev/loomiui-docs" class="footer-link">GitHub</a></li>
+              <li><a href="https://github.com/loomidev/loomiui" class="footer-link">GitHub</a></li>
               <li><a href="/architecture/" class="footer-link">Architecture</a></li>
               <li><a href="/contributing/" class="footer-link">Contributing</a></li>
               <li><a href="/rtl-support/" class="footer-link">RTL Support</a></li>
@@ -446,10 +529,10 @@ const heroFeatures = [
           <div>
             <div class="footer-heading">Community</div>
             <ul class="mt-4 space-y-3 text-sm">
-              <li><a href="https://github.com/loomidev/loomiui-docs/issues" class="footer-link">Report an issue</a></li>
-              <li><a href="https://github.com/loomidev/loomiui-docs/discussions" class="footer-link">Discussions</a></li>
+              <li><a href="https://github.com/loomidev/loomiui/issues" class="footer-link">Report an issue</a></li>
+              <li><a href="https://github.com/loomidev/loomiui/releases" class="footer-link">Releases</a></li>
             </ul>
-            <a href="https://github.com/loomidev/loomiui-docs" class="footer-star-callout">
+            <a href="https://github.com/loomidev/loomiui" class="footer-star-callout">
               <span class="font-semibold text-white">⭐ Star us on GitHub</span>
               <span class="mt-1 block text-gray-400">Help us build the best UI library for the web.</span>
             </a>
@@ -463,25 +546,44 @@ const heroFeatures = [
     </footer>
 
     <script type="module" is:inline>
+      // Above the fold: loaded straight away.
       import "@loomidev/button";
       import "@loomidev/icon";
-      import "@loomidev/avatar";
-      import "@loomidev/chart";
-      import "@loomidev/rating";
       import "@loomidev/input";
+      import "@loomidev/select";
+      import "@loomidev/datepicker";
       import "@loomidev/toggle";
-      import "@loomidev/dropmenu";
+      import "@loomidev/tag";
+      import "@loomidev/progress";
+      import "@loomidev/avatar";
 
-      const loadedPackages = new Set(["button", "icon", "avatar", "chart", "rating", "input", "toggle", "dropmenu"]);
+      // The panel's moon button switches the whole site, the same way the header's theme
+      // switcher does: LoomiUI's dark mode is page-wide (a dark class on <html>), so a
+      // class on the panel alone would only restyle some components.
+      import { applyLoomiTheme } from "@loomidev/theme-switcher";
+      const modeButton = document.getElementById("hx-studio-mode");
+      const syncModeButton = () => {
+        const dark = document.documentElement.classList.contains("dark");
+        modeButton?.setAttribute("aria-pressed", String(dark));
+        modeButton?.querySelector("loomi-icon")?.setAttribute("name", dark ? "sun" : "moon");
+      };
+      modeButton?.addEventListener("click", () => {
+        applyLoomiTheme(document.documentElement.classList.contains("dark") ? "light" : "dark");
+      });
+      new MutationObserver(syncModeButton).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      syncModeButton();
+
+      const loadedPackages = new Set(["button", "icon", "input", "select", "datepicker", "toggle", "tag", "progress", "avatar"]);
       const loadPackages = async (names) => {
         const pending = names.filter((name) => !loadedPackages.has(name));
         pending.forEach((name) => loadedPackages.add(name));
         await Promise.all(pending.map((name) => import("@loomidev/" + name)));
       };
+      // Further down: each group loads as its section nears the viewport.
       const groups = new Map([
-        [document.getElementById("home-component-showcase"), ["select", "modal", "table", "alert", "calendar"]],
-        [document.getElementById("home-theme-showcase"), ["select"]],
-        [document.querySelector(".proof-band"), ["card", "tag", "password", "select", "checkbox", "textarea", "datepicker", "date-range-picker", "modal", "tooltip", "table", "bell", "button-group", "tab", "horizontal-line-graph", "sortable", "progress", "drawer", "autocomplete", "calendar", "chat"]],
+        [document.querySelector(".hx-code-window"), ["code-block"]],
+        [document.getElementById("home-component-showcase"), ["chart", "otp", "chat", "rating", "slider", "navbar"]],
+        [document.querySelector(".proof-band"), ["tab", "chart", "button-group", "table", "tag", "avatar", "input", "drawer", "timeline", "textarea", "modal", "select", "notification", "progress"]],
       ]);
       const sectionObserver = new IntersectionObserver((entries) => {
         for (const entry of entries) {
@@ -498,48 +600,87 @@ const heroFeatures = [
     </script>
 
     <script>
-      const tiles = document.querySelectorAll<HTMLElement>(".component-tile");
-      tiles.forEach((tile) => {
-        const link = document.createElement("a");
-        link.className = "component-tile-link";
-        link.href = tile.dataset.href ?? "/components/";
-        link.setAttribute("aria-label", `View ${tile.querySelector(".component-tile-label")?.textContent?.trim() ?? "component"} documentation`);
-        tile.append(link);
-      });
-      document.querySelectorAll<HTMLElement>(".component-tile-preview").forEach((preview) => {
-        preview.setAttribute("inert", "");
-        preview.setAttribute("aria-hidden", "true");
-      });
-    </script>
+      // Hero theme panel: brand ramp, control radius and light/dark, scoped to the panel.
+      const stage = document.getElementById("hx-studio-stage");
+      const studio = document.getElementById("hx-studio");
+      const pressOnly = (buttons: NodeListOf<HTMLElement>, active: HTMLElement) =>
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === active)));
 
-    <script>
-      // Install CTA: swap the displayed command per package manager and copy it —
-      // both read straight from this map, no server round-trip.
+      const swatches = studio?.querySelectorAll<HTMLElement>("[data-brand]");
+      swatches?.forEach((swatch) =>
+        swatch.addEventListener("click", () => {
+          if (!stage || !swatches) return;
+          stage.dataset.brand = swatch.dataset.brand ?? "indigo";
+          pressOnly(swatches, swatch);
+        }),
+      );
+
+      const radii = studio?.querySelectorAll<HTMLElement>("[data-radius]");
+      radii?.forEach((button) =>
+        button.addEventListener("click", () => {
+          if (!stage || !radii) return;
+          stage.classList.remove("hx-radius-sharp", "hx-radius-soft", "hx-radius-round");
+          stage.classList.add(`hx-radius-${button.dataset.radius}`);
+          pressOnly(radii, button);
+        }),
+      );
+
+      // Framework tabs, with arrow-key movement between them.
+      const fwTabs = [...document.querySelectorAll<HTMLButtonElement>(".hx-code-tabs [data-fw]")];
+      const selectTab = (tab: HTMLButtonElement, focus = false) => {
+        for (const t of fwTabs) {
+          const on = t === tab;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
+          if (panel) panel.hidden = !on;
+        }
+        if (focus) tab.focus();
+      };
+      fwTabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", (e) => {
+          const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (step) {
+            e.preventDefault();
+            selectTab(fwTabs[(i + step + fwTabs.length) % fwTabs.length], true);
+          } else if (e.key === "Home" || e.key === "End") {
+            e.preventDefault();
+            selectTab(fwTabs[e.key === "Home" ? 0 : fwTabs.length - 1], true);
+          }
+        });
+      });
+
+      // Install commands: swap per package manager, and copy any command on the page.
       const PM_COMMANDS: Record<string, string> = {
         npm: "npm install @loomidev/components lit",
         pnpm: "pnpm add @loomidev/components lit",
         yarn: "yarn add @loomidev/components lit",
         bun: "bun add @loomidev/components lit",
       };
-      const pmTabsBar = document.getElementById("pm-tabs");
+      const pmButtons = document.querySelectorAll<HTMLElement>("#pm-tabs [data-pm]");
       const pmCommand = document.getElementById("pm-install-command");
-      pmTabsBar?.addEventListener("click", (e) => {
-        const target = e.target;
-        if (!(target instanceof Element)) return;
-        const tab = target.closest("button[data-pm]");
-        if (!(tab instanceof HTMLElement) || !pmCommand) return;
-        for (const t of pmTabsBar.querySelectorAll("button[data-pm]")) {
-          t.setAttribute("aria-selected", String(t === tab));
-        }
-        pmCommand.textContent = PM_COMMANDS[tab.dataset.pm ?? "npm"] ?? PM_COMMANDS.npm;
-      });
-      document.getElementById("pm-copy")?.addEventListener("click", () => {
-        if (pmCommand?.textContent) void navigator.clipboard.writeText(pmCommand.textContent);
-      });
+      pmButtons.forEach((button) =>
+        button.addEventListener("click", () => {
+          if (!pmCommand) return;
+          pressOnly(pmButtons, button);
+          pmCommand.textContent = PM_COMMANDS[button.dataset.pm ?? "npm"] ?? PM_COMMANDS.npm;
+        }),
+      );
+      document.querySelectorAll<HTMLElement>("[data-copy-target]").forEach((button) =>
+        button.addEventListener("click", async () => {
+          const text = document.getElementById(button.dataset.copyTarget ?? "")?.textContent;
+          if (!text) return;
+          await navigator.clipboard.writeText(text);
+          const iconEl = button.querySelector("loomi-icon");
+          iconEl?.setAttribute("name", "check");
+          setTimeout(() => iconEl?.setAttribute("name", "clipboard-document"), 1500);
+        }),
+      );
     </script>
 
     <script>
-      import "../scripts/product-proof-demos.ts";
+      import "../scripts/home-apps.ts";
     </script>
   </body>
 </html>

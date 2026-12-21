@@ -1,21 +1,23 @@
 ---
 import ProLandingShell from "./ProLandingShell.astro";
+import ProAppsSection from "./ProAppsSection.astro";
 import { PRO_LICENSING_URL } from "../lib/pro-licensing.mjs";
 
 const title = "LoomiUI Pro";
-const description = "Production-ready templates, themes, design resources, and tooling for teams building with LoomiUI.";
+const description = "Complete apps, application templates, themes and a Figma library for teams building with LoomiUI.";
 
 const workflow = [
-  { number: "01", title: "Choose a foundation", description: "Start from a complete application template or a production-ready theme preset." },
-  { number: "02", title: "Adapt it to your product", description: "Use shared tokens, real screens, and framework variants instead of disconnected examples." },
-  { number: "03", title: "Ship and keep moving", description: "Rely on private documentation, tooling, updates, and reusable product patterns." },
+  { number: "01", title: "Choose a foundation", description: "Start from an application template that already has its screens, navigation and states." },
+  { number: "02", title: "Adapt it to your product", description: "Change the theme, connect your own data, and keep the screens you need." },
+  { number: "03", title: "Ship and keep moving", description: "The source is yours to edit, with a year of updates and support." },
 ];
 
 const included = [
-  { icon: "rectangle-stack", title: "Application templates", description: "Admin, SaaS, CRM, and analytics product foundations across four framework choices.", href: "/pro/templates/" },
-  { icon: "swatch", title: "Themes and tokens", description: "Twelve presets, semantic design tokens, visual editing, and multiple export formats.", href: "/pro/themes/" },
-  { icon: "beaker", title: "Design resources", description: "A matching Figma kit, product frames, brand assets, and launch-ready visuals.", href: "/pro/themes/figma-kit/" },
-  { icon: "command-line", title: "Production tooling", description: "CLI workflows, private packages, upgrade guidance, and customer-ready releases.", href: "/cli/" },
+  { icon: "rocket-launch", title: "Complete apps", description: "SaaS Starter first, then booking, help desk, invoicing and CRM.", href: "#apps" },
+  { icon: "rectangle-stack", title: "Application templates", description: "Admin, SaaS, CRM and analytics interfaces, with sample data to replace with your own.", href: "/pro/templates/" },
+  { icon: "swatch", title: "Themes", description: "Ready-made light and dark themes to start your brand from.", href: "/pro/themes/" },
+  { icon: "beaker", title: "Figma library", description: "Components and variables that use the same names as the code.", href: "/pro/themes/figma-kit/" },
+  { icon: "command-line", title: "Command-line tool", description: "Create a project from a template and switch its theme.", href: "/cli/" },
 ];
 ---
 
@@ -25,11 +27,11 @@ const included = [
       <div class="feature-kicker">A production layer for LoomiUI</div>
       <h1>Ship complete product surfaces, not component demos</h1>
       <p>
-        LoomiUI Pro gives your team application foundations, brand-ready themes, matching design assets, and the tooling needed to move from idea to production faster.
+        Every LoomiUI component is free. Pro adds the product around them: complete apps you can build on, templates with the screens done, themes, and a matching Figma library.
       </p>
       <div class="pro-hero-actions">
-        <loomi-button color="primary" tag="a" href="/pro/templates/">Explore templates</loomi-button>
-        <loomi-button type="secondary" tag="a" href="/pro/themes/">Explore themes</loomi-button>
+        <loomi-button color="primary" tag="a" href="#apps">See the apps</loomi-button>
+        <loomi-button type="secondary" tag="a" href="/pro/templates/">Explore templates</loomi-button>
       </div>
     </div>
 
@@ -50,13 +52,15 @@ const included = [
     </div>
   </section>
 
+  <ProAppsSection />
+
   <section class="direction-grid" aria-label="Explore LoomiUI Pro">
     <a href="/pro/templates/" class="direction-card templates-card">
       <div class="direction-icon"><loomi-icon name="rectangle-stack"></loomi-icon></div>
       <div>
         <p class="section-eyebrow">Start with the product</p>
         <h2>Application templates</h2>
-        <p>Complete Admin, SaaS, CRM, and Analytics foundations with real routes, responsive states, and framework variants.</p>
+        <p>Admin, SaaS, CRM and analytics interfaces with real routes, phone layouts, and loading, empty and error states.</p>
         <span>Explore templates <loomi-icon name="arrow-right"></loomi-icon></span>
       </div>
     </a>
@@ -64,8 +68,8 @@ const included = [
       <div class="direction-icon"><loomi-icon name="swatch"></loomi-icon></div>
       <div>
         <p class="section-eyebrow">Start with the brand</p>
-        <h2>Themes and design system</h2>
-        <p>Production presets, semantic tokens, visual tooling, and Figma resources that stay aligned with the code.</p>
+        <h2>Themes and Figma</h2>
+        <p>Light and dark themes, and a Figma library that matches the code.</p>
         <span>Explore themes <loomi-icon name="arrow-right"></loomi-icon></span>
       </div>
     </a>
@@ -111,10 +115,10 @@ const included = [
     <div>
       <p class="section-eyebrow">Build on LoomiUI with confidence</p>
       <h2>Give your next product a stronger starting point</h2>
-      <p>Get every template, theme preset, design resource, private package, and future update.</p>
+      <p>Buy one app for $79, or all of them for $199. You pay once, and get a year of updates and support.</p>
     </div>
     <div class="purchase-actions">
-      <loomi-button color="primary" tag="a" href={PRO_LICENSING_URL}>View Pro licenses</loomi-button>
+      <loomi-button color="primary" tag="a" href={PRO_LICENSING_URL}>See prices</loomi-button>
       <loomi-button type="secondary" tag="a" href="/components/">Browse free components</loomi-button>
     </div>
   </section>
@@ -166,7 +170,7 @@ const included = [
   .included-section { margin-top: 5rem; }
   .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
   .section-heading > p { max-width: 30rem; margin: 0; color: rgb(75 85 99); line-height: 1.6; }
-  .included-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+  .included-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin-top: 1.75rem; }
   .included-grid > a { position: relative; border: 1px solid rgb(229 231 235); border-radius: 1rem; padding: 1.25rem; color: rgb(17 24 39); text-decoration: none; }
   .included-grid > a:hover { border-color: rgb(147 197 253); }
   .included-grid strong { display: block; margin-top: 1rem; }
