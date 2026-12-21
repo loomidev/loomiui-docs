@@ -38,6 +38,25 @@ const columns: { key: string; title: string; icon: string; issues: Issue[] }[] =
   },
 ];
 const priorityIcon = { urgent: "exclamation-triangle", high: "chevron-double-up", medium: "chevron-up", low: "minus" } as const;
+const inbox = [
+  { who: "Ada", avatar: "/avatars/ada.svg", text: "moved ORB-128 to In progress", when: "12m" },
+  { who: "Robert", avatar: "/avatars/robert.svg", text: "asked for your review on ORB-121", when: "1h" },
+  { who: "John", avatar: "/avatars/john.svg", text: "mentioned you on ORB-139", when: "3h" },
+  { who: "Sara", avatar: "/avatars/sara.svg", text: "assigned ORB-142 to you", when: "Yesterday" },
+];
+const cycles = [
+  { name: "Cycle 25", dates: "Dec 28 to Jan 8", state: "Upcoming", color: "gray", done: 0, total: 9 },
+  { name: "Cycle 24", dates: "Dec 14 to Dec 26", state: "Current", color: "blue", done: 0, total: 0, current: true },
+  { name: "Cycle 23", dates: "Nov 30 to Dec 12", state: "Completed", color: "green", done: 11, total: 11 },
+];
+const roadmap = [
+  { name: "Enterprise sign-in", team: "Platform", start: 0, span: 2, color: "cyan" },
+  { name: "Mobile offline mode", team: "Mobile", start: 1, span: 2, color: "violet" },
+  { name: "Search everywhere", team: "Core", start: 1, span: 3, color: "blue" },
+  { name: "New onboarding", team: "Design", start: 2, span: 2, color: "pink" },
+  { name: "Usage-based billing", team: "Growth", start: 3, span: 2, color: "green" },
+];
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 ---
 
 <div class="ha-app ha-app--orbit" data-app="orbit">
@@ -48,12 +67,12 @@ const priorityIcon = { urgent: "exclamation-triangle", high: "chevron-double-up"
     </div>
     <button type="button" class="ha-new" data-orbit-new><loomi-icon name="pencil-square"></loomi-icon>New issue</button>
     <nav class="ha-side-nav">
-      <button type="button"><loomi-icon name="inbox"></loomi-icon>Inbox<span class="ha-count">4</span></button>
-      <button type="button"><loomi-icon name="user-circle"></loomi-icon>My issues</button>
+      <button type="button" data-nav="inbox"><loomi-icon name="inbox"></loomi-icon>Inbox<span class="ha-count" data-orbit-unread>4</span></button>
+      <button type="button" data-nav="mine"><loomi-icon name="user-circle"></loomi-icon>My issues</button>
       <p class="ha-side-label">Team</p>
-      <button type="button" class="is-active" aria-current="page"><loomi-icon name="view-columns"></loomi-icon>Board</button>
-      <button type="button"><loomi-icon name="arrow-path-rounded-square"></loomi-icon>Cycles</button>
-      <button type="button"><loomi-icon name="map"></loomi-icon>Roadmap</button>
+      <button type="button" class="is-active" aria-current="page" data-nav="board"><loomi-icon name="view-columns"></loomi-icon>Board</button>
+      <button type="button" data-nav="cycles"><loomi-icon name="arrow-path-rounded-square"></loomi-icon>Cycles</button>
+      <button type="button" data-nav="roadmap"><loomi-icon name="map"></loomi-icon>Roadmap</button>
     </nav>
     <div class="ha-cycle">
       <div class="ha-cycle-head"><span>Cycle 24</span><span data-orbit-progress-label>0%</span></div>
@@ -62,7 +81,7 @@ const priorityIcon = { urgent: "exclamation-triangle", high: "chevron-double-up"
     </div>
   </aside>
 
-  <main class="ha-main">
+  <main class="ha-main" data-view="board">
     <header class="ha-head">
       <div>
         <p class="ha-crumb">Platform team <span>/</span> Cycle 24</p>
@@ -114,4 +133,82 @@ const priorityIcon = { urgent: "exclamation-triangle", high: "chevron-double-up"
       ))}
     </section>
   </main>
+
+  <main class="ha-main" data-view="inbox" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Platform team <span>/</span> Inbox</p>
+        <h3 class="ha-title">Inbox</h3>
+      </div>
+      <div class="ha-head-actions"><loomi-button size="small" type="secondary" icon="check" data-orbit-read-all>Mark all read</loomi-button></div>
+    </header>
+    <section class="ha-panel ha-panel--flush">
+      <ul class="ha-list">
+        {inbox.map((n) => (
+          <li><button type="button" class="ha-list-row is-unread" data-inbox-item>
+            <loomi-avatar image={n.avatar} label={n.who} size="tiny"></loomi-avatar>
+            <span><strong>{n.who}</strong> {n.text}</span>
+            <small>{n.when}</small>
+          </button></li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <main class="ha-main" data-view="mine" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Platform team <span>/</span> My issues</p>
+        <h3 class="ha-title">Assigned to Sara</h3>
+      </div>
+      <div class="ha-head-actions"></div>
+    </header>
+    <section class="ha-panel ha-panel--flush">
+      <ul class="ha-list" data-orbit-mine></ul>
+    </section>
+  </main>
+
+  <main class="ha-main" data-view="cycles" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Platform team <span>/</span> Cycles</p>
+        <h3 class="ha-title">Cycles</h3>
+      </div>
+      <div class="ha-head-actions"></div>
+    </header>
+    <section class="ha-cycles">
+      {cycles.map((c) => (
+        <div class="ha-panel ha-cycle-card">
+          <div class="ha-cycle-head"><strong>{c.name}</strong><loomi-tag label={c.state} color={c.color} tiny rounded></loomi-tag></div>
+          <small>{c.dates}</small>
+          {c.current ? (
+            <loomi-progress-bar percentage="0" color="primary" size="small" data-orbit-progress></loomi-progress-bar>
+          ) : (
+            <loomi-progress-bar percentage={String(c.total ? Math.round((c.done / c.total) * 100) : 0)} color="primary" size="small"></loomi-progress-bar>
+          )}
+          <small data-cycle-summary={c.current ? "" : undefined}>{c.current ? "" : `${c.done} of ${c.total} issues done`}</small>
+        </div>
+      ))}
+    </section>
+  </main>
+
+  <main class="ha-main" data-view="roadmap" hidden>
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Platform team <span>/</span> Roadmap</p>
+        <h3 class="ha-title">Roadmap, first half of 2027</h3>
+      </div>
+      <div class="ha-head-actions"></div>
+    </header>
+    <section class="ha-panel ha-gantt">
+      <div class="ha-gantt-row ha-gantt-months"><span></span>{months.map((m) => <span>{m}</span>)}</div>
+      {roadmap.map((r) => (
+        <div class="ha-gantt-row">
+          <span class="ha-gantt-name"><strong>{r.name}</strong><loomi-tag label={r.team} color={r.color} tiny rounded></loomi-tag></span>
+          <span class={`ha-gantt-bar ha-gantt-bar--${r.color}`} style={`grid-column: ${r.start + 2} / span ${r.span}`}></span>
+        </div>
+      ))}
+    </section>
+  </main>
+
 </div>

@@ -2877,3 +2877,136 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Other screens in the two homepage apps */
+.ha-main[hidden] {
+  display: none;
+}
+
+.ha-kpis--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ha-payout {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ha-payout > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.ha-payout small,
+.ha-cycle-card small,
+.ha-list-row small,
+.ha-gantt-months span {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.ha-settings {
+  display: grid;
+  gap: 1rem;
+}
+
+.ha-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ha-list li + li {
+  border-top: 1px solid var(--ha-line);
+}
+
+.ha-list-row {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.75rem 0.8rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.ha-list-row:hover {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+.ha-list-row.is-unread {
+  font-weight: 600;
+}
+
+.ha-list-row.is-unread::after {
+  content: "";
+  position: absolute;
+  right: 0.75rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-primary-600, #2563eb);
+}
+
+.ha-list-empty {
+  padding: 1.5rem 1rem;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.ha-cycles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.ha-cycle-card {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ha-gantt {
+  display: grid;
+  gap: 0.75rem;
+  overflow-x: auto;
+}
+
+.ha-gantt-row {
+  display: grid;
+  min-width: 36rem;
+  grid-template-columns: 11rem repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.ha-gantt-name {
+  display: flex;
+  grid-column: 1;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+}
+
+.ha-gantt-bar {
+  grid-row: 1;
+  height: 0.75rem;
+  border-radius: 999px;
+}
+
+.ha-gantt-bar--cyan { background: #06b6d4; }
+.ha-gantt-bar--violet { background: #8b5cf6; }
+.ha-gantt-bar--blue { background: #3b82f6; }
+.ha-gantt-bar--pink { background: #ec4899; }
+.ha-gantt-bar--green { background: #22c55e; }
+
+@media (max-width: 640px) {
+  .ha-kpis--3 {
+    grid-template-columns: 1fr;
+  }
+}

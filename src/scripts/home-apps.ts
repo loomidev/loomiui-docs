@@ -190,9 +190,13 @@ function initLedger() {
   );
 
   const rows = $$<HTMLTableRowElement>("tr[data-customer]", app);
+  const overviewRows = $$<HTMLTableRowElement>(
+    "[data-view='overview'] tr[data-customer]",
+    app,
+  );
   $("[data-ledger-filter]", app)?.addEventListener("input", (e) => {
     const q = ((e.target as HTMLInputElement).value || "").toLowerCase().trim();
-    rows.forEach(
+    overviewRows.forEach(
       (row) =>
         (row.hidden = !!q && !row.dataset.name!.toLowerCase().includes(q)),
     );
@@ -262,9 +266,13 @@ function syncBoard(app: HTMLElement) {
     if (col.dataset.col === "done") done += points;
   }
   const pct = total ? Math.round((done / total) * 100) : 0;
-  $("[data-orbit-progress]", app)?.setAttribute("percentage", String(pct));
+  $$("[data-orbit-progress]", app).forEach((bar) =>
+    bar.setAttribute("percentage", String(pct)),
+  );
   const label = $("[data-orbit-progress-label]", app);
   if (label) label.textContent = `${pct}%`;
+  const summary = $("[data-cycle-summary]", app);
+  if (summary) summary.textContent = `${done} of ${total} points done`;
 }
 
 let openIssue: HTMLElement | null = null;
@@ -460,9 +468,114 @@ function initOrbit() {
   });
 }
 
+/* ------------------------------ Menus and screens ------------------------------ */
+
+// Each menu button names a screen with data-nav; the matching data-view is shown.
+function initScreens(app: HTMLElement, onShow?: (view: string) => void) {
+  const buttons = $$("[data-nav]", app);
+  const show = (view: string) => {
+    $$("[data-view]", app).forEach((el) => (el.hidden = el.dataset.view !== view));
+    buttons.forEach((b) => {
+      const on = b.dataset.nav === view;
+      b.classList.toggle("is-active", on);
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    onShow?.(view);
+  };
+  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.nav!)));
+  // Demo buttons that only confirm what they would do: data-toast="Title|Message".
+  $$("[data-toast]", app).forEach((b) =>
+    b.addEventListener("click", () => {
+      const [title, message] = b.dataset.toast!.split("|");
+      toast(title, message);
+    }),
+  );
+}
+
+function initLedgerScreens() {
+  const app = $("[data-app='ledger']");
+  if (!app) return;
+  initScreens(app);
+  const rows = $$<HTMLTableRowElement>("[data-view='customers'] tr[data-customer]", app);
+  $("[data-ledger-status]", app)?.addEventListener("loomi-button-group-change", (e) => {
+    const status = (e as CustomEvent<{ value: string }>).detail.value;
+    rows.forEach((row) => (row.hidden = status !== "all" && row.dataset.status !== status));
+  });
+  $$("[data-remind]", app).forEach((b) =>
+    b.addEventListener("click", () => {
+      b.setAttribute("disabled", "");
+      b.textContent = "Reminded";
+      toast("Reminder sent", `${b.dataset.remind} will get an email today.`);
+    }),
+  );
+}
+
+// Built from the board each time, so moves and new issues show up here too.
+function renderMyIssues(app: HTMLElement) {
+  const list = $("[data-orbit-mine]", app);
+  if (!list) return;
+  list.replaceChildren();
+  const mine = $$(".ha-issue", app).filter((c) => c.dataset.avatar === "/avatars/sara.svg");
+  for (const card of mine) {
+    const col = card.closest<HTMLElement>("[data-col]")!.dataset.col!;
+    const row = document.createElement("button");
+    row.type = "button";
+    row.className = "ha-list-row";
+    const id = document.createElement("small");
+    id.textContent = card.dataset.id!;
+    const title = document.createElement("span");
+    title.textContent = card.dataset.title!;
+    const tag = document.createElement("loomi-tag");
+    tag.setAttribute("label", colTitle(col));
+    tag.setAttribute("color", col === "done" ? "green" : col === "todo" ? "gray" : "blue");
+    tag.setAttribute("tiny", "");
+    tag.setAttribute("rounded", "");
+    row.append(id, title, tag);
+    row.addEventListener("click", () => showIssue(card));
+    const li = document.createElement("li");
+    li.append(row);
+    list.append(li);
+  }
+  if (!mine.length) {
+    const li = document.createElement("li");
+    li.className = "ha-list-empty";
+    li.textContent = "Nothing assigned to Sara right now.";
+    list.append(li);
+  }
+}
+
+function initOrbitScreens() {
+  const app = $("[data-app='orbit']");
+  if (!app) return;
+  initScreens(app, (view) => {
+    if (view === "mine") renderMyIssues(app);
+  });
+  const unread = $("[data-orbit-unread]", app);
+  const items = $$("[data-inbox-item]", app);
+  const syncUnread = () => {
+    const n = items.filter((i) => i.classList.contains("is-unread")).length;
+    if (!unread) return;
+    unread.textContent = String(n);
+    unread.hidden = n === 0;
+  };
+  items.forEach((i) =>
+    i.addEventListener("click", () => {
+      i.classList.remove("is-unread");
+      syncUnread();
+    }),
+  );
+  $("[data-orbit-read-all]", app)?.addEventListener("click", () => {
+    items.forEach((i) => i.classList.remove("is-unread"));
+    syncUnread();
+  });
+}
+
 function init() {
   initLedger();
   initOrbit();
+  initLedgerScreens();
+  initOrbitScreens();
 }
 
 const w = window as Window & { __loomiComponentsLoaded?: boolean };
