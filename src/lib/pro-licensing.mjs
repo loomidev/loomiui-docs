@@ -19,168 +19,105 @@ if (!portalOrigin && import.meta.env.PROD) {
   );
 }
 
-export const PRO_PORTAL_URL = (portalOrigin ?? "http://localhost:4830").replace(/\/$/, "");
+export const PRO_PORTAL_URL = (portalOrigin ?? "http://localhost:4830").replace(
+  /\/$/,
+  "",
+);
 export const PRO_SIGN_IN_URL = `${PRO_PORTAL_URL}/login`;
 
-function portalCheckout(plan, billing) {
-  return `${PRO_PORTAL_URL}/pro/${plan}?billing=${billing}`;
+/** @param {string} product An app's slug, or "bundle". @param {"solo" | "team"} plan */
+export function buyUrl(product, plan) {
+  return `${PRO_PORTAL_URL}/buy/${product}?plan=${plan}`;
 }
 
-export const PRO_BILLING_OPTIONS = {
-  monthly: {
-    label: "Monthly",
-    suffix: "/mo",
+/** One-time prices, before tax. The portal charges from its own catalog, so change both together. */
+export const PRO_PRICES = {
+  solo: {
+    label: "One developer",
+    seats: "For one developer, on unlimited projects",
+    app: "$79",
+    bundle: "$199",
   },
-  annual: {
-    label: "Annual",
-    suffix: "/yr",
+  team: {
+    label: "Team",
+    seats: "For up to 10 people, on unlimited projects",
+    app: "$199",
+    bundle: "$499",
   },
 };
 
+export const PRO_BUNDLE_FEATURES = [
+  "All five apps, each one as it's released",
+  "Admin, SaaS, CRM and analytics screens",
+  "Every theme and the Figma library",
+  "A year of updates and support",
+];
+
 export const PRO_INCLUDED = [
   {
-    label: "Pro components",
-    detail: "Advanced composed workflows built on the same Web Component foundation.",
-    icon: "squares-plus",
+    label: "The full source code",
+    detail:
+      "Change anything you like and build as many projects with it as you want.",
+    icon: "code-bracket",
     tone: "blue",
   },
   {
-    label: "Application templates",
-    detail: "Real routes, states, layout patterns, and mock data for product teams.",
-    icon: "rectangle-stack",
-    tone: "green",
-  },
-  {
-    label: "Theme and Figma assets",
-    detail: "Design tokens, presets, Figma kit, and brand-ready theme files.",
+    label: "Themes and Figma library",
+    detail:
+      "Theme presets for light and dark, and a Figma library that uses the same names as the code.",
     icon: "swatch",
     tone: "violet",
   },
   {
-    label: "Private docs and updates",
-    detail: "Member-only examples, release notes, package access, and ongoing fixes.",
-    icon: "lock-closed",
+    label: "A year of updates",
+    detail:
+      "Every new version released in that year. You keep them all after it ends.",
+    icon: "arrow-path",
+    tone: "green",
+  },
+  {
+    label: "A year of support",
+    detail: "Help from the people who build LoomiUI.",
+    icon: "lifebuoy",
     tone: "amber",
   },
 ];
 
 export const PRO_AFTER_CHECKOUT = [
   {
-    label: "License workspace",
-    detail: "Manage license details, seats, and account access from the customer portal.",
-    icon: "identification",
+    label: "Download your app",
+    detail:
+      "Sign in with the email you paid with. Your downloads are ready straight away.",
+    icon: "arrow-down-tray",
     tone: "blue",
   },
   {
-    label: "Private package setup",
-    detail: "Get authenticated install instructions and per-user package tokens.",
-    icon: "command-line",
+    label: "Invite your team",
+    detail:
+      "With a team licence, add up to 10 people and swap them whenever your team changes.",
+    icon: "users",
     tone: "green",
   },
   {
-    label: "Downloads and docs",
-    detail: "Access templates, assets, Pro documentation, and guided examples.",
-    icon: "arrow-down-tray",
+    label: "Install the themes",
+    detail:
+      "Create a personal token and install the private theme package with your package manager.",
+    icon: "command-line",
     tone: "violet",
   },
   {
-    label: "Billing controls",
-    detail: "Open subscription management, invoices, payment details, and renewals.",
+    label: "Find your receipts",
+    detail: "See everything you've bought and when its updates end.",
     icon: "credit-card",
     tone: "amber",
   },
 ];
 
-export const PRO_LICENSE_PLANS = [
-  {
-    key: "solo",
-    name: "Solo",
-    tagline: "One developer, unlimited projects.",
-    icon: "user",
-    featured: false,
-    pricing: {
-      monthly: {
-        amount: "$19",
-        detail: "per developer",
-      },
-      annual: {
-        amount: "$190",
-        detail: "per developer, billed yearly",
-      },
-    },
-    checkout: {
-      monthly: portalCheckout("solo", "monthly"),
-      annual: portalCheckout("solo", "annual"),
-    },
-    features: [
-      "Licensed to one human developer",
-      "Unlimited projects built by that developer",
-      "Personal npm and download tokens tied to your account",
-      "No sharing with other developers",
-      "No redistribution of Pro source, packages, templates, or Figma assets",
-    ],
-    cta: "Choose Solo",
-  },
-  {
-    key: "team",
-    name: "Team",
-    tagline: "Active seats for growing product teams.",
-    icon: "users",
-    featured: true,
-    pricing: {
-      monthly: {
-        amount: "$59",
-        detail: "per seat",
-      },
-      annual: {
-        amount: "$590",
-        detail: "per seat, billed yearly",
-      },
-    },
-    checkout: {
-      monthly: portalCheckout("team", "monthly"),
-      annual: portalCheckout("team", "annual"),
-    },
-    features: [
-      "Licensed by active seats (for example, 5 seats = 5 active users)",
-      "Admins can remove a user and invite another",
-      "Removed users lose portal, download, docs, and package access",
-      "Per-user npm and download tokens, revoked when a seat is freed",
-      "Audit logs and seat rotation monitoring",
-    ],
-    cta: "Choose Team",
-  },
-  {
-    key: "enterprise",
-    name: "Enterprise",
-    tagline: "Custom terms for larger organizations.",
-    icon: "building-library",
-    featured: false,
-    pricing: {
-      monthly: {
-        amount: "Custom",
-        detail: "volume pricing",
-      },
-      annual: {
-        amount: "Custom",
-        detail: "annual invoice",
-      },
-    },
-    features: [
-      "Custom seat count or unlimited seats",
-      "Invoice billing",
-      "Optional SSO / SAML",
-      "Domain-based access requests",
-      "Dedicated support terms and custom legal terms",
-      "Optional private registry mirroring",
-    ],
-    cta: "Contact sales",
-    contact: true,
-  },
-];
-
 export const PRO_LICENSING_NOTES = [
-  "Licensing is enforced at the account, entitlement, package access, and support layer, not with runtime checks inside UI components.",
-  "Checkout is handled by Lemon Squeezy. After payment, you land in the customer portal with install instructions and downloads.",
-  "Premium source stays private. Access depends on authenticated portal access, per-user package tokens, and license terms, not obfuscation inside shipped bundles.",
+  "You pay once. Nothing renews by itself.",
+  "What you've already paid for single apps comes off the price of all apps, for the same licence.",
+  "After a year you keep everything you've downloaded, and can still download any version released in that year.",
+  "A one-developer licence covers only the person who bought it. Choose a team licence to share the code with colleagues.",
+  "You can't resell or share the source code, themes or Figma files, or publish them as a product for other developers.",
+  "Lemon Squeezy takes the payment and adds any sales tax or VAT at checkout.",
 ];

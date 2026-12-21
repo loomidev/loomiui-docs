@@ -1,0 +1,117 @@
+---
+// "Orbit": an issue tracker with a drag-and-drop board. Wired up by src/scripts/home-apps.ts.
+type Issue = { id: string; title: string; label: string; color: string; priority: "urgent" | "high" | "medium" | "low"; avatar: string; points: number };
+const columns: { key: string; title: string; icon: string; issues: Issue[] }[] = [
+  {
+    key: "todo",
+    title: "Todo",
+    icon: "stop-circle",
+    issues: [
+      { id: "ORB-142", title: "Offline mode for the field app", label: "Mobile", color: "violet", priority: "high", avatar: "/avatars/sara.svg", points: 5 },
+      { id: "ORB-139", title: "Audit log export to CSV", label: "Platform", color: "cyan", priority: "medium", avatar: "/avatars/john.svg", points: 3 },
+      { id: "ORB-151", title: "Empty state for new workspaces", label: "Design", color: "pink", priority: "low", avatar: "/avatars/female2.jpg", points: 2 },
+    ],
+  },
+  {
+    key: "doing",
+    title: "In progress",
+    icon: "arrow-path",
+    issues: [
+      { id: "ORB-128", title: "SSO with Okta and Entra ID", label: "Platform", color: "cyan", priority: "urgent", avatar: "/avatars/ada.svg", points: 8 },
+      { id: "ORB-133", title: "Faster search across projects", label: "Core", color: "blue", priority: "high", avatar: "/avatars/robert.svg", points: 5 },
+    ],
+  },
+  {
+    key: "review",
+    title: "In review",
+    icon: "eye",
+    issues: [{ id: "ORB-121", title: "Right-to-left layout fixes", label: "Core", color: "blue", priority: "medium", avatar: "/avatars/male.jpg", points: 3 }],
+  },
+  {
+    key: "done",
+    title: "Done",
+    icon: "check-circle",
+    issues: [
+      { id: "ORB-117", title: "Billing emails in 12 languages", label: "Growth", color: "green", priority: "medium", avatar: "/avatars/female.jpg", points: 3 },
+      { id: "ORB-109", title: "Keyboard shortcuts sheet", label: "Design", color: "pink", priority: "low", avatar: "/avatars/sara.svg", points: 1 },
+    ],
+  },
+];
+const priorityIcon = { urgent: "exclamation-triangle", high: "chevron-double-up", medium: "chevron-up", low: "minus" } as const;
+---
+
+<div class="ha-app ha-app--orbit" data-app="orbit">
+  <aside class="ha-side" aria-label="Orbit navigation">
+    <div class="ha-side-brand">
+      <div class="ha-logo ha-logo--orbit" aria-hidden="true"><loomi-icon name="globe-alt" type="solid"></loomi-icon></div>
+      <strong>Orbit</strong>
+    </div>
+    <button type="button" class="ha-new" data-orbit-new><loomi-icon name="pencil-square"></loomi-icon>New issue</button>
+    <nav class="ha-side-nav">
+      <button type="button"><loomi-icon name="inbox"></loomi-icon>Inbox<span class="ha-count">4</span></button>
+      <button type="button"><loomi-icon name="user-circle"></loomi-icon>My issues</button>
+      <p class="ha-side-label">Team</p>
+      <button type="button" class="is-active" aria-current="page"><loomi-icon name="view-columns"></loomi-icon>Board</button>
+      <button type="button"><loomi-icon name="arrow-path-rounded-square"></loomi-icon>Cycles</button>
+      <button type="button"><loomi-icon name="map"></loomi-icon>Roadmap</button>
+    </nav>
+    <div class="ha-cycle">
+      <div class="ha-cycle-head"><span>Cycle 24</span><span data-orbit-progress-label>0%</span></div>
+      <loomi-progress-bar percentage="0" color="primary" size="small" data-orbit-progress></loomi-progress-bar>
+      <small>Ends Friday</small>
+    </div>
+  </aside>
+
+  <main class="ha-main">
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Platform team <span>/</span> Cycle 24</p>
+        <h3 class="ha-title">Board</h3>
+      </div>
+      <div class="ha-head-actions">
+        <div class="ha-stack" aria-label="Team members">
+          <loomi-avatar image="/avatars/ada.svg" label="Ada" size="tiny"></loomi-avatar>
+          <loomi-avatar image="/avatars/sara.svg" label="Sara" size="tiny"></loomi-avatar>
+          <loomi-avatar image="/avatars/robert.svg" label="Robert" size="tiny"></loomi-avatar>
+          <loomi-avatar image="/avatars/john.svg" label="John" size="tiny"></loomi-avatar>
+        </div>
+        <loomi-button-group size="small" aria-label="Filter by label" data-orbit-filter>
+          <loomi-button-group-item value="all" label="All" selected></loomi-button-group-item>
+          <loomi-button-group-item value="Platform" label="Platform"></loomi-button-group-item>
+          <loomi-button-group-item value="Core" label="Core"></loomi-button-group-item>
+          <loomi-button-group-item value="Design" label="Design"></loomi-button-group-item>
+        </loomi-button-group>
+      </div>
+    </header>
+
+    <section class="ha-board" aria-label="Issue board">
+      {columns.map((col) => (
+        <div class="ha-col" data-col={col.key}>
+          <div class="ha-col-head">
+            <loomi-icon name={col.icon}></loomi-icon>
+            <span>{col.title}</span>
+            <span class="ha-col-count" data-col-count>{col.issues.length}</span>
+          </div>
+          <div class="ha-col-list" data-col-list={col.key}>
+            {col.issues.map((i) => (
+              <article class="ha-issue" data-id={i.id} data-label={i.label} data-title={i.title} data-priority={i.priority} data-color={i.color} data-avatar={i.avatar} data-points={i.points} tabindex="0" draggable="true">
+                <div class="ha-issue-top">
+                  <span class="ha-issue-id">{i.id}</span>
+                  <loomi-avatar image={i.avatar} size="tiny"></loomi-avatar>
+                </div>
+                <p class="ha-issue-title">{i.title}</p>
+                <div class="ha-issue-meta">
+                  <span class={`ha-prio ha-prio--${i.priority}`} title={`${i.priority} priority`}>
+                    <loomi-icon name={priorityIcon[i.priority]}></loomi-icon>
+                  </span>
+                  <loomi-tag label={i.label} color={i.color} tiny rounded></loomi-tag>
+                  <span class="ha-points">{i.points} pts</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
+  </main>
+</div>

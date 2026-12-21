@@ -1,0 +1,56 @@
+---
+import { APP_STATUS, PRO_APPS } from "../lib/pro-apps.mjs";
+---
+
+<section class="apps-section" id="apps" aria-labelledby="apps-heading">
+  <div class="apps-heading">
+    <p class="apps-eyebrow">Complete apps</p>
+    <h2 id="apps-heading">Apps that work from the first run</h2>
+    <p>
+      Each app comes with its own sign-in, database and tests, and the full source is yours to change. They're built with Next.js and React first, with Laravel versions to follow.
+    </p>
+  </div>
+  <ul class="apps-grid">
+    {PRO_APPS.map((app) => (
+      <li class:list={["app-card", app.status !== "planned" && "is-lead"]}>
+        <div class="app-card-top">
+          <span class="app-icon"><loomi-icon name={app.icon}></loomi-icon></span>
+          <span class:list={["app-status", `is-${app.status}`]}>{APP_STATUS[app.status as keyof typeof APP_STATUS]}</span>
+        </div>
+        <h3>{app.name}</h3>
+        <p>{app.description}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .apps-section { margin-top: 4rem; scroll-margin-top: 6rem; }
+  .apps-heading { max-width: 42rem; }
+  .apps-eyebrow { margin: 0; color: rgb(37 99 235); font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+  .apps-heading h2 { margin: .3rem 0 0; font-size: 1.75rem; line-height: 1.2; font-weight: 750; letter-spacing: -.025em; }
+  .apps-heading > p:last-child { margin: .75rem 0 0; color: rgb(75 85 99); line-height: 1.65; }
+  .apps-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+  .app-card { border: 1px solid rgb(229 231 235); border-radius: 1rem; background: white; padding: 1.25rem; }
+  .app-card.is-lead { grid-column: 1 / -1; border-color: rgb(147 197 253); background: linear-gradient(145deg, white, rgb(239 246 255)); padding: 1.75rem; }
+  .app-card-top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .app-icon { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: .75rem; background: rgb(219 234 254); color: rgb(37 99 235); }
+  .app-icon loomi-icon { width: 1.2rem; height: 1.2rem; }
+  .app-status { border-radius: 999px; background: rgb(243 244 246); padding: .25rem .65rem; color: rgb(75 85 99); font-size: .75rem; font-weight: 650; white-space: nowrap; }
+  .app-status.is-soon { background: rgb(219 234 254); color: rgb(29 78 216); }
+  .app-status.is-available { background: rgb(220 252 231); color: rgb(21 128 61); }
+  .app-card h3 { margin: 1rem 0 0; font-size: 1rem; font-weight: 700; }
+  .app-card.is-lead h3 { font-size: 1.25rem; }
+  .app-card p { max-width: 44rem; margin: .45rem 0 0; color: rgb(75 85 99); font-size: .875rem; line-height: 1.55; }
+  .app-card.is-lead p { font-size: 1rem; }
+  :global(.dark) .apps-eyebrow { color: rgb(147 197 253); }
+  :global(.dark) .apps-heading > p:last-child, :global(.dark) .app-card p { color: rgb(156 163 175); }
+  :global(.dark) .app-card { border-color: rgb(55 65 81); background: rgb(17 24 39); }
+  :global(.dark) .app-card.is-lead { border-color: rgb(30 64 175); background: linear-gradient(145deg, rgb(17 24 39), rgb(30 58 138 / .35)); }
+  :global(.dark) .app-icon { background: rgb(30 58 138 / .5); color: rgb(147 197 253); }
+  :global(.dark) .app-status { background: rgb(31 41 55); color: rgb(209 213 219); }
+  :global(.dark) .app-status.is-soon { background: rgb(30 58 138 / .6); color: rgb(191 219 254); }
+  :global(.dark) .app-status.is-available { background: rgb(20 83 45 / .6); color: rgb(187 247 208); }
+  @media (max-width: 960px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .apps-grid { grid-template-columns: 1fr; } }
+</style>

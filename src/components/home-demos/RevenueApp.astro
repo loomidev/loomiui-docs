@@ -1,0 +1,116 @@
+---
+// "Ledger": a billing and revenue dashboard. Wired up by src/scripts/home-apps.ts.
+const customers = [
+  { id: "c1", name: "Halcyon Labs", email: "billing@halcyon.example", plan: "Scale", mrr: "$4,820", status: "Active", color: "green", avatar: "/avatars/ada.svg" },
+  { id: "c2", name: "Nimbus Health", email: "finance@nimbus.example", plan: "Growth", mrr: "$2,140", status: "Trial", color: "blue", avatar: "/avatars/sara.svg" },
+  { id: "c3", name: "Paperplane", email: "ops@paperplane.example", plan: "Growth", mrr: "$1,960", status: "Active", color: "green", avatar: "/avatars/john.svg" },
+  { id: "c4", name: "Kumasi Freight", email: "accounts@kfreight.example", plan: "Scale", mrr: "$3,410", status: "Past due", color: "orange", avatar: "/avatars/robert.svg" },
+  { id: "c5", name: "Foundry & Co", email: "hello@foundry.example", plan: "Starter", mrr: "$290", status: "Churned", color: "red", avatar: "/avatars/male2.jpg" },
+];
+---
+
+<div class="ha-app" data-app="ledger">
+  <aside class="ha-rail" aria-label="Ledger navigation">
+    <div class="ha-logo ha-logo--ledger" aria-hidden="true"><loomi-icon name="bolt" type="solid"></loomi-icon></div>
+    <nav class="ha-rail-nav">
+      <button type="button" class="ha-rail-btn is-active" aria-label="Overview" aria-current="page"><loomi-icon name="squares-2x2"></loomi-icon></button>
+      <button type="button" class="ha-rail-btn" aria-label="Customers"><loomi-icon name="users"></loomi-icon></button>
+      <button type="button" class="ha-rail-btn" aria-label="Invoices"><loomi-icon name="document-text"></loomi-icon></button>
+      <button type="button" class="ha-rail-btn" aria-label="Payouts"><loomi-icon name="banknotes"></loomi-icon></button>
+    </nav>
+    <button type="button" class="ha-rail-btn" aria-label="Settings"><loomi-icon name="cog-6-tooth"></loomi-icon></button>
+    <loomi-avatar image="/avatars/female.jpg" label="Esi Owusu" size="small"></loomi-avatar>
+  </aside>
+
+  <main class="ha-main">
+    <header class="ha-head">
+      <div>
+        <p class="ha-crumb">Ledger <span>/</span> Overview</p>
+        <h3 class="ha-title">Revenue</h3>
+      </div>
+      <div class="ha-head-actions">
+        <loomi-button-group size="small" aria-label="Time range" data-ledger-range>
+          <loomi-button-group-item value="7d" label="7D"></loomi-button-group-item>
+          <loomi-button-group-item value="30d" label="30D" selected></loomi-button-group-item>
+          <loomi-button-group-item value="12m" label="12M"></loomi-button-group-item>
+        </loomi-button-group>
+        <loomi-button size="small" type="secondary" icon="arrow-down-tray" data-ledger-export>Export</loomi-button>
+      </div>
+    </header>
+
+    <section class="ha-kpis" aria-label="Key numbers">
+      {[
+        { key: "mrr", label: "Monthly recurring revenue", color: "primary" },
+        { key: "net", label: "Net new MRR", color: "success" },
+        { key: "subs", label: "Active subscriptions", color: "cyan" },
+        { key: "churn", label: "Churn rate", color: "rose" },
+      ].map((k) => (
+        <div class="ha-kpi">
+          <span class="ha-kpi-label">{k.label}</span>
+          <div class="ha-kpi-row">
+            <strong class="ha-kpi-value" data-kpi-value={k.key}>-</strong>
+            <span class="ha-delta" data-kpi-delta={k.key}></span>
+          </div>
+          <svg class={`ha-spark ha-spark--${k.color}`} viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true" data-kpi-spark={k.key}></svg>
+        </div>
+      ))}
+    </section>
+
+    <section class="ha-grid">
+      <div class="ha-panel ha-panel--chart">
+        <div class="ha-panel-head">
+          <div>
+            <h4>MRR growth</h4>
+            <p>New business against expansion revenue.</p>
+          </div>
+          <div class="ha-legend">
+            <span><i class="ha-dot ha-dot--primary"></i>New</span>
+            <span><i class="ha-dot ha-dot--success"></i>Expansion</span>
+          </div>
+        </div>
+        <loomi-chart class="ha-main-chart" type="area" color="primary" color2="success" series-label="New" series2-label="Expansion" data-ledger-chart></loomi-chart>
+      </div>
+
+      <div class="ha-panel">
+        <div class="ha-panel-head">
+          <div>
+            <h4>Plan mix</h4>
+            <p>Share of MRR by plan.</p>
+          </div>
+        </div>
+        <loomi-chart class="ha-donut" type="donut" show-legend data-ledger-donut></loomi-chart>
+      </div>
+    </section>
+
+    <section class="ha-panel ha-panel--flush">
+      <div class="ha-panel-head ha-panel-head--pad">
+        <div>
+          <h4>Customers</h4>
+          <p>Click a row to see the account.</p>
+        </div>
+        <loomi-input class="ha-search" size="small" placeholder="Filter customers" prefix-icon="magnifying-glass" data-ledger-filter></loomi-input>
+      </div>
+      <table class="ha-table">
+        <thead>
+          <tr><th>Customer</th><th>Plan</th><th class="ha-num">MRR</th><th>Status</th><th aria-label="Actions"></th></tr>
+        </thead>
+        <tbody>
+          {customers.map((c) => (
+            <tr tabindex="0" data-customer={c.id} data-name={c.name} data-email={c.email} data-plan={c.plan} data-mrr={c.mrr} data-status={c.status} data-color={c.color} data-avatar={c.avatar}>
+              <td>
+                <span class="ha-person">
+                  <loomi-avatar image={c.avatar} label={c.name} size="tiny"></loomi-avatar>
+                  <span><strong>{c.name}</strong><small>{c.email}</small></span>
+                </span>
+              </td>
+              <td>{c.plan}</td>
+              <td class="ha-num">{c.mrr}</td>
+              <td><loomi-tag label={c.status} color={c.color} rounded tiny></loomi-tag></td>
+              <td class="ha-row-end"><loomi-icon name="chevron-right"></loomi-icon></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>

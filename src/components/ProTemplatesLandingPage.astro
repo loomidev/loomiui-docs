@@ -1,5 +1,6 @@
 ---
 import ProLandingShell from "./ProLandingShell.astro";
+import ProAppsSection from "./ProAppsSection.astro";
 import { PRO_LICENSING_URL } from "../lib/pro-licensing.mjs";
 
 interface Props {
@@ -8,7 +9,7 @@ interface Props {
 
 const { initialPreview = "" } = Astro.props;
 const title = "Templates - LoomiUI Pro";
-const description = "Production-ready application templates for Lit, Next.js, Nuxt, and Laravel Inertia.";
+const description = "Application templates for Next.js, Laravel Inertia, Nuxt and Lit.";
 
 const frameworks = {
   "vite-lit": "Lit",
@@ -22,23 +23,23 @@ const templateFamilies = [
     key: "admin",
     name: "Admin Pro",
     icon: "shield-check",
-    description: "A complete administration workspace for teams, permissions, billing, reports, and settings.",
+    description: "Screens for managing teams, permissions, billing, reports and settings.",
     pages: ["Dashboard", "Users and teams", "Roles and permissions", "Billing", "Reports", "Settings"],
     variants: ["vite-lit", "next-react", "nuxt", "laravel-inertia"],
   },
   {
     key: "saas",
-    name: "SaaS Starter",
+    name: "SaaS screens",
     icon: "rocket-launch",
-    description: "Authentication, onboarding, organizations, subscriptions, API keys, and account settings.",
+    description: "Screens for sign-in, onboarding, organizations, subscriptions, API keys and account settings.",
     pages: ["Authentication", "Onboarding", "Organizations", "Billing", "API keys", "Account settings"],
     variants: ["vite-lit", "next-react"],
   },
   {
     key: "crm",
-    name: "CRM",
+    name: "CRM screens",
     icon: "users",
-    description: "A practical sales workspace for leads, contacts, companies, deals, tasks, and reporting.",
+    description: "Screens for leads, contacts, companies, deals, tasks and reports.",
     pages: ["Leads", "Contacts", "Companies", "Deals pipeline", "Tasks", "Reports"],
     variants: ["vite-lit", "next-react"],
   },
@@ -46,7 +47,7 @@ const templateFamilies = [
     key: "analytics",
     name: "Analytics Dashboard",
     icon: "chart-bar",
-    description: "Metrics, segments, cohorts, saved reports, comparisons, alerts, and export workflows.",
+    description: "Screens for metrics, segments, cohorts, saved reports, alerts and exports.",
     pages: ["Overview", "Metrics", "Segments", "Cohorts", "Saved reports", "Export center"],
     variants: ["vite-lit", "next-react"],
   },
@@ -56,9 +57,9 @@ const templateFamilies = [
 <ProLandingShell title={title} description={description}>
   <section class="max-w-3xl">
     <div class="feature-kicker">LoomiUI Pro</div>
-    <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Production-ready application templates</h1>
+    <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Apps and templates</h1>
     <p class="mt-5 text-lg leading-8 text-gray-600 dark:text-gray-400">
-      Start with a complete product shell, choose the framework your team already uses, and adapt real screens instead of assembling a demo from disconnected examples.
+      Take a complete app with sign-in, a database and payments already working, or a template with the screens done and your own back end behind it.
     </p>
     <div class="mt-7 flex flex-wrap gap-3">
       <loomi-button color="primary" tag="a" href={PRO_LICENSING_URL}>Get Pro</loomi-button>
@@ -66,13 +67,15 @@ const templateFamilies = [
     </div>
   </section>
 
+  <ProAppsSection />
+
   <section class="mt-16" aria-labelledby="template-family-heading">
     <div class="section-heading">
       <div>
-        <p class="section-eyebrow">Choose a starting point</p>
-        <h2 id="template-family-heading">Template families</h2>
+        <p class="section-eyebrow">Templates</p>
+        <h2 id="template-family-heading">Screens, ready to connect</h2>
       </div>
-      <p>Each family includes a coherent application shell, responsive states, and working page patterns.</p>
+      <p>Navigation, phone layouts, and loading, empty and error states, running on sample data for you to replace.</p>
     </div>
 
     <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="template-families">
@@ -162,9 +165,9 @@ const templateFamilies = [
     <div>
       <p class="section-eyebrow">One license, every template</p>
       <h2>Pick a foundation. Keep your stack.</h2>
-      <p>Get every available template variant, private documentation, updates, and Pro tooling.</p>
+      <p>Every template in every framework it supports comes with all apps, with a year of updates and support.</p>
     </div>
-    <loomi-button color="primary" tag="a" href={PRO_LICENSING_URL}>View Pro licenses</loomi-button>
+    <loomi-button color="primary" tag="a" href={PRO_LICENSING_URL}>See prices</loomi-button>
   </section>
 
   <script is:inline define:vars={{ templateFamilies, initialPreview }}>

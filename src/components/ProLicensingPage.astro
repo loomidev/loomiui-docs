@@ -4,20 +4,23 @@ import MarketingHeader from "./MarketingHeader.astro";
 import { buildImportMap } from "../lib/import-map.mjs";
 import {
   PRO_AFTER_CHECKOUT,
-  PRO_BILLING_OPTIONS,
+  PRO_BUNDLE_FEATURES,
   PRO_INCLUDED,
-  PRO_LICENSE_PLANS,
   PRO_LICENSING_NOTES,
   PRO_PORTAL_URL,
+  PRO_PRICES,
   PRO_SIGN_IN_URL,
+  buyUrl,
 } from "../lib/pro-licensing.mjs";
+import { APP_STATUS, PRO_APPS } from "../lib/pro-apps.mjs";
 import "../styles/home.css";
 
 const importMap = buildImportMap();
-const title = "LoomiUI Pro licensing";
+const title = "LoomiUI Pro pricing";
 const description =
-  "Choose Solo, Team, or Enterprise licensing for LoomiUI Pro, including templates, themes, private packages, and updates.";
-const billingOptions = Object.entries(PRO_BILLING_OPTIONS);
+  "Buy one LoomiUI Pro app or all of them. One payment, with a year of updates and support.";
+const plans = Object.entries(PRO_PRICES);
+const anyOnSale = PRO_APPS.some((app) => app.status === "available");
 const enterpriseSeatOptions = [
   { label: "2–10", value: "2–10" },
   { label: "11–25", value: "11–25" },
@@ -51,135 +54,75 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
 
     <main class="mx-auto max-w-6xl px-6 py-12 lg:py-16">
       <div class="max-w-3xl">
-        <div class="feature-kicker">Licensing</div>
-        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Choose your Pro license</h1>
+        <div class="feature-kicker">Pricing</div>
+        <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">Buy only the apps you need</h1>
         <p class="mt-3 text-lg leading-7 text-gray-600 dark:text-gray-400">
-          Pick Solo, Team, or Enterprise. Every plan includes Pro components, application templates,
-          theme and Figma assets, private docs, and updates.
+          Pay once for one app, or get them all. Every purchase includes the themes, the Figma library
+          and a year of updates and support.
         </p>
       </div>
 
-      <div class="license-toolbar" aria-label="Billing period">
-        <span>Billing</span>
-        <div class="license-toggle" role="group" aria-label="Choose billing period">
-          {billingOptions.map(([key, option]) => (
+      <div class="license-toolbar">
+        <div class="license-toggle" role="group" aria-label="Who is it for?">
+          {plans.map(([key, plan]) => (
             <button
               type="button"
-              class:list={["license-toggle-option", key === "monthly" && "is-active"]}
-              aria-pressed={key === "monthly" ? "true" : "false"}
-              data-billing-option={key}
+              class:list={["license-toggle-option", key === "solo" && "is-active"]}
+              aria-pressed={key === "solo" ? "true" : "false"}
+              data-plan-option={key}
             >
-              {option.label}
+              {plan.label}
             </button>
           ))}
         </div>
-        <strong>Annual saves two months</strong>
+        <span aria-live="polite" data-solo={PRO_PRICES.solo.seats} data-team={PRO_PRICES.team.seats}>{PRO_PRICES.solo.seats}</span>
       </div>
 
-      <div class="mt-10 grid gap-5 lg:grid-cols-3">
-        {PRO_LICENSE_PLANS.map((plan) => {
-          const checkout = plan.checkout;
-          return (
-          <article
-            id={plan.key}
-            class:list={["license-card", plan.featured && "is-featured"]}
-            data-monthly-amount={plan.pricing.monthly.amount}
-            data-monthly-detail={plan.pricing.monthly.detail}
-            data-monthly-suffix={plan.pricing.monthly.amount === "Custom" ? "" : PRO_BILLING_OPTIONS.monthly.suffix}
-            data-annual-amount={plan.pricing.annual.amount}
-            data-annual-detail={plan.pricing.annual.detail}
-            data-annual-suffix={plan.pricing.annual.amount === "Custom" ? "" : PRO_BILLING_OPTIONS.annual.suffix}
-          >
-            {plan.featured && <div class="license-badge">Most popular</div>}
-            <div class="license-card-top">
-              <span class="license-icon">
-                <loomi-icon name={plan.icon} style="width:1.25rem;height:1.25rem"></loomi-icon>
-              </span>
-              <div>
-                <h2 class="license-name">{plan.name}</h2>
-                <p class="license-tagline">{plan.tagline}</p>
-              </div>
+      <section class="bundle-card" id="all-apps" aria-labelledby="bundle-heading">
+        <div>
+          <span class="license-badge">Best value</span>
+          <h2 id="bundle-heading">All apps</h2>
+          <p class="bundle-lead">Everything in Pro, for less than the price of three apps.</p>
+          <ul class="bundle-features">
+            {PRO_BUNDLE_FEATURES.map((feature) => (
+              <li><loomi-icon name="check-circle" class="bundle-check"></loomi-icon><span>{feature}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="bundle-buy">
+          <p class="price"><strong data-solo={PRO_PRICES.solo.bundle} data-team={PRO_PRICES.team.bundle}>{PRO_PRICES.solo.bundle}</strong><span>one payment</span></p>
+          {anyOnSale ? (
+            <loomi-button color="primary" tag="a" class="buy-button" href={buyUrl("bundle", "solo")} data-solo-href={buyUrl("bundle", "solo")} data-team-href={buyUrl("bundle", "team")}>Get all apps</loomi-button>
+          ) : (
+            <p class="buy-later">On sale when the first app is released</p>
+          )}
+        </div>
+      </section>
+
+      <h2 class="single-heading">Or pick one app</h2>
+      <ul class="app-prices">
+        {PRO_APPS.map((app) => (
+          <li id={app.slug}>
+            <span class="license-icon"><loomi-icon name={app.icon} style="width:1.25rem;height:1.25rem"></loomi-icon></span>
+            <div class="app-copy">
+              <h3>{app.name}</h3>
+              <p>{app.description}</p>
             </div>
-            <div class="license-price">
-              <div>
-                <span class="license-price-amount" data-price-amount>{plan.pricing.monthly.amount}</span>
-                <span class="license-price-suffix" data-price-suffix>{plan.pricing.monthly.amount === "Custom" ? "" : PRO_BILLING_OPTIONS.monthly.suffix}</span>
-              </div>
-              <p data-price-detail>{plan.pricing.monthly.detail}</p>
-            </div>
-            <ul class="license-features">
-              {plan.features.map((feature) => (
-                <li>
-                  <loomi-icon name="check-circle" style="width:1rem;height:1rem;color:rgb(37 99 235);flex-shrink:0"></loomi-icon>
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <div class="license-cta-wrap">
-              {plan.contact || !checkout ? (
-                <loomi-button
-                  type="secondary"
-                  size="small"
-                  class="license-cta"
-                  data-contact-sales
-                >
-                  {plan.cta}
-                </loomi-button>
-              ) : plan.key === "team" ? (
-                <div
-                  class="license-cta-group"
-                >
-                  <loomi-number
-                    class="license-seats"
-                    data-team-seats
-                    label="Seats"
-                    size="small"
-                    min="2"
-                    max="50"
-                    step="1"
-                    value="5"
-                    no-clearing
-                  ></loomi-number>
-                  <loomi-button
-                    type={plan.featured ? undefined : "secondary"}
-                    color={plan.featured ? "primary" : undefined}
-                    size="small"
-                    tag="a"
-                    href={checkout.monthly}
-                    class="license-cta"
-                    data-checkout
-                    data-plan={plan.key}
-                    data-monthly-href={checkout.monthly}
-                    data-annual-href={checkout.annual}
-                  >
-                    {plan.cta}
-                  </loomi-button>
-                </div>
+            <p class="price"><strong data-solo={PRO_PRICES.solo.app} data-team={PRO_PRICES.team.app}>{PRO_PRICES.solo.app}</strong></p>
+            <div class="app-action">
+              {app.status === "available" ? (
+                <loomi-button type="secondary" size="small" tag="a" class="buy-button" href={buyUrl(app.slug, "solo")} data-solo-href={buyUrl(app.slug, "solo")} data-team-href={buyUrl(app.slug, "team")}>Buy {app.name}</loomi-button>
               ) : (
-                <loomi-button
-                  type={plan.featured ? undefined : "secondary"}
-                  color={plan.featured ? "primary" : undefined}
-                  size="small"
-                  tag="a"
-                  href={checkout.monthly}
-                  class="license-cta"
-                  data-checkout
-                  data-plan={plan.key}
-                  data-monthly-href={checkout.monthly}
-                  data-annual-href={checkout.annual}
-                >
-                  {plan.cta}
-                </loomi-button>
+                <span class="buy-later">{APP_STATUS[app.status as keyof typeof APP_STATUS]}</span>
               )}
             </div>
-          </article>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ul>
 
-      <loomi-alert type="info" class="mt-8 text-sm">
-        Solo and Team redirect to hosted checkout. Enterprise requests go straight to sales.
-      </loomi-alert>
+      <p class="enterprise-note">
+        More than 10 people, or need an invoice or custom terms? <a href="#contact-sales">Talk to us</a>.
+      </p>
 
       <section class="license-panels">
         <div class="license-panel">
@@ -188,8 +131,8 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
               <loomi-icon name="sparkles" style="width:1.1rem;height:1.1rem"></loomi-icon>
             </span>
             <div>
-              <h3 class="license-panel-title">What's included</h3>
-              <p>Everything needed to ship polished Pro surfaces.</p>
+              <h3 class="license-panel-title">With every purchase</h3>
+              <p>Whether you buy one app or all of them.</p>
             </div>
           </div>
           <ul class="license-panel-list">
@@ -213,7 +156,7 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
             </span>
             <div>
               <h3 class="license-panel-title">After checkout</h3>
-              <p>The buyer lands in a portal built for access and handoff.</p>
+              <p>Everything is in your account on the customer portal.</p>
             </div>
           </div>
           <ul class="license-panel-list">
@@ -237,7 +180,7 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
           <div class="feature-kicker">Enterprise sales</div>
           <h3>Enterprise licensing, built around your team</h3>
           <p>
-            Tell us what you need, from seats and invoicing to SSO or private registry access.
+            Tell us what you need, such as the number of seats, invoicing or contract terms.
             We’ll take it from there.
           </p>
         </div>
@@ -308,7 +251,7 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
 
       <div class="license-footer-actions">
         <loomi-button color="primary" size="small" tag="a" href={PRO_SIGN_IN_URL}>Already purchased? Sign in</loomi-button>
-        <loomi-button type="secondary" size="small" tag="a" href="/pro/">Browse Pro catalog</loomi-button>
+        <loomi-button type="secondary" size="small" tag="a" href="/pro/">See what's in Pro</loomi-button>
         <loomi-button type="secondary" size="small" tag="a" href="/components/">Browse free components</loomi-button>
       </div>
     </main>
@@ -329,98 +272,37 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
       import "@loomidev/button";
       import "@loomidev/icon";
       import "@loomidev/alert";
-      import "@loomidev/number";
       import "@loomidev/select";
       import "@loomidev/input";
       import "@loomidev/textarea";
     </script>
     <script is:inline>
-      const billingButtons = Array.from(document.querySelectorAll("[data-billing-option]"));
-      const licenseCards = Array.from(document.querySelectorAll(".license-card"));
+      const planButtons = Array.from(document.querySelectorAll("[data-plan-option]"));
       const contactForm = document.querySelector("#sales-contact-form");
       const LEAD_ENDPOINT = contactForm?.dataset.leadEndpoint ?? "";
 
-      function teamSeats() {
-        const input = document.querySelector("[data-team-seats]");
-        const raw = input?.value ?? input?.getAttribute("value") ?? "5";
-        const seats = Number.parseInt(String(raw), 10);
-        if (!Number.isFinite(seats)) return 5;
-        return Math.min(50, Math.max(2, seats));
-      }
-
-      function checkoutHref(base, plan) {
-        if (!base) return base;
-        if (plan !== "team") return base;
-        const url = new URL(base, window.location.origin);
-        url.searchParams.set("seats", String(teamSeats()));
-        return url.toString();
-      }
-
-      function syncTeamCheckoutHrefs(period) {
-        licenseCards.forEach((card) => {
-          const checkout = card.querySelector("[data-checkout]");
-          if (!checkout) return;
-          const plan = checkout.dataset.plan ?? "";
-          const base = checkout.dataset[`${period}Href`] ?? checkout.getAttribute("href") ?? "";
-          const href = checkoutHref(base, plan);
-          if (href) checkout.setAttribute("href", href);
-        });
-      }
-
-      function setBillingPeriod(period) {
-        billingButtons.forEach((button) => {
-          const isActive = button.dataset.billingOption === period;
+      function choosePlan(plan) {
+        planButtons.forEach((button) => {
+          const isActive = button.dataset.planOption === plan;
           button.classList.toggle("is-active", isActive);
           button.setAttribute("aria-pressed", String(isActive));
         });
-
-        licenseCards.forEach((card) => {
-          const amount = card.dataset[`${period}Amount`] ?? "";
-          const suffix = card.dataset[`${period}Suffix`] ?? "";
-          const detail = card.dataset[`${period}Detail`] ?? "";
-          const amountNode = card.querySelector("[data-price-amount]");
-          const suffixNode = card.querySelector("[data-price-suffix]");
-          const detailNode = card.querySelector("[data-price-detail]");
-          const checkout = card.querySelector("[data-checkout]");
-
-          if (amountNode) amountNode.textContent = amount;
-          if (suffixNode) suffixNode.textContent = suffix;
-          if (detailNode) detailNode.textContent = detail;
-          if (checkout) {
-            const plan = checkout.dataset.plan ?? "";
-            const base = checkout.dataset[`${period}Href`];
-            const href = checkoutHref(base, plan);
-            if (href) checkout.setAttribute("href", href);
-          }
+        document.querySelectorAll("[data-solo]").forEach((node) => {
+          node.textContent = node.dataset[plan];
+        });
+        document.querySelectorAll("[data-solo-href]").forEach((button) => {
+          button.setAttribute("href", button.dataset[`${plan}Href`]);
         });
       }
 
-      billingButtons.forEach((button) => {
-        button.addEventListener("click", () => setBillingPeriod(button.dataset.billingOption));
+      planButtons.forEach((button) => {
+        button.addEventListener("click", () => choosePlan(button.dataset.planOption));
       });
-
-      const seatsInput = document.querySelector("[data-team-seats]");
-      if (seatsInput) {
-        const refresh = () => {
-          const active = document.querySelector("[data-billing-option].is-active");
-          syncTeamCheckoutHrefs(active?.dataset.billingOption ?? "monthly");
-        };
-        seatsInput.addEventListener("input", refresh);
-        seatsInput.addEventListener("change", refresh);
-        refresh();
-      }
-
-      document.querySelectorAll("[data-checkout]").forEach((button) => {
-        button.addEventListener("click", () => {
-          const href = button.getAttribute("href");
-          if (href) window.location.assign(href);
-        });
-      });
+      if (new URLSearchParams(window.location.search).get("plan") === "team") choosePlan("team");
 
       const contactStatus = document.querySelector("#sales-contact-status");
       const contactSuccess = document.querySelector("#sales-contact-success");
       const contactError = document.querySelector("#sales-contact-error");
-      const firstContactField = contactForm?.querySelector("loomi-input, loomi-textarea");
 
       async function clearContactForm() {
         if (!contactForm) return;
@@ -443,13 +325,6 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
           field.invalid = false;
         });
       }
-
-      document.querySelectorAll("[data-contact-sales]").forEach((button) => {
-        button.addEventListener("click", () => {
-          contactForm?.scrollIntoView({ behavior: "smooth", block: "center" });
-          window.setTimeout(() => firstContactField?.focus(), 350);
-        });
-      });
 
       contactForm?.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -514,17 +389,6 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
     background: rgb(15 23 42 / 0.65);
     color: rgb(203 213 225);
   }
-  .license-toolbar > span,
-  .license-toolbar > strong {
-    padding-inline: 0.45rem;
-  }
-  .license-toolbar > strong {
-    color: rgb(21 128 61);
-    font-weight: 700;
-  }
-  .dark .license-toolbar > strong {
-    color: rgb(134 239 172);
-  }
   .license-toggle {
     display: inline-grid;
     grid-template-columns: repeat(2, minmax(5.5rem, 1fr));
@@ -558,43 +422,8 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
     background: rgb(51 65 85);
     color: white;
   }
-  .license-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    border-radius: 1rem;
-    border: 1px solid rgb(226 232 240);
-    background: white;
-    padding: 1.25rem;
-    scroll-margin-top: 6rem;
-    transition:
-      border-color 160ms ease,
-      box-shadow 160ms ease,
-      transform 160ms ease;
-  }
-  .license-card:hover,
-  .license-card:focus-within {
-    border-color: rgb(37 99 235);
-    box-shadow: 0 24px 55px -34px rgb(15 23 42 / 0.45);
-    transform: translateY(-4px);
-  }
-  .dark .license-card {
-    border-color: rgb(51 65 85);
-    background: rgb(15 23 42 / 0.55);
-  }
-  .dark .license-card:hover,
-  .dark .license-card:focus-within {
-    border-color: rgb(96 165 250);
-    box-shadow: 0 24px 55px -34px rgb(37 99 235 / 0.55);
-  }
-  .license-card.is-featured {
-    border-color: rgb(37 99 235);
-    box-shadow: 0 18px 40px -24px rgb(37 99 235 / 0.45);
-  }
   .license-badge {
-    position: absolute;
-    top: -0.65rem;
-    left: 1rem;
+    display: inline-block;
     border-radius: 999px;
     background: rgb(37 99 235);
     color: white;
@@ -603,11 +432,6 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-  }
-  .license-card-top {
-    display: flex;
-    gap: 0.85rem;
-    align-items: flex-start;
   }
   .license-icon {
     display: inline-flex;
@@ -624,106 +448,150 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
     background: rgb(30 58 138 / 0.35);
     color: rgb(147 197 253);
   }
-  .license-name {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: rgb(15 23 42);
+  .bundle-card {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2rem;
+    border: 1px solid rgb(147 197 253);
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, white, rgb(239 246 255));
+    padding: 1.75rem;
+    scroll-margin-top: 6rem;
   }
-  .dark .license-name {
-    color: white;
+  .dark .bundle-card {
+    border-color: rgb(30 64 175);
+    background: linear-gradient(145deg, rgb(17 24 39), rgb(30 58 138 / 0.35));
   }
-  .license-tagline {
-    margin: 0.2rem 0 0;
-    font-size: 0.88rem;
-    color: rgb(100 116 139);
+  .bundle-card h2 {
+    margin: 0.75rem 0 0;
+    font-size: 1.75rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
   }
-  .dark .license-tagline {
-    color: rgb(148 163 184);
+  .bundle-lead,
+  .app-copy p,
+  .enterprise-note {
+    color: rgb(75 85 99);
   }
-  .license-price {
-    margin-top: 1.25rem;
-    border-radius: 0.75rem;
-    background: rgb(248 250 252);
-    padding: 1rem;
+  .dark .bundle-lead,
+  .dark .app-copy p,
+  .dark .enterprise-note {
+    color: rgb(156 163 175);
   }
-  .dark .license-price {
-    background: rgb(30 41 59 / 0.55);
+  .bundle-lead {
+    margin: 0.35rem 0 0;
   }
-  .license-price > div {
-    display: flex;
-    align-items: baseline;
-    gap: 0.35rem;
-  }
-  .license-price-amount {
-    color: rgb(15 23 42);
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1;
-  }
-  .dark .license-price-amount {
-    color: white;
-  }
-  .license-price-suffix {
-    color: rgb(100 116 139);
-    font-size: 0.9rem;
-    font-weight: 700;
-  }
-  .dark .license-price-suffix {
-    color: rgb(148 163 184);
-  }
-  .license-price p {
-    margin: 0.45rem 0 0;
-    color: rgb(71 85 105);
-    font-size: 0.82rem;
-  }
-  .dark .license-price p {
-    color: rgb(203 213 225);
-  }
-  .license-features {
-    margin: 1.1rem 0 0;
+  .bundle-features {
+    display: grid;
+    gap: 0.6rem 1.5rem;
+    margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
-    display: grid;
-    gap: 0.65rem;
-    flex: 1;
+    font-size: 0.92rem;
   }
-  .license-features li {
+  .bundle-features li {
     display: flex;
     gap: 0.55rem;
     align-items: flex-start;
-    font-size: 0.84rem;
-    line-height: 1.45;
-    color: rgb(51 65 85);
   }
-  .dark .license-features li {
-    color: rgb(203 213 225);
+  .bundle-check {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: rgb(37 99 235);
   }
-  .license-cta-wrap {
+  .dark .bundle-check {
+    color: rgb(147 197 253);
+  }
+  .price {
     display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .price strong {
+    font-size: 1.35rem;
+    font-weight: 750;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .bundle-buy .price strong {
+    font-size: 3rem;
+    letter-spacing: -0.03em;
+  }
+  .price span,
+  .buy-later {
+    color: rgb(75 85 99);
+    font-size: 0.875rem;
+  }
+  .dark .price span,
+  .dark .buy-later {
+    color: rgb(156 163 175);
+  }
+  .bundle-buy {
+    display: grid;
+    gap: 1rem;
+    align-content: center;
+    justify-items: start;
+  }
+  .buy-later {
+    margin: 0;
+    font-weight: 600;
+  }
+  .single-heading {
+    margin: 3rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .app-prices {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid rgb(226 232 240);
+    border-radius: 1rem;
+  }
+  .dark .app-prices {
+    border-color: rgb(51 65 85);
+  }
+  .app-prices li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    gap: 0.75rem 1rem;
     align-items: center;
-    justify-content: center;
-    width: 100%;
-    margin-top: 1.25rem;
+    padding: 1.1rem 1.25rem;
+    scroll-margin-top: 6rem;
   }
-  .license-cta-group {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 0.75rem;
+  .app-prices li + li {
+    border-top: 1px solid rgb(226 232 240);
   }
-  .license-cta-group > loomi-number.license-seats {
-    width: 8.75rem;
-    max-width: 8.75rem;
-    flex: 0 0 8.75rem;
+  .dark .app-prices li + li {
+    border-color: rgb(51 65 85);
   }
-  .license-cta-group > .license-cta {
-    min-width: 0;
+  .app-copy h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
   }
-  .license-cta {
-    min-width: 10rem;
-    flex: 0 0 auto;
+  .app-copy p {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .app-action {
+    grid-column: 2 / -1;
+  }
+  .enterprise-note {
+    margin: 1.25rem 0 0;
+    font-size: 0.92rem;
+  }
+  .enterprise-note a {
+    color: rgb(37 99 235);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .dark .enterprise-note a {
+    color: rgb(147 197 253);
   }
   .license-panels {
     margin-top: 3rem;
@@ -1031,7 +899,24 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
     gap: 0.75rem;
     margin-top: 2.5rem;
   }
+  @media (min-width: 700px) {
+    .bundle-features {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .app-prices li {
+      grid-template-columns: 2.5rem minmax(0, 1fr) 4.5rem 9.5rem;
+    }
+    .app-action {
+      grid-column: auto;
+      text-align: right;
+    }
+  }
   @media (min-width: 900px) {
+    .bundle-card {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      gap: 2.5rem;
+      padding: 2.25rem;
+    }
     .license-panels {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

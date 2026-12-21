@@ -19,9 +19,9 @@ export const CATEGORY = {
     "rating", "scroller", "timeline", "progress", "listview", "contact-card", "centered-content",
     "sortable", "processing", "horizontal-line-graph", "chart", "drawer", "clipboard",
     "divider", "qrcode", "timer", "data-grid", "calendar", "chat", "resizable",
-    "progress-steps", "video", "floating-panel", "photo-gallery", "lightbox", "skeleton",
+    "progress-steps", "video", "floating-panel", "photo-gallery", "lightbox", "skeleton", "map", "code-block",
   ],
-  navigation: ["tab", "pagination", "dropmenu", "theme-switcher", "context-menu", "command-palette", "bottom-nav", "profile-menu", "side-nav", "breadcrumb"],
+  navigation: ["tab", "pagination", "dropmenu", "theme-switcher", "context-menu", "command-palette", "bottom-nav", "profile-menu", "side-nav", "breadcrumb", "navbar"],
 };
 
 export const COMPONENT_NAMES = Object.values(CATEGORY).flat();

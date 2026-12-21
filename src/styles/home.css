@@ -8,8 +8,9 @@
 @theme {
   /* Overrides Tailwind's default --font-sans, which feeds both the `font-sans` utility
    * and preflight's body default — so plain text picks up Inter with no class needed. */
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-    "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   /* LoomiUI's primary brand blue is #2563eb / #60a5fa (light/dark) — see custom.css's
    * --sl-color-accent for the same values applied to Starlight's own chrome. That ramp
@@ -35,17 +36,22 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  @apply scheme-light
+  @apply scheme-light;
 }
 
 .dark {
-  @apply scheme-dark
+  @apply scheme-dark;
 }
 
 .post-hero-backdrop {
   @apply relative overflow-hidden;
   background:
-    linear-gradient(180deg, rgb(239 246 255), rgb(248 250 252) 36%, rgb(255 255 255) 82%),
+    linear-gradient(
+      180deg,
+      rgb(239 246 255),
+      rgb(248 250 252) 36%,
+      rgb(255 255 255) 82%
+    ),
     radial-gradient(circle at 9% 4%, rgb(37 99 235 / 0.18), transparent 30%),
     radial-gradient(circle at 88% 18%, rgb(14 165 233 / 0.16), transparent 28%),
     radial-gradient(circle at 52% 74%, rgb(99 102 241 / 0.12), transparent 34%);
@@ -61,10 +67,27 @@
   z-index: 0;
   content: "";
   background-image:
-    linear-gradient(116deg, transparent 0 18%, rgb(37 99 235 / 0.11) 18% 18.35%, transparent 18.35% 54%, rgb(14 165 233 / 0.09) 54% 54.35%, transparent 54.35%),
-    linear-gradient(64deg, transparent 0 30%, rgb(99 102 241 / 0.08) 30% 30.35%, transparent 30.35% 62%, rgb(37 99 235 / 0.08) 62% 62.35%, transparent 62.35%),
+    linear-gradient(
+      116deg,
+      transparent 0 18%,
+      rgb(37 99 235 / 0.11) 18% 18.35%,
+      transparent 18.35% 54%,
+      rgb(14 165 233 / 0.09) 54% 54.35%,
+      transparent 54.35%
+    ),
+    linear-gradient(
+      64deg,
+      transparent 0 30%,
+      rgb(99 102 241 / 0.08) 30% 30.35%,
+      transparent 30.35% 62%,
+      rgb(37 99 235 / 0.08) 62% 62.35%,
+      transparent 62.35%
+    ),
     radial-gradient(circle, rgb(15 23 42 / 0.055) 1px, transparent 1px);
-  background-size: 40rem 24rem, 34rem 22rem, 28px 28px;
+  background-size:
+    40rem 24rem,
+    34rem 22rem,
+    28px 28px;
   mask-image: linear-gradient(to bottom, black, black 88%, transparent);
   pointer-events: none;
 }
@@ -76,8 +99,23 @@
   height: 34rem;
   content: "";
   background:
-    conic-gradient(from 208deg at 18% 35%, rgb(37 99 235 / 0.26), transparent 28%, rgb(14 165 233 / 0.22), transparent 52%, rgb(99 102 241 / 0.2), rgb(37 99 235 / 0.26)),
-    conic-gradient(from 34deg at 82% 28%, rgb(56 189 248 / 0.2), transparent 34%, rgb(37 99 235 / 0.18), transparent 58%, rgb(129 140 248 / 0.16));
+    conic-gradient(
+      from 208deg at 18% 35%,
+      rgb(37 99 235 / 0.26),
+      transparent 28%,
+      rgb(14 165 233 / 0.22),
+      transparent 52%,
+      rgb(99 102 241 / 0.2),
+      rgb(37 99 235 / 0.26)
+    ),
+    conic-gradient(
+      from 34deg at 82% 28%,
+      rgb(56 189 248 / 0.2),
+      transparent 34%,
+      rgb(37 99 235 / 0.18),
+      transparent 58%,
+      rgb(129 140 248 / 0.16)
+    );
   filter: blur(18px) saturate(1.22);
   opacity: 0.82;
   transform: skewY(-6deg);
@@ -95,15 +133,44 @@
 
 .dark .post-hero-backdrop::before {
   background-image:
-    linear-gradient(116deg, transparent 0 18%, rgb(96 165 250 / 0.11) 18% 18.35%, transparent 18.35% 54%, rgb(34 211 238 / 0.08) 54% 54.35%, transparent 54.35%),
-    linear-gradient(64deg, transparent 0 30%, rgb(129 140 248 / 0.09) 30% 30.35%, transparent 30.35% 62%, rgb(59 130 246 / 0.09) 62% 62.35%, transparent 62.35%),
+    linear-gradient(
+      116deg,
+      transparent 0 18%,
+      rgb(96 165 250 / 0.11) 18% 18.35%,
+      transparent 18.35% 54%,
+      rgb(34 211 238 / 0.08) 54% 54.35%,
+      transparent 54.35%
+    ),
+    linear-gradient(
+      64deg,
+      transparent 0 30%,
+      rgb(129 140 248 / 0.09) 30% 30.35%,
+      transparent 30.35% 62%,
+      rgb(59 130 246 / 0.09) 62% 62.35%,
+      transparent 62.35%
+    ),
     radial-gradient(circle, rgb(255 255 255 / 0.05) 1px, transparent 1px);
 }
 
 .dark .post-hero-backdrop::after {
   background:
-    conic-gradient(from 208deg at 18% 35%, rgb(59 130 246 / 0.22), transparent 28%, rgb(34 211 238 / 0.16), transparent 52%, rgb(129 140 248 / 0.16), rgb(59 130 246 / 0.22)),
-    conic-gradient(from 34deg at 82% 28%, rgb(56 189 248 / 0.14), transparent 34%, rgb(37 99 235 / 0.16), transparent 58%, rgb(129 140 248 / 0.12));
+    conic-gradient(
+      from 208deg at 18% 35%,
+      rgb(59 130 246 / 0.22),
+      transparent 28%,
+      rgb(34 211 238 / 0.16),
+      transparent 52%,
+      rgb(129 140 248 / 0.16),
+      rgb(59 130 246 / 0.22)
+    ),
+    conic-gradient(
+      from 34deg at 82% 28%,
+      rgb(56 189 248 / 0.14),
+      transparent 34%,
+      rgb(37 99 235 / 0.16),
+      transparent 58%,
+      rgb(129 140 248 / 0.12)
+    );
   opacity: 0.7;
 }
 
@@ -127,138 +194,6 @@
   border-color: rgb(96 165 250 / 0.24);
   background: rgb(96 165 250 / 0.1);
   color: rgb(147 197 253);
-}
-
-.kicker-badge {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid rgb(37 99 235 / 0.18);
-  border-radius: 999px;
-  background: rgb(37 99 235 / 0.06);
-  padding: 0.4rem 0.85rem;
-  color: rgb(29 78 216);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.dark .kicker-badge {
-  border-color: rgb(96 165 250 / 0.24);
-  background: rgb(96 165 250 / 0.1);
-  color: rgb(147 197 253);
-}
-
-.kicker-dot {
-  width: 0.25rem;
-  height: 0.25rem;
-  border-radius: 999px;
-  background: currentColor;
-  opacity: 0.6;
-}
-
-.hero-bullet-icon {
-  display: flex;
-  height: 2rem;
-  width: 2rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: rgb(37 99 235 / 0.1);
-  color: rgb(37 99 235);
-}
-
-.dark .hero-bullet-icon {
-  background: rgb(96 165 250 / 0.14);
-  color: rgb(147 197 253);
-}
-
-.hero-stage-glow {
-  position: absolute;
-  inset: -10% -10% 10%;
-  z-index: 0;
-  border-radius: 999px;
-  background:
-    radial-gradient(circle at 30% 25%, rgb(37 99 235 / 0.16), transparent 60%),
-    radial-gradient(circle at 75% 70%, rgb(219 39 119 / 0.12), transparent 55%);
-  filter: blur(20px);
-}
-
-.dark .hero-stage-glow {
-  background:
-    radial-gradient(circle at 30% 25%, rgb(59 130 246 / 0.18), transparent 60%),
-    radial-gradient(circle at 75% 70%, rgb(244 114 182 / 0.12), transparent 55%);
-}
-
-.hero-float {
-  /* position comes from the Tailwind `absolute` utility in markup — declaring it here
-     too would tie its specificity with that utility class and risk winning the cascade
-     (this file loads after Tailwind's own utilities), turning `absolute` into a no-op. */
-  z-index: 1;
-  border-radius: 14px;
-  border: 1px solid rgb(226 232 240);
-  background: rgb(255 255 255 / 0.92);
-  padding: 1rem;
-  box-shadow: 0 16px 40px rgb(15 23 42 / 0.1);
-  backdrop-filter: blur(6px);
-}
-
-.dark .hero-float {
-  border-color: rgb(51 65 85);
-  background: rgb(15 23 42 / 0.88);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 0.3);
-}
-
-.hero-float-round {
-  border-radius: 999px;
-  padding: 0.6rem 1.1rem;
-}
-
-.stack-card {
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid rgb(226 232 240);
-  background: white;
-  text-align: left;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
-}
-
-.dark .stack-card {
-  border-color: rgb(51 65 85);
-  background: rgb(15 23 42 / 0.6);
-}
-
-.stack-card-code {
-  background: rgb(15 23 42);
-  padding: 1rem;
-}
-
-.stack-card-filename {
-  margin-bottom: 0.5rem;
-  color: rgb(148 163 184);
-  font-size: 0.7rem;
-  font-weight: 600;
-}
-
-.stack-card-code pre {
-  margin: 0;
-  overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
-  line-height: 1.6;
-  color: rgb(226 232 240);
-}
-
-.stack-card-render {
-  display: flex;
-  justify-content: center;
-  border-top: 1px solid rgb(226 232 240);
-  padding: 1.1rem;
-}
-
-.dark .stack-card-render {
-  border-top-color: rgb(51 65 85);
 }
 
 .filter-pill {
@@ -293,179 +228,15 @@
   background: rgb(96 165 250);
   color: rgb(2 6 23);
 }
-
-.component-tile {
-  position: relative;
-  display: flex;
-  min-height: 8.5rem;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-  border-radius: 12px;
-  border: 1px solid rgb(226 232 240);
-  background: white;
-  padding: 1.1rem 0.9rem;
-  text-align: center;
-  text-decoration: none;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+@media (min-width: 64rem) {
+  .mobile-hero-proof {
+    display: none;
+  }
 }
-
-.component-tile-link { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
-.component-tile-link:focus-visible { outline: 3px solid rgb(59 130 246 / .45); outline-offset: 3px; }
-
-.component-tile:hover {
-  transform: translateY(-2px);
-  border-color: rgb(147 197 253);
-  box-shadow: 0 12px 28px rgb(15 23 42 / 0.08);
-}
-
-.dark .component-tile {
-  border-color: rgb(51 65 85);
-  background: rgb(15 23 42 / 0.6);
-}
-
-/* Filter pills toggle Tailwind's `hidden` utility on these — without this override it
-   ties with `.component-tile`'s own `display: flex` at equal specificity, and this
-   file's rules (loaded after Tailwind's utilities) would win, leaving tiles visible. */
-.component-tile.hidden {
-  display: none;
-}
-
-.component-tile-preview {
-  display: flex;
-  max-width: 100%;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-}
-
-.mobile-hero-proof {
-  display: grid;
-  gap: 0.8rem;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 1rem;
-  background: white;
-  padding: 1rem;
-  box-shadow: 0 18px 38px rgb(15 23 42 / 0.08);
-}
-
-.mobile-hero-proof > div { display: grid; gap: 0.1rem; }
-.mobile-hero-proof span { color: rgb(100 116 139); font-size: 0.72rem; }
-.mobile-hero-proof strong { font-size: 0.95rem; }
-.dark .mobile-hero-proof { border-color: rgb(51 65 85); background: rgb(15 23 42); }
-@media (min-width: 64rem) { .mobile-hero-proof { display: none; } }
-
-.home-path-grid { display: grid; gap: 1rem; }
-@media (min-width: 48rem) { .home-path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.home-path-card { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid rgb(226 232 240); border-radius: 1.25rem; background: white; padding: 1.5rem; }
-.home-path-card > span { color: rgb(100 116 139); font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-.home-path-card h3 { margin: .6rem 0 0; font-size: 1.25rem; font-weight: 750; }
-.home-path-card p { flex: 1; margin: .65rem 0 1.25rem; color: rgb(75 85 99); line-height: 1.65; }
-.home-path-card.is-pro { border-color: rgb(191 219 254); background: linear-gradient(145deg, rgb(239 246 255), white 60%); }
-.dark .home-path-card { border-color: rgb(51 65 85); background: rgb(15 23 42 / .55); }
-.dark .home-path-card.is-pro { border-color: rgb(30 64 175); background: linear-gradient(145deg, rgb(30 58 138 / .4), rgb(15 23 42 / .65)); }
-.dark .home-path-card p { color: rgb(156 163 175); }
-
-.component-tile-label {
-  color: rgb(100 116 139);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.dark .component-tile-label {
-  color: rgb(148 163 184);
-}
-
-.theme-preview-card {
-  overflow: hidden;
-  border-radius: 14px;
-  border: 1px solid rgb(226 232 240);
-  background: white;
-  padding: 1.25rem 1rem;
-}
-
-.theme-preview-card.dark {
-  border-color: rgb(51 65 85);
-  background: rgb(2 6 23);
-}
-
-.theme-preview-card-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 0;
-}
-
-.theme-mini-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.theme-preview-card-split .theme-mini-stack {
-  padding: 1.25rem 1rem;
-}
-
-.theme-preview-card-split .theme-mini-stack:first-child {
-  border-right: 1px solid rgb(203 213 225 / 0.6);
-}
-
-.theme-mini-stack.dark {
-  background: rgb(2 6 23);
-}
-
-.theme-mini-stack loomi-input,
-.theme-mini-stack loomi-select {
-  width: 100%;
-}
-
-.theme-preview-label {
-  margin-top: 0.85rem;
-  text-align: center;
-  color: rgb(71 85 105);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.dark .theme-preview-label {
-  color: rgb(203 213 225);
-}
-
-.theme-card-brand {
-  --loomi-primary-50: #fff7ed;
-  --loomi-primary-100: #ffedd5;
-  --loomi-primary-200: #fed7aa;
-  --loomi-primary-300: #fdba74;
-  --loomi-primary-400: #fb923c;
-  --loomi-primary-500: #f97316;
-  --loomi-primary-600: #ea580c;
-  --loomi-primary-700: #c2410c;
-  --loomi-primary-800: #9a3412;
-  --loomi-primary-900: #7c2d12;
-  --loomi-primary-950: #431407;
-  border-color: rgb(254 215 170);
-  background: rgb(255 247 237 / 0.6);
-}
-
-.dark .theme-card-brand {
-  border-color: rgb(154 52 18 / 0.5);
-  background: rgb(67 20 7 / 0.3);
-}
-
-.stats-banner {
-  background: linear-gradient(120deg, rgb(79 70 229), rgb(124 58 237));
-}
-
-.cta-band {
-  background: rgb(2 6 23);
-}
-
-.cta-install-card {
-  border-radius: 14px;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  background: rgb(255 255 255 / 0.04);
-  padding: 1.25rem;
+@media (min-width: 48rem) {
+  .home-path-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .pm-tab {
@@ -521,13 +292,27 @@
 .demo-band {
   background:
     linear-gradient(180deg, rgb(248 250 252), rgb(255 255 255) 42%),
-    conic-gradient(from 180deg at 14% 12%, rgb(37 99 235 / 0.12), transparent 24%, rgb(22 163 74 / 0.1), transparent 48%, rgb(219 39 119 / 0.08));
+    conic-gradient(
+      from 180deg at 14% 12%,
+      rgb(37 99 235 / 0.12),
+      transparent 24%,
+      rgb(22 163 74 / 0.1),
+      transparent 48%,
+      rgb(219 39 119 / 0.08)
+    );
 }
 
 .dark .demo-band {
   background:
     linear-gradient(180deg, rgb(2 6 23), rgb(3 7 18) 42%),
-    conic-gradient(from 180deg at 14% 12%, rgb(59 130 246 / 0.1), transparent 24%, rgb(34 197 94 / 0.08), transparent 48%, rgb(244 114 182 / 0.06));
+    conic-gradient(
+      from 180deg at 14% 12%,
+      rgb(59 130 246 / 0.1),
+      transparent 24%,
+      rgb(34 197 94 / 0.08),
+      transparent 48%,
+      rgb(244 114 182 / 0.06)
+    );
 }
 
 .demo-card {
@@ -1195,422 +980,30 @@
 .proof-band {
   background:
     linear-gradient(180deg, rgb(248 250 252), rgb(255 255 255) 44%),
-    linear-gradient(120deg, rgb(37 99 235 / 0.08), transparent 36%, rgb(16 185 129 / 0.07) 70%, transparent);
+    linear-gradient(
+      120deg,
+      rgb(37 99 235 / 0.08),
+      transparent 36%,
+      rgb(16 185 129 / 0.07) 70%,
+      transparent
+    );
 }
 
 .dark .proof-band {
   background:
     linear-gradient(180deg, rgb(2 6 23), rgb(3 7 18) 44%),
-    linear-gradient(120deg, rgb(59 130 246 / 0.08), transparent 36%, rgb(16 185 129 / 0.06) 70%, transparent);
-}
-
-.proof-shell {
-  overflow: hidden;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 18px;
-  background: rgb(255 255 255);
-  box-shadow: 0 24px 64px rgb(15 23 42 / 0.11);
-}
-
-.dark .proof-shell {
-  border-color: rgb(30 41 59);
-  background: rgb(3 7 18);
-  box-shadow: 0 30px 90px rgb(0 0 0 / 0.42);
-}
-
-.proof-window-bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1rem;
-  border-bottom: 1px solid rgb(226 232 240);
-  background: rgb(255 255 255 / 0.9);
-  padding: 0.65rem 1rem;
-}
-
-.dark .proof-window-bar {
-  border-bottom-color: rgb(30 41 59);
-  background: rgb(15 23 42 / 0.78);
-}
-
-.proof-window-dots {
-  display: flex;
-  gap: 0.45rem;
-}
-
-.proof-window-dots span {
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 999px;
-  background: rgb(148 163 184);
-}
-
-.proof-window-dots span:nth-child(1) {
-  background: rgb(244 63 94);
-}
-
-.proof-window-dots span:nth-child(2) {
-  background: rgb(234 179 8);
-}
-
-.proof-window-dots span:nth-child(3) {
-  background: rgb(34 197 94);
-}
-
-.proof-window-title {
-  display: inline-flex;
-  align-items: center;
-  justify-self: center;
-  gap: 0.45rem;
-  color: rgb(71 85 105);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.dark .proof-window-title {
-  color: rgb(203 213 225);
-}
-
-.proof-window-bar loomi-tag {
-  justify-self: end;
+    linear-gradient(
+      120deg,
+      rgb(59 130 246 / 0.08),
+      transparent 36%,
+      rgb(16 185 129 / 0.06) 70%,
+      transparent
+    );
 }
 
 .proof-tabs {
   display: block;
   padding: 0.75rem;
-}
-
-.proof-followup { color: rgb(100 116 139); font-size: .82rem; }
-.proof-followup p { margin: 0; }
-.dark .proof-followup { color: rgb(148 163 184); }
-
-.proof-app {
-  display: grid;
-  min-height: 38rem;
-  overflow: hidden;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 12px;
-  background: rgb(248 250 252);
-  color: rgb(15 23 42);
-}
-
-.dark .proof-app {
-  border-color: rgb(30 41 59);
-  background: rgb(2 6 23);
-  color: rgb(226 232 240);
-}
-
-.app-sidebar {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 1rem;
-  border-right: 1px solid rgb(226 232 240);
-  background: rgb(241 245 249);
-  padding: 1rem;
-}
-
-.dark .app-sidebar {
-  border-right-color: rgb(30 41 59);
-  background: rgb(15 23 42);
-}
-
-.app-sidebar-brand {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 0.65rem;
-  color: rgb(15 23 42);
-  font-size: 1rem;
-  font-weight: 800;
-}
-
-.dark .app-sidebar-brand {
-  color: white;
-}
-
-.brand-mark {
-  display: inline-flex;
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-}
-
-.brand-mark loomi-icon {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-.brand-mark--blue {
-  background: rgb(37 99 235 / 0.12);
-  color: rgb(37 99 235);
-}
-
-.app-nav {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.app-nav-item,
-.settings-nav-item,
-.mail-folder {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  cursor: pointer;
-  align-items: center;
-  gap: 0.65rem;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  padding: 0.7rem 0.75rem;
-  color: rgb(51 65 85);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 650;
-  text-align: left;
-}
-
-.app-nav-item:hover,
-.settings-nav-item:hover,
-.mail-folder:hover {
-  background: rgb(226 232 240 / 0.75);
-}
-
-.app-nav-item.active,
-.settings-nav-item.active,
-.mail-folder.active {
-  background: rgb(37 99 235 / 0.1);
-  color: rgb(29 78 216);
-}
-
-.dark .app-nav-item,
-.dark .settings-nav-item,
-.dark .mail-folder {
-  color: rgb(203 213 225);
-}
-
-.dark .app-nav-item:hover,
-.dark .settings-nav-item:hover,
-.dark .mail-folder:hover {
-  background: rgb(51 65 85 / 0.65);
-}
-
-.dark .app-nav-item.active,
-.dark .settings-nav-item.active,
-.dark .mail-folder.active {
-  background: rgb(96 165 250 / 0.14);
-  color: rgb(147 197 253);
-}
-
-.app-nav-item loomi-icon,
-.settings-nav-item loomi-icon,
-.mail-folder loomi-icon {
-  width: 1.05rem;
-  height: 1.05rem;
-  flex: none;
-}
-
-.app-nav-count,
-.mail-folder span {
-  margin-left: auto;
-  border-radius: 999px;
-  background: rgb(226 232 240);
-  padding: 0.05rem 0.45rem;
-  color: rgb(51 65 85);
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-
-.app-sidebar-spacer {
-  flex: 1;
-}
-
-.app-user-menu {
-  display: block;
-  width: 100%;
-}
-
-.app-user-trigger,
-.project-trigger {
-  display: flex;
-  width: 100%;
-  min-width: 0;
-  cursor: pointer;
-  align-items: center;
-  gap: 0.7rem;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 8px;
-  background: rgb(255 255 255 / 0.78);
-  padding: 0.7rem;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-}
-
-.dark .app-user-trigger,
-.dark .project-trigger {
-  border-color: rgb(51 65 85);
-  background: rgb(2 6 23 / 0.55);
-}
-
-.app-user-trigger span,
-.project-trigger span {
-  min-width: 0;
-  flex: 1;
-}
-
-.app-user-trigger strong,
-.project-trigger strong {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 0.86rem;
-}
-
-.app-user-trigger small,
-.project-trigger small {
-  display: block;
-  color: rgb(100 116 139);
-  font-size: 0.74rem;
-}
-
-.app-user-trigger loomi-icon,
-.project-trigger loomi-icon {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-}
-
-.app-main {
-  min-width: 0;
-  overflow: auto;
-  background: rgb(255 255 255);
-}
-
-.dark .app-main {
-  background: rgb(3 7 18);
-}
-
-.app-topbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid rgb(226 232 240);
-  padding: 1rem 1.25rem;
-}
-
-.dark .app-topbar {
-  border-bottom-color: rgb(30 41 59);
-}
-
-.app-topbar h3 {
-  margin: 0.1rem 0 0;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0;
-}
-
-.app-eyebrow {
-  margin: 0;
-  color: rgb(100 116 139);
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.app-topbar-actions {
-  display: flex;
-  min-width: min(100%, 18rem);
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.55rem;
-}
-
-.app-topbar-actions loomi-input {
-  width: min(100%, 18rem);
-}
-
-.icon-button,
-.mail-icon-action,
-.mail-close-detail {
-  display: inline-flex;
-  width: 2.25rem;
-  height: 2.25rem;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 999px;
-  background: rgb(248 250 252);
-  color: rgb(51 65 85);
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.icon-button:hover,
-.mail-icon-action:hover,
-.mail-close-detail:hover {
-  border-color: rgb(191 219 254);
-  background: rgb(239 246 255);
-  color: rgb(29 78 216);
-}
-
-.dark .icon-button,
-.dark .mail-icon-action,
-.dark .mail-close-detail {
-  border-color: rgb(51 65 85);
-  background: rgb(15 23 42);
-  color: rgb(203 213 225);
-}
-
-.icon-button loomi-icon,
-.mail-icon-action loomi-icon,
-.mail-close-detail loomi-icon {
-  width: 1.05rem;
-  height: 1.05rem;
-}
-
-.dashboard-demo {
-  grid-template-columns: 15.5rem minmax(0, 1fr);
-}
-
-.dashboard-workspace {
-  display: contents;
-}
-
-.dash-main {
-  padding-bottom: 1rem;
-}
-
-.dash-panel,
-.kanban-panel,
-.settings-panel {
-  display: block;
-}
-
-.dash-panel[hidden],
-.kanban-panel[hidden],
-.settings-panel[hidden],
-.dashboard-login[hidden] {
-  display: none;
-}
-
-.dash-metric-grid,
-.kanban-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.85rem;
-  padding: 1rem 1.25rem 0;
 }
 
 .metric-card {
@@ -1653,51 +1046,6 @@
   color: rgb(220 38 38) !important;
 }
 
-.dash-content-grid,
-.kanban-dashboard-grid,
-.kanban-lower-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
-  gap: 0.85rem;
-  padding: 1rem 1.25rem 0;
-}
-
-.dash-widget {
-  display: block;
-  min-width: 0;
-}
-
-.dash-widget--wide {
-  min-width: 0;
-}
-
-.source-stack,
-.project-list,
-.settings-toggle-list,
-.profile-stack {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.source-stack div,
-.project-list span {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.source-stack span,
-.source-stack strong {
-  font-size: 0.82rem;
-}
-
-.person-cell,
-.file-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  white-space: nowrap;
-}
-
 .delivery-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1719,52 +1067,6 @@
   font-size: 0.86rem;
 }
 
-.delivery-stops {
-  margin-top: 0.9rem;
-}
-
-.proof-perm-shell {
-  overflow-x: auto;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 12px;
-  background: white;
-}
-
-.dark .proof-perm-shell {
-  border-color: rgb(51 65 85);
-  background: rgb(2 6 23 / 0.4);
-}
-
-.proof-perm-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-}
-
-.proof-perm-table th,
-.proof-perm-table td {
-  border-bottom: 1px solid rgb(226 232 240);
-  padding: 0.6rem 0.9rem;
-  text-align: left;
-}
-
-.dark .proof-perm-table th,
-.dark .proof-perm-table td {
-  border-bottom-color: rgb(30 41 59);
-}
-
-.proof-perm-table thead th {
-  color: rgb(100 116 139);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.proof-perm-table tbody tr:last-child td {
-  border-bottom: none;
-}
-
 .delivery-stops span,
 .activity-list li {
   display: flex;
@@ -1779,339 +1081,10 @@
   color: rgb(37 99 235);
 }
 
-.settings-lite-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
-  padding: 1rem 1.25rem;
-}
-
-.toggle-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 8px;
-  background: rgb(248 250 252);
-  padding: 0.85rem 1rem;
-  font-weight: 700;
-}
-
-.dark .toggle-row {
-  border-color: rgb(30 41 59);
-  background: rgb(15 23 42);
-}
-
-.dashboard-login {
-  display: grid;
-  min-height: 43rem;
-  place-items: center;
-  background:
-    linear-gradient(135deg, rgb(239 246 255), rgb(240 253 250)),
-    rgb(255 255 255);
-  padding: 2rem;
-}
-
-.login-card {
-  display: block;
-  width: min(100%, 24rem);
-  text-align: center;
-}
-
-.login-card loomi-card-content {
-  display: grid;
-  justify-items: center;
-  gap: 0.85rem;
-}
-
-.login-card h3 {
-  margin: 0;
-  font-size: 1.35rem;
-}
-
-.login-card p {
-  margin: -0.35rem 0 0;
-  color: rgb(100 116 139);
-}
-
-.login-card loomi-password,
-.login-card loomi-button {
-  width: 100%;
-}
-
-.mail-demo {
-  grid-template-columns: 15rem minmax(19rem, 0.9fr) minmax(0, 1.5fr);
-  background: rgb(248 250 252);
-}
-
-.mail-sidebar,
-.mail-list-pane,
-.mail-detail-pane {
-  min-width: 0;
-  border-right: 1px solid rgb(226 232 240);
-  background: rgb(248 250 252);
-}
-
-.dark .mail-sidebar,
-.dark .mail-list-pane,
-.dark .mail-detail-pane {
-  border-right-color: rgb(30 41 59);
-  background: rgb(15 23 42);
-}
-
-.mail-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  padding: 1rem;
-}
-
-.mail-compose {
-  display: block;
-  width: 100%;
-}
-
-.mail-folders,
-.mail-labels {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.mail-labels {
-  border-top: 1px solid rgb(226 232 240);
-  padding-top: 1rem;
-}
-
-.mail-labels > span {
-  color: rgb(100 116 139);
-  font-size: 0.76rem;
-  font-weight: 800;
-}
-
-.mail-labels button {
-  display: flex;
-  cursor: pointer;
-  align-items: center;
-  gap: 0.55rem;
-  border: 0;
-  background: transparent;
-  padding: 0.35rem 0.5rem;
-  color: rgb(51 65 85);
-  font: inherit;
-  font-size: 0.85rem;
-}
-
 .dot {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 999px;
-}
-
-.dot-blue {
-  background: rgb(59 130 246);
-}
-
-.dot-orange {
-  background: rgb(245 158 11);
-}
-
-.dot-green {
-  background: rgb(34 197 94);
-}
-
-.dot-red {
-  background: rgb(239 68 68);
-}
-
-.mail-list-pane {
-  padding: 1rem 0.75rem;
-}
-
-.mail-search {
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
-.mail-list {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.mail-list-empty {
-  padding: 2rem 0.5rem;
-}
-
-.mail-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 0.75rem;
-  cursor: pointer;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: transparent;
-  padding: 0.75rem;
-  color: inherit;
-  text-align: left;
-}
-
-.mail-row:hover,
-.mail-row.active {
-  border-color: rgb(226 232 240);
-  background: white;
-  box-shadow: 0 8px 24px rgb(15 23 42 / 0.08);
-}
-
-.mail-row.unread .mail-row-copy strong,
-.mail-row.unread .mail-row-copy > span {
-  font-weight: 850;
-}
-
-.mail-row-copy {
-  min-width: 0;
-}
-
-.mail-row-copy strong,
-.mail-row-copy span,
-.mail-row-copy small {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mail-row-copy span {
-  margin-top: 0.08rem;
-  font-size: 0.86rem;
-}
-
-.mail-row-copy small {
-  margin-top: 0.16rem;
-  color: rgb(100 116 139);
-  font-size: 0.76rem;
-}
-
-.mail-time {
-  align-self: start;
-  color: rgb(71 85 105);
-  font-size: 0.72rem;
-  font-weight: 650;
-}
-
-.mail-unread-dot {
-  position: absolute;
-  top: 1rem;
-  right: 0.45rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-  background: rgb(59 130 246);
-}
-
-.mail-row.is-pinned::after {
-  position: absolute;
-  right: 0.45rem;
-  bottom: 0.55rem;
-  color: rgb(245 158 11);
-  content: "★";
-  font-size: 0.72rem;
-}
-
-.mail-detail-pane {
-  position: relative;
-  overflow: auto;
-  border-right: 0;
-  background: white;
-}
-
-.mail-detail {
-  display: grid;
-  gap: 1rem;
-  padding: 1rem 1.5rem 1.5rem;
-}
-
-.mail-detail[hidden],
-.mail-empty[hidden] {
-  display: none;
-}
-
-.mail-detail-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid rgb(226 232 240);
-  padding-bottom: 0.8rem;
-}
-
-.mail-action-cluster {
-  display: flex;
-  min-width: 0;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.mail-icon-action.ai {
-  color: rgb(124 58 237);
-}
-
-.mail-message-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.mail-message-head h3 {
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.mail-message-head p,
-.mail-message-head span {
-  margin: 0.35rem 0 0;
-  color: rgb(100 116 139);
-  font-size: 0.82rem;
-}
-
-.mail-body {
-  color: rgb(31 41 55);
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
-
-.mail-thread {
-  display: grid;
-  gap: 0.65rem;
-  margin-top: 1rem;
-}
-
-.thread-item,
-.mail-summary {
-  border-radius: 8px;
-  border: 1px solid rgb(226 232 240);
-  background: rgb(248 250 252);
-  padding: 0.8rem;
-}
-
-.mail-summary {
-  border-color: rgb(196 181 253);
-  background: rgb(245 243 255);
-  color: rgb(76 29 149);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.thread-item p {
-  margin: 0.25rem 0 0;
-}
-
-.mail-empty {
-  display: grid;
-  min-height: 100%;
-  place-items: center;
-  padding: 2rem;
 }
 
 .proof-reply-panel {
@@ -2140,706 +1113,7 @@
   color: rgb(71 85 105);
 }
 
-.proof-profile-modal {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.proof-profile-modal h3,
-.proof-profile-modal p {
-  margin: 0;
-}
-
-.proof-profile-modal p,
-.proof-pref-grid span {
-  color: rgb(100 116 139);
-  font-size: 0.85rem;
-}
-
-.proof-modal-save {
-  justify-self: end;
-}
-
-.proof-pref-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1rem;
-  align-items: center;
-}
-
-.kanban-demo {
-  grid-template-columns: 15.5rem minmax(0, 1fr);
-}
-
-.kanban-sidebar {
-  background: linear-gradient(180deg, rgb(55 65 81), rgb(31 41 55));
-  color: white;
-}
-
-.dark .kanban-sidebar {
-  background: linear-gradient(180deg, rgb(31 41 55), rgb(17 24 39));
-}
-
-.kanban-sidebar .app-nav-item,
-.kanban-sidebar .app-user-trigger,
-.kanban-sidebar .project-trigger {
-  color: rgb(243 244 246);
-}
-
-.kanban-sidebar .app-user-trigger,
-.kanban-sidebar .project-trigger,
-.dark .kanban-sidebar .app-user-trigger,
-.dark .kanban-sidebar .project-trigger {
-  border-color: rgb(255 255 255 / 0.18);
-  background: rgb(255 255 255 / 0.08);
-}
-
-.kanban-sidebar .app-user-trigger small,
-.kanban-sidebar .project-trigger small {
-  color: rgb(209 213 219);
-}
-
-.kanban-sidebar .app-nav-item:hover,
-.kanban-sidebar .app-nav-item.active {
-  background: rgb(255 255 255 / 0.12);
-  color: white;
-}
-
-.kanban-sidebar .app-nav-count {
-  background: rgb(255 255 255 / 0.18);
-  color: white;
-}
-
-.kanban-brand {
-  color: white;
-}
-
-.kanban-logo {
-  width: 2rem;
-  height: 2rem;
-  flex: none;
-}
-
-.kanban-project-menu {
-  display: block;
-  margin-bottom: 0.2rem;
-}
-
-.kanban-main {
-  padding-bottom: 1.25rem;
-}
-
-.kanban-task-toolbar,
-.files-toolbar,
-.settings-panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-}
-
-.kanban-task-toolbar h4,
-.settings-panel-head h4 {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.kanban-task-toolbar > div,
-.files-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.kanban-board {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(13rem, 1fr));
-  gap: 0.85rem;
-  overflow-x: auto;
-  padding: 0 1.25rem 1.25rem;
-}
-
-.kanban-column {
-  display: grid;
-  align-content: start;
-  gap: 0.65rem;
-  min-height: 31rem;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 10px;
-  padding: 0.8rem;
-}
-
-.kanban-column.todo {
-  background: rgb(248 250 252);
-}
-
-.kanban-column.progress {
-  background: rgb(255 251 235);
-}
-
-.kanban-column.done {
-  background: rgb(240 253 244);
-}
-
-.kanban-column header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  font-weight: 850;
-}
-
-.kanban-column header span {
-  border-radius: 999px;
-  background: rgb(226 232 240);
-  padding: 0.1rem 0.55rem;
-  font-size: 0.78rem;
-}
-
-.kanban-column loomi-sortable {
-  display: block;
-}
-
-.settings-clean-grid,
-.integration-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.65fr);
-  gap: 0.85rem;
-  padding: 0 1.25rem 1.25rem;
-}
-
-.kanban-calendar-shell {
-  padding: 0 1.25rem 1.25rem;
-}
-
-.kanban-calendar {
-  display: block;
-  height: 37rem;
-}
-
-.kanban-filter-menu {
-  display: inline-block;
-}
-
-.kanban-drawer-body {
-  display: grid;
-  gap: 1rem;
-  padding: 0.25rem 0;
-}
-
-.kanban-drawer-body h4 {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.ktd-meta-grid {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.65rem 1.1rem;
-  align-items: center;
-}
-
-.ktd-label {
-  color: rgb(100 116 139);
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ktd-assignee {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  border: none;
-  background: none;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-}
-
-.ktd-assignee loomi-icon {
-  width: 0.9rem;
-  height: 0.9rem;
-  color: rgb(100 116 139);
-}
-
-.kanban-drawer-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.6rem;
-  margin-top: 0.25rem;
-}
-
-.kanban-assignee-body {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.kam-task {
-  margin: 0;
-  color: rgb(71 85 105);
-  font-size: 0.9rem;
-}
-
-.dark .kam-task {
-  color: rgb(148 163 184);
-}
-
-.kanban-chat-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem;
-  gap: 0.85rem;
-  padding: 0 1.25rem 1.25rem;
-}
-
-.kanban-chat {
-  min-width: 0;
-}
-
-.kanban-chat-inbox {
-  display: grid;
-  gap: 0.6rem;
-  border-bottom: 1px solid rgb(226 232 240);
-  padding: 0.85rem 0.85rem 0.75rem;
-}
-
-.dark .kanban-chat-inbox {
-  border-bottom-color: rgb(30 41 59);
-}
-
-.kanban-chat-inbox-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.95rem;
-}
-
-.kanban-chat-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.kanban-chat-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  cursor: pointer;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 9999px;
-  background: transparent;
-  padding: 0.25rem 0.65rem;
-  color: rgb(71 85 105);
-  font: inherit;
-  font-size: 0.74rem;
-  font-weight: 600;
-}
-
-.kanban-chat-chip span:empty {
-  display: none;
-}
-
-.kanban-chat-chip.active {
-  border-color: rgb(37 99 235);
-  background: rgb(239 246 255);
-  color: rgb(29 78 216);
-}
-
-.dark .kanban-chat-chip {
-  border-color: rgb(51 65 85);
-  color: rgb(148 163 184);
-}
-
-.dark .kanban-chat-chip.active {
-  border-color: rgb(96 165 250);
-  background: rgb(30 58 138 / 0.35);
-  color: rgb(147 197 253);
-}
-
-.kanban-chat-callbar {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.kanban-chat-details {
-  display: grid;
-  align-content: start;
-  gap: 1rem;
-  overflow-y: auto;
-  border: 1px solid rgb(226 232 240);
-  border-radius: 0.75rem;
-  background: white;
-  padding: 1.1rem;
-  max-height: 36rem;
-}
-
-.dark .kanban-chat-details {
-  border-color: rgb(51 65 85);
-  background: rgb(2 6 23 / 0.4);
-}
-
-.kanban-chat-details-head {
-  display: grid;
-  justify-items: center;
-  gap: 0.3rem;
-  text-align: center;
-}
-
-.kanban-chat-details-head span {
-  color: rgb(100 116 139);
-  font-size: 0.8rem;
-}
-
-.kanban-chat-details-section {
-  display: grid;
-  gap: 0.5rem;
-  border-top: 1px solid rgb(226 232 240);
-  padding-top: 0.85rem;
-}
-
-.dark .kanban-chat-details-section {
-  border-top-color: rgb(30 41 59);
-}
-
-.kanban-chat-details-section h5 {
-  margin: 0;
-  color: rgb(100 116 139);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.kanban-chat-details-section dl {
-  display: grid;
-  gap: 0.15rem 0.75rem;
-  margin: 0;
-  font-size: 0.8rem;
-}
-
-.kanban-chat-details-section dt {
-  color: rgb(100 116 139);
-  margin-top: 0.35rem;
-}
-
-.kanban-chat-details-section dd {
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.kanban-chat-shared-row,
-.kanban-chat-option-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  background: none;
-  padding: 0.35rem 0.25rem;
-  color: inherit;
-  font: inherit;
-  font-size: 0.84rem;
-  text-align: left;
-}
-
-.kanban-chat-shared-row:hover,
-.kanban-chat-option-btn:hover {
-  background: rgb(241 245 249);
-}
-
-.dark .kanban-chat-shared-row:hover,
-.dark .kanban-chat-option-btn:hover {
-  background: rgb(30 41 59 / 0.6);
-}
-
-.kanban-chat-shared-row span {
-  margin-left: auto;
-  color: rgb(100 116 139);
-  font-size: 0.78rem;
-}
-
-.kanban-chat-shared-row loomi-icon,
-.kanban-chat-option-btn loomi-icon,
-.kanban-chat-option loomi-icon {
-  width: 1rem;
-  height: 1rem;
-  color: rgb(100 116 139);
-}
-
-.kanban-chat-option {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.25rem;
-  font-size: 0.84rem;
-}
-
-.kanban-chat-option loomi-toggle {
-  margin-left: auto;
-}
-
-.kanban-chat-option-btn.destructive {
-  color: rgb(220 38 38);
-}
-
-.kanban-chat-option-btn.destructive loomi-icon {
-  color: rgb(220 38 38);
-}
-
-.files-toolbar {
-  justify-content: flex-end;
-  padding-bottom: 1rem;
-}
-
-.files-toolbar loomi-input {
-  margin-right: auto;
-  width: min(100%, 24rem);
-}
-
-.kanban-panel > loomi-table {
-  display: block;
-  padding: 0 1.25rem 1.25rem;
-}
-
-.settings-demo {
-  grid-template-columns: 16rem minmax(0, 1fr);
-}
-
-.settings-side {
-  overflow: auto;
-  border-right: 1px solid rgb(226 232 240);
-  background: rgb(248 250 252);
-  padding: 1rem;
-}
-
-.dark .settings-side {
-  border-right-color: rgb(30 41 59);
-  background: rgb(15 23 42);
-}
-
-.settings-side-title {
-  margin-bottom: 1rem;
-  font-size: 0.82rem;
-  font-weight: 850;
-}
-
-.settings-nav {
-  display: grid;
-  gap: 0.3rem;
-}
-
-.settings-main {
-  min-width: 0;
-  overflow: auto;
-  background: white;
-}
-
-.settings-panel-head {
-  align-items: flex-start;
-}
-
-.settings-panel-head p {
-  margin: 0.25rem 0 0;
-  color: rgb(100 116 139);
-  font-size: 0.86rem;
-}
-
-.settings-clean-grid--equal,
-.integration-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  padding-top: 0;
-}
-
-.settings-section-card,
-.settings-logo-card,
-.integration-card {
-  display: block;
-  min-width: 0;
-}
-
-.settings-section-card--wide {
-  min-width: 0;
-}
-
-.settings-form-grid {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.settings-form-grid--compact {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.workspace-logo-preview {
-  display: grid;
-  width: 7rem;
-  height: 7rem;
-  place-items: center;
-  border-radius: 12px;
-  background: rgb(220 252 231);
-  color: rgb(5 150 105);
-}
-
-.workspace-logo-preview loomi-icon {
-  width: 3rem;
-  height: 3rem;
-}
-
-.settings-logo-card loomi-card-content {
-  display: grid;
-  justify-items: center;
-  gap: 0.8rem;
-  text-align: center;
-}
-
-.settings-logo-card small {
-  color: rgb(100 116 139);
-}
-
-.settings-toggle-list label,
-.automation-rule {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid rgb(226 232 240);
-  padding: 0.55rem 0;
-}
-
-.settings-toggle-list label:last-child,
-.automation-rule:last-child {
-  border-bottom: 0;
-}
-
-.integration-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.integration-card loomi-card-content {
-  display: grid;
-  gap: 0.45rem;
-}
-
-.integration-card loomi-icon {
-  width: 1.4rem;
-  height: 1.4rem;
-  color: rgb(37 99 235);
-}
-
-.automation-rule {
-  justify-content: flex-start;
-}
-
-.automation-rule span {
-  flex: 1;
-}
-
-.automation-rule small {
-  display: block;
-  color: rgb(100 116 139);
-}
-
-.billing-price {
-  font-size: 2rem;
-  font-weight: 850;
-}
-
-.billing-price span {
-  color: rgb(100 116 139);
-  font-size: 0.9rem;
-  font-weight: 650;
-}
-
-.proof-toast {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 2147481000;
-  max-width: min(24rem, calc(100% - 2rem));
-  border-radius: 8px;
-  background: rgb(15 23 42);
-  color: white;
-  padding: 0.85rem 1rem;
-  box-shadow: 0 18px 45px rgb(15 23 42 / 0.28);
-  font-size: 0.88rem;
-  font-weight: 750;
-}
-
-.proof-toast.hidden {
-  display: none;
-}
-
-@media (max-width: 1120px) {
-  .dash-metric-grid,
-  .kanban-stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dash-content-grid,
-  .kanban-dashboard-grid,
-  .kanban-lower-grid,
-  .kanban-chat-layout,
-  .settings-clean-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .mail-demo {
-    grid-template-columns: 14rem minmax(17rem, 0.9fr) minmax(23rem, 1.3fr);
-    overflow-x: auto;
-  }
-}
-
 @media (max-width: 840px) {
-  .proof-window-bar {
-    grid-template-columns: 1fr;
-  }
-
-  .proof-window-title,
-  .proof-window-bar loomi-tag {
-    justify-self: start;
-  }
-
-  .dashboard-demo,
-  .kanban-demo,
-  .settings-demo,
-  .mail-demo {
-    grid-template-columns: 1fr;
-  }
-
-  .app-sidebar,
-  .settings-side,
-  .mail-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid rgb(226 232 240);
-  }
-
-  .app-nav,
-  .settings-nav,
-  .mail-folders {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .app-sidebar-spacer {
-    display: none;
-  }
-
-  .mail-list-pane,
-  .mail-detail-pane {
-    border-right: 0;
-    border-bottom: 1px solid rgb(226 232 240);
-  }
-
   .settings-form-grid--compact,
   .settings-clean-grid--equal,
   .integration-grid,
@@ -2847,41 +1121,11 @@
   .settings-lite-grid {
     grid-template-columns: 1fr;
   }
-
-  .kanban-board {
-    grid-template-columns: repeat(3, minmax(13rem, 17rem));
-  }
 }
 
 @media (max-width: 560px) {
   .proof-tabs {
     padding: 0.75rem;
-  }
-
-  .dash-metric-grid,
-  .kanban-stat-grid,
-  .app-nav,
-  .settings-nav,
-  .mail-folders {
-    grid-template-columns: 1fr;
-  }
-
-  .app-topbar-actions,
-  .app-topbar-actions loomi-input,
-  .files-toolbar loomi-input {
-    width: 100%;
-  }
-
-  .mail-row {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .mail-time {
-    grid-column: 2;
-  }
-
-  .mail-message-head {
-    display: grid;
   }
 }
 
@@ -2995,12 +1239,20 @@
   margin-top: 1.75rem;
   border-radius: 0.85rem;
   border: 1px solid rgb(37 99 235 / 0.15);
-  background: linear-gradient(180deg, rgb(37 99 235 / 0.06), rgb(37 99 235 / 0.02));
+  background: linear-gradient(
+    180deg,
+    rgb(37 99 235 / 0.06),
+    rgb(37 99 235 / 0.02)
+  );
   padding: 1rem;
 }
 .dark .promo-card {
   border-color: rgb(96 165 250 / 0.2);
-  background: linear-gradient(180deg, rgb(96 165 250 / 0.1), rgb(96 165 250 / 0.03));
+  background: linear-gradient(
+    180deg,
+    rgb(96 165 250 / 0.1),
+    rgb(96 165 250 / 0.03)
+  );
 }
 .promo-card-icon {
   display: inline-flex;
@@ -3101,4 +1353,1527 @@
 }
 .dark .no-results {
   color: rgb(148 163 184);
+}
+
+/* ================= Homepage (index.astro), prefixed hx- ================= */
+
+/* ---------- Shared ---------- */
+
+.hx-section {
+  @apply border-t border-gray-100 py-24 dark:border-gray-900;
+}
+
+.hx-section-tint {
+  @apply bg-gray-50/70 dark:bg-gray-900/30;
+}
+
+.hx-kicker {
+  @apply text-sm font-semibold uppercase tracking-[0.16em] text-primary-600 dark:text-primary-400;
+}
+
+.hx-h2 {
+  @apply mt-3 text-3xl font-bold tracking-tight text-balance text-gray-950 sm:text-4xl dark:text-white;
+}
+
+.hx-muted {
+  @apply text-gray-500 dark:text-gray-400;
+}
+
+.hx-link {
+  @apply inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300;
+}
+
+.hx-link loomi-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 150ms ease;
+}
+
+.hx-link:hover loomi-icon {
+  transform: translateX(2px);
+}
+
+.hx-copy {
+  @apply inline-flex shrink-0 cursor-pointer rounded-md p-1.5 text-gray-400 hover:bg-gray-900/5 hover:text-gray-700 dark:hover:bg-white/10 dark:hover:text-white;
+}
+
+.hx-copy-dark {
+  @apply hover:bg-white/10 hover:text-white;
+}
+
+:where(
+  .hx-swatch,
+  .hx-segment button,
+  .hx-mode,
+  .hx-code-tabs button,
+  .hx-copy,
+  .pm-tab
+):focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* ---------- Hero ---------- */
+
+.hx-hero {
+  @apply relative overflow-hidden;
+  background:
+    radial-gradient(
+      60rem 30rem at 85% -10%,
+      rgb(37 99 235 / 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 26rem at -5% 20%,
+      rgb(14 165 233 / 0.1),
+      transparent 70%
+    );
+}
+
+.dark .hx-hero {
+  background:
+    radial-gradient(
+      60rem 30rem at 85% -10%,
+      rgb(59 130 246 / 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 26rem at -5% 20%,
+      rgb(14 165 233 / 0.1),
+      transparent 70%
+    );
+}
+
+.hx-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(
+    ellipse 70% 60% at 50% 30%,
+    black 30%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+.dark .hx-hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+}
+
+.hx-release-pill {
+  @apply inline-flex items-center gap-2.5 rounded-full border border-gray-200 bg-white/80 py-1 pl-1 pr-3 text-sm font-medium text-gray-700 shadow-sm backdrop-blur transition hover:border-primary-300 hover:text-gray-950 dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-300 dark:hover:border-primary-700 dark:hover:text-white;
+}
+
+.hx-release-tag {
+  @apply rounded-full bg-primary-600 px-2.5 py-0.5 text-xs font-semibold text-white;
+}
+
+.hx-hero-title {
+  @apply mt-7 text-5xl font-bold leading-[1.04] tracking-tight text-balance text-gray-950 sm:text-6xl lg:text-[3.6rem] xl:text-[4rem] dark:text-white;
+}
+
+.hx-hero-accent {
+  background: linear-gradient(100deg, #4f46e5, #2563eb 45%, #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .hx-hero-accent {
+  background-image: linear-gradient(100deg, #a5b4fc, #60a5fa 45%, #38bdf8);
+}
+
+.hx-install-line {
+  @apply inline-flex max-w-full items-center gap-3 rounded-xl border border-gray-200 bg-white/70 py-2 pl-4 pr-2 font-mono text-sm text-gray-800 backdrop-blur dark:border-gray-800 dark:bg-gray-900/70 dark:text-gray-200;
+}
+
+.hx-install-line code {
+  @apply min-w-0 overflow-x-auto whitespace-nowrap;
+}
+
+/* Theme studio */
+
+.hx-studio {
+  @apply relative;
+}
+
+.hx-studio::before {
+  content: "";
+  position: absolute;
+  inset: 8% -4% -6% 6%;
+  border-radius: 2rem;
+  background: linear-gradient(
+    135deg,
+    rgb(37 99 235 / 0.22),
+    rgb(14 165 233 / 0.12) 50%,
+    rgb(99 102 241 / 0.2)
+  );
+  filter: blur(40px);
+  z-index: 0;
+}
+
+.hx-studio > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hx-studio-bar {
+  @apply mb-3 flex flex-wrap items-center gap-3 rounded-2xl border border-gray-200 bg-white/85 p-2 shadow-sm backdrop-blur dark:border-gray-800 dark:bg-gray-900/80;
+}
+
+.hx-studio-controls {
+  @apply flex items-center gap-1.5 pl-1;
+}
+
+.hx-swatch {
+  @apply h-6 w-6 cursor-pointer rounded-full border-2 border-white shadow-sm transition dark:border-gray-900;
+  background: var(--swatch);
+}
+
+.hx-swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--swatch),
+    0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+.hx-swatch-indigo {
+  --swatch: #4f46e5;
+}
+.hx-swatch-violet {
+  --swatch: #7c3aed;
+}
+.hx-swatch-emerald {
+  --swatch: #059669;
+}
+.hx-swatch-orange {
+  --swatch: #ea580c;
+}
+.hx-swatch-rose {
+  --swatch: #e11d48;
+}
+
+.hx-segment {
+  @apply ml-auto inline-flex rounded-lg bg-gray-100 p-0.5 text-xs font-medium dark:bg-gray-800;
+}
+
+.hx-segment button {
+  @apply cursor-pointer rounded-md px-2.5 py-1 text-gray-600 transition dark:text-gray-400;
+}
+
+.hx-segment button[aria-pressed="true"] {
+  @apply bg-white text-gray-950 shadow-sm dark:bg-gray-950 dark:text-white;
+}
+
+.hx-mode {
+  @apply inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800;
+}
+
+.hx-studio-stage {
+  @apply rounded-3xl border border-gray-200 bg-white p-2 shadow-xl shadow-gray-900/5 transition-colors;
+}
+
+.dark .hx-studio-stage {
+  @apply border-gray-800 bg-gray-900 text-gray-100 shadow-black/30;
+}
+
+.hx-studio-card {
+  @apply rounded-[1.25rem] border border-gray-100 bg-white p-6 text-gray-900;
+}
+
+.dark .hx-studio-stage .hx-studio-card {
+  /* gray-800: the dark surface the components draw their floating labels on. */
+  @apply border-gray-700 bg-gray-800 text-gray-100;
+}
+
+.hx-studio-eyebrow {
+  @apply text-xs font-semibold uppercase tracking-wider text-gray-400;
+}
+
+.hx-studio-heading {
+  @apply mt-1 text-xl font-bold tracking-tight;
+}
+
+.hx-studio-row {
+  @apply flex items-center justify-between gap-4 rounded-xl border border-gray-100 px-4 py-3;
+}
+
+.dark .hx-studio-stage .hx-studio-row {
+  @apply border-gray-700;
+}
+
+.hx-studio-caption {
+  @apply mt-4 text-center text-xs text-gray-500 dark:text-gray-400;
+}
+
+/* Brand ramps the swatches switch between, scoped to the stage. */
+.hx-studio-stage[data-brand="violet"] {
+  --loomi-primary-50: #f5f3ff;
+  --loomi-primary-100: #ede9fe;
+  --loomi-primary-200: #ddd6fe;
+  --loomi-primary-300: #c4b5fd;
+  --loomi-primary-400: #a78bfa;
+  --loomi-primary-500: #8b5cf6;
+  --loomi-primary-600: #7c3aed;
+  --loomi-primary-700: #6d28d9;
+  --loomi-primary-800: #5b21b6;
+  --loomi-primary-900: #4c1d95;
+  --loomi-primary-950: #2e1065;
+}
+
+.hx-studio-stage[data-brand="emerald"] {
+  --loomi-primary-50: #ecfdf5;
+  --loomi-primary-100: #d1fae5;
+  --loomi-primary-200: #a7f3d0;
+  --loomi-primary-300: #6ee7b7;
+  --loomi-primary-400: #34d399;
+  --loomi-primary-500: #10b981;
+  --loomi-primary-600: #059669;
+  --loomi-primary-700: #047857;
+  --loomi-primary-800: #065f46;
+  --loomi-primary-900: #064e3b;
+  --loomi-primary-950: #022c22;
+}
+
+.hx-studio-stage[data-brand="orange"] {
+  --loomi-primary-50: #fff7ed;
+  --loomi-primary-100: #ffedd5;
+  --loomi-primary-200: #fed7aa;
+  --loomi-primary-300: #fdba74;
+  --loomi-primary-400: #fb923c;
+  --loomi-primary-500: #f97316;
+  --loomi-primary-600: #ea580c;
+  --loomi-primary-700: #c2410c;
+  --loomi-primary-800: #9a3412;
+  --loomi-primary-900: #7c2d12;
+  --loomi-primary-950: #431407;
+}
+
+.hx-studio-stage[data-brand="rose"] {
+  --loomi-primary-50: #fff1f2;
+  --loomi-primary-100: #ffe4e6;
+  --loomi-primary-200: #fecdd3;
+  --loomi-primary-300: #fda4af;
+  --loomi-primary-400: #fb7185;
+  --loomi-primary-500: #f43f5e;
+  --loomi-primary-600: #e11d48;
+  --loomi-primary-700: #be123c;
+  --loomi-primary-800: #9f1239;
+  --loomi-primary-900: #881337;
+  --loomi-primary-950: #4c0519;
+}
+
+.hx-radius-sharp {
+  --loomi-control-radius: 0.125rem;
+}
+.hx-radius-soft {
+  --loomi-control-radius: 0.5rem;
+}
+.hx-radius-round {
+  --loomi-control-radius: 1.25rem;
+}
+
+.hx-radius-sharp .hx-studio-card,
+.hx-radius-sharp .hx-studio-row {
+  border-radius: 0.25rem;
+}
+.hx-radius-round .hx-studio-card {
+  border-radius: 1.75rem;
+}
+.hx-radius-round .hx-studio-row {
+  border-radius: 1.25rem;
+}
+
+/* ---------- Facts strip ---------- */
+
+.hx-facts {
+  @apply border-y border-gray-100 bg-white dark:border-gray-900 dark:bg-gray-950;
+}
+
+.hx-fact {
+  @apply flex flex-col items-center gap-1 px-4 py-8 text-center;
+}
+
+.hx-fact strong {
+  @apply text-3xl font-bold tracking-tight text-gray-950 dark:text-white;
+}
+
+.hx-fact span {
+  @apply text-sm text-gray-500 dark:text-gray-400;
+}
+
+/* ---------- Framework code window ---------- */
+
+.hx-check {
+  @apply flex items-center gap-2.5;
+}
+
+.hx-check loomi-icon {
+  @apply shrink-0 text-primary-600 dark:text-primary-400;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.hx-code-window {
+  @apply overflow-hidden rounded-2xl border border-gray-800 bg-gray-950 shadow-2xl shadow-gray-900/20;
+}
+
+.hx-code-tabs {
+  @apply flex gap-1 overflow-x-auto border-b border-white/10 px-3 pt-3;
+}
+
+.hx-code-tabs button {
+  @apply -mb-px cursor-pointer whitespace-nowrap rounded-t-lg border-b-2 border-transparent px-3.5 py-2 text-sm font-medium text-gray-400 transition hover:text-gray-200;
+}
+
+.hx-code-tabs button[aria-selected="true"] {
+  @apply border-primary-400 text-white;
+}
+
+/* The window is dark in both modes (it carries the `dark` class), and draws the frame, so the
+ * code block inside drops its own. */
+.hx-code-panel loomi-code-block {
+  --loomi-code-bg: transparent;
+  --loomi-code-font-size: 0.8125rem;
+  --loomi-code-line-number: var(--color-gray-500);
+  --loomi-panel-radius: 0;
+  border: 0;
+}
+
+.hx-code-panel loomi-code-block::part(header) {
+  background: transparent;
+}
+
+.hx-code-panel loomi-code-block::part(code) {
+  min-height: 15rem;
+}
+
+/* Until the component loads, its text shows as ordinary preformatted code. */
+.hx-code-panel loomi-code-block:not(:defined) {
+  @apply block min-h-[17.5rem] overflow-x-auto whitespace-pre px-4 pt-14 font-mono text-[0.8125rem] leading-[1.6] text-gray-200;
+}
+
+.hx-code-result {
+  @apply flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-white/[0.03] px-5 py-4;
+}
+
+.hx-code-result-label {
+  @apply text-xs font-medium uppercase tracking-wider text-gray-500;
+}
+
+/* ---------- Bento gallery ---------- */
+
+.hx-bento {
+  display: grid;
+  grid-auto-flow: row dense;
+  gap: 1rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .hx-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hx-tile-wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hx-bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hx-tile-tall {
+    grid-row: span 2;
+  }
+}
+
+.hx-tile {
+  @apply flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition hover:border-gray-300 hover:shadow-lg hover:shadow-gray-900/5 dark:border-gray-800 dark:bg-gray-950 dark:hover:border-gray-700;
+}
+
+.hx-tile header {
+  @apply flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3 text-xs dark:border-gray-900;
+}
+
+.hx-tile header span {
+  @apply font-medium uppercase tracking-wider text-gray-400;
+}
+
+.hx-tile header a {
+  @apply inline-flex items-center gap-1.5 font-semibold text-gray-900 hover:text-primary-600 dark:text-gray-100 dark:hover:text-primary-400;
+}
+
+.hx-tile header em {
+  @apply rounded-full bg-primary-50 px-1.5 py-px text-[0.65rem] font-semibold not-italic text-primary-700 dark:bg-primary-950 dark:text-primary-300;
+}
+
+.hx-tile-body {
+  @apply flex-1 p-5;
+}
+
+.hx-tile-center {
+  @apply flex min-h-[9.5rem] flex-col items-center justify-center gap-3 text-center;
+}
+
+.hx-chat {
+  @apply flex flex-col justify-center gap-3;
+}
+
+.hx-nav-frame {
+  @apply overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800;
+}
+
+/* Tailwind preflight's `a { color: inherit }` outranks the navbar's ::slotted() link colour,
+ * and its current-link tint has no dark variant yet, so set both for this tile. */
+.hx-nav-frame loomi-navbar a[aria-current="page"] {
+  color: #4338ca;
+}
+
+.dark .hx-nav-frame loomi-navbar a[aria-current="page"] {
+  background: rgb(99 102 241 / 0.18);
+  color: #c7d2fe;
+}
+
+.hx-categories {
+  @apply flex flex-wrap justify-center gap-2;
+}
+
+.hx-category {
+  @apply inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white py-1.5 pl-3 pr-1.5 text-sm font-medium text-gray-700 transition hover:border-primary-300 hover:text-gray-950 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300 dark:hover:border-primary-700 dark:hover:text-white;
+}
+
+.hx-category loomi-icon {
+  @apply text-gray-400;
+  width: 1rem;
+  height: 1rem;
+}
+
+.hx-count {
+  @apply rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600 dark:bg-gray-800 dark:text-gray-400;
+}
+
+/* ---------- Capabilities ---------- */
+
+.hx-cap-grid {
+  @apply grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-3 dark:border-gray-800 dark:bg-gray-800;
+}
+
+.hx-cap {
+  @apply block bg-white p-7 transition hover:bg-gray-50 dark:bg-gray-950 dark:hover:bg-gray-900;
+}
+
+.hx-cap-icon {
+  @apply inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-600 dark:bg-primary-950 dark:text-primary-400;
+}
+
+.hx-cap-icon loomi-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.hx-cap h3 {
+  @apply mt-5 font-semibold text-gray-950 dark:text-white;
+}
+
+.hx-cap p {
+  @apply mt-2 text-sm leading-6 text-gray-600 dark:text-gray-400;
+}
+
+/* ---------- Open source / Pro ---------- */
+
+.hx-paths {
+  @apply grid gap-5 md:grid-cols-2;
+}
+
+.hx-path {
+  @apply flex flex-col items-start rounded-3xl border border-gray-200 bg-white p-8 sm:p-10 dark:border-gray-800 dark:bg-gray-950;
+}
+
+.hx-path h3 {
+  @apply mt-3 text-2xl font-bold tracking-tight text-gray-950 dark:text-white;
+}
+
+.hx-path p {
+  @apply mb-8 mt-3 flex-1 text-gray-600 dark:text-gray-400;
+}
+
+.hx-path-label {
+  @apply text-xs font-semibold uppercase tracking-[0.16em] text-gray-500;
+}
+
+.hx-path-pro {
+  @apply border-primary-200 dark:border-primary-900;
+  background:
+    radial-gradient(
+      30rem 16rem at 100% 0%,
+      rgb(37 99 235 / 0.1),
+      transparent 70%
+    ),
+    white;
+}
+
+.dark .hx-path-pro {
+  background:
+    radial-gradient(
+      30rem 16rem at 100% 0%,
+      rgb(59 130 246 / 0.16),
+      transparent 70%
+    ),
+    var(--color-gray-950);
+}
+
+.hx-path-pro .hx-path-label {
+  @apply text-primary-600 dark:text-primary-400;
+}
+
+/* ---------- CTA ---------- */
+
+.hx-cta {
+  background:
+    radial-gradient(
+      50rem 24rem at 50% 0%,
+      rgb(37 99 235 / 0.35),
+      transparent 70%
+    ),
+    rgb(2 6 23);
+}
+
+.hx-cta-install {
+  max-width: 34rem;
+}
+
+.hx-cta .pm-tab[aria-pressed="true"] {
+  @apply bg-white/10 text-white;
+}
+
+/* ================= Homepage apps (home-demos/RevenueApp + IssuesApp), prefixed ha- =========
+ * Two small product UIs made from LoomiUI components. Colours come from a handful of local
+ * variables so light and dark mode only swap those. */
+
+.hx-proof {
+  @apply border-t border-gray-100 py-24 dark:border-gray-900;
+  background:
+    radial-gradient(
+      50rem 22rem at 50% 0%,
+      rgb(79 70 229 / 0.08),
+      transparent 70%
+    ),
+    var(--color-white);
+}
+
+.dark .hx-proof {
+  background:
+    radial-gradient(
+      50rem 22rem at 50% 0%,
+      rgb(99 102 241 / 0.14),
+      transparent 70%
+    ),
+    var(--color-gray-950);
+}
+
+.hx-proof-followup p {
+  @apply text-sm text-gray-500 dark:text-gray-400;
+}
+
+.proof-tabs {
+  display: block;
+}
+
+.ha-app,
+.ha-drawer,
+.ha-form {
+  --ha-bg: #f7f7f8;
+  --ha-canvas: #ffffff;
+  --ha-raised: #ffffff;
+  --ha-line: rgb(9 9 11 / 0.08);
+  --ha-ink: #09090b;
+  --ha-ink-2: #52525b;
+  --ha-ink-3: #a1a1aa;
+  --ha-hover: rgb(9 9 11 / 0.04);
+  --ha-accent: #4f46e5;
+}
+
+.dark .ha-app,
+.dark .ha-drawer,
+.dark .ha-form {
+  --ha-bg: #09090b;
+  --ha-canvas: #111113;
+  --ha-raised: #18181b;
+  --ha-line: rgb(255 255 255 / 0.08);
+  --ha-ink: #fafafa;
+  --ha-ink-2: #a1a1aa;
+  --ha-ink-3: #71717a;
+  --ha-hover: rgb(255 255 255 / 0.05);
+  --ha-accent: #a5b4fc;
+}
+
+/* ---------- Shell ---------- */
+
+.ha-app {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  min-height: 42rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--ha-line);
+  border-radius: 1.5rem;
+  background: var(--ha-bg);
+  color: var(--ha-ink);
+  text-align: left;
+  font-size: 0.8125rem;
+  box-shadow:
+    0 40px 80px -32px rgb(24 24 27 / 0.25),
+    0 0 0 6px rgb(255 255 255 / 0.5);
+  /* Fields, cards and menus draw on the canvas, so they blend with the sheet. */
+  --loomi-surface: var(--ha-canvas);
+}
+
+.dark .ha-app {
+  box-shadow:
+    0 40px 80px -32px rgb(0 0 0 / 0.8),
+    0 0 0 6px rgb(255 255 255 / 0.03);
+}
+
+.ha-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--ha-line);
+  border-radius: 1.1rem;
+  background: var(--ha-canvas);
+}
+
+.ha-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ha-crumb {
+  margin: 0;
+  color: var(--ha-ink-3);
+  font-size: 0.75rem;
+}
+
+.ha-crumb span {
+  margin-inline: 0.25rem;
+  opacity: 0.6;
+}
+
+.ha-title {
+  margin: 0.1rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ha-ink);
+}
+
+.ha-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ha-logo {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border-radius: 0.6rem;
+  color: white;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.ha-logo loomi-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.ha-logo--ledger {
+  background: linear-gradient(140deg, #6366f1, #8b5cf6 60%, #ec4899);
+}
+
+.ha-logo--orbit {
+  background: linear-gradient(140deg, #0ea5e9, #6366f1);
+}
+
+/* ---------- Ledger: icon rail ---------- */
+
+.ha-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.35rem;
+}
+
+.ha-rail-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+}
+
+.ha-rail-btn {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 0;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: var(--ha-ink-3);
+  cursor: pointer;
+}
+
+.ha-rail-btn loomi-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.ha-rail-btn:hover {
+  background: var(--ha-hover);
+  color: var(--ha-ink);
+}
+
+.ha-rail-btn.is-active {
+  background: var(--ha-canvas);
+  color: var(--ha-accent);
+  box-shadow:
+    0 0 0 1px var(--ha-line),
+    0 1px 2px rgb(0 0 0 / 0.06);
+}
+
+/* ---------- Ledger: KPIs ---------- */
+
+.ha-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--ha-line);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.ha-kpi {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem 0;
+}
+
+.ha-kpi + .ha-kpi {
+  border-left: 1px solid var(--ha-line);
+}
+
+.ha-kpi-label {
+  overflow: hidden;
+  color: var(--ha-ink-2);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ha-kpi-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.ha-kpi-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ha-ink);
+}
+
+.ha-delta {
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.ha-delta.is-good {
+  background: rgb(16 185 129 / 0.12);
+  color: #047857;
+}
+
+.ha-delta.is-bad {
+  background: rgb(244 63 94 / 0.12);
+  color: #be123c;
+}
+
+.dark .ha-delta.is-good {
+  color: #6ee7b7;
+}
+
+.dark .ha-delta.is-bad {
+  color: #fda4af;
+}
+
+.ha-spark {
+  display: block;
+  width: calc(100% + 2rem);
+  height: 2.75rem;
+  margin-inline: -1rem;
+  --ha-spark: #6366f1;
+}
+
+.ha-spark--success {
+  --ha-spark: #10b981;
+}
+
+.ha-spark--cyan {
+  --ha-spark: #06b6d4;
+}
+
+.ha-spark--rose {
+  --ha-spark: #f43f5e;
+}
+
+.ha-spark .line {
+  fill: none;
+  stroke: var(--ha-spark);
+  stroke-width: 1.75;
+}
+
+.ha-spark .fill {
+  fill: color-mix(in srgb, var(--ha-spark) 14%, transparent);
+}
+
+/* ---------- Ledger: panels ---------- */
+
+.ha-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.ha-panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--ha-line);
+  border-radius: 1rem;
+}
+
+.ha-panel--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ha-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ha-panel-head--pad {
+  margin: 0;
+  padding: 1rem 1rem 0.75rem;
+}
+
+.ha-panel-head h4 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ha-ink);
+}
+
+.ha-panel-head p {
+  margin: 0.15rem 0 0;
+  color: var(--ha-ink-3);
+  font-size: 0.75rem;
+}
+
+.ha-legend {
+  display: flex;
+  gap: 0.85rem;
+  color: var(--ha-ink-2);
+  font-size: 0.75rem;
+}
+
+.ha-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ha-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+}
+
+.ha-dot--primary {
+  background: var(--loomi-primary-500, #6366f1);
+}
+
+.ha-dot--success {
+  background: var(--loomi-success-500, #22c55e);
+}
+
+.ha-main-chart {
+  display: block;
+  --loomi-chart-max-height: 13rem;
+}
+
+.ha-donut {
+  display: block;
+  --loomi-chart-max-height: 12rem;
+}
+
+.ha-search {
+  width: 13rem;
+}
+
+/* ---------- Ledger: table ---------- */
+
+.ha-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.ha-table th {
+  padding: 0.5rem 1rem;
+  border-block: 1px solid var(--ha-line);
+  background: var(--ha-bg);
+  color: var(--ha-ink-3);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.ha-table td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--ha-line);
+  color: var(--ha-ink-2);
+  vertical-align: middle;
+}
+
+.ha-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ha-table tbody tr {
+  cursor: pointer;
+  outline: none;
+}
+
+.ha-table tbody tr:hover,
+.ha-table tbody tr:focus-visible {
+  background: var(--ha-hover);
+}
+
+.ha-table tbody tr:focus-visible td:first-child {
+  box-shadow: inset 2px 0 0 var(--ha-accent);
+}
+
+.ha-num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ha-table td.ha-num {
+  color: var(--ha-ink);
+  font-weight: 500;
+}
+
+.ha-person {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ha-person strong {
+  display: block;
+  color: var(--ha-ink);
+  font-weight: 500;
+}
+
+.ha-person small {
+  display: block;
+  color: var(--ha-ink-3);
+  font-size: 0.72rem;
+}
+
+.ha-row-end {
+  width: 2rem;
+  color: var(--ha-ink-3);
+}
+
+.ha-row-end loomi-icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* ---------- Orbit: sidebar ---------- */
+
+.ha-side {
+  display: flex;
+  width: 13.5rem;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.75rem 0.6rem;
+}
+
+.ha-side-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-inline: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.ha-new {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--ha-line);
+  border-radius: 0.65rem;
+  background: var(--ha-canvas);
+  color: var(--ha-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.ha-new:hover {
+  border-color: var(--ha-accent);
+}
+
+.ha-new loomi-icon,
+.ha-side-nav loomi-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--ha-ink-3);
+}
+
+.ha-side-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ha-side-nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.6rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--ha-ink-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ha-side-nav button:hover {
+  background: var(--ha-hover);
+  color: var(--ha-ink);
+}
+
+.ha-side-nav button.is-active {
+  background: var(--ha-canvas);
+  color: var(--ha-ink);
+  font-weight: 500;
+  box-shadow:
+    0 0 0 1px var(--ha-line),
+    0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+.ha-side-nav button.is-active loomi-icon {
+  color: var(--ha-accent);
+}
+
+.ha-side-label {
+  margin: 0.85rem 0 0.2rem;
+  padding-inline: 0.6rem;
+  color: var(--ha-ink-3);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ha-count {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 0 0.45rem;
+  background: var(--ha-accent);
+  color: white;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.dark .ha-count {
+  color: #1e1b4b;
+}
+
+.ha-cycle {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ha-line);
+  border-radius: 0.8rem;
+  background: var(--ha-canvas);
+}
+
+.ha-cycle-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ha-ink);
+  font-weight: 500;
+}
+
+.ha-cycle small {
+  color: var(--ha-ink-3);
+  font-size: 0.72rem;
+}
+
+.ha-stack {
+  display: flex;
+}
+
+.ha-stack loomi-avatar + loomi-avatar {
+  margin-left: -0.4rem;
+}
+
+/* ---------- Orbit: board ---------- */
+
+.ha-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.ha-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border-radius: 0.9rem;
+  background: var(--ha-bg);
+}
+
+.ha-col-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.15rem 0.25rem;
+  color: var(--ha-ink);
+  font-weight: 500;
+}
+
+.ha-col-head loomi-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--ha-ink-3);
+}
+
+.ha-col[data-col="doing"] .ha-col-head loomi-icon {
+  color: #f59e0b;
+}
+
+.ha-col[data-col="review"] .ha-col-head loomi-icon {
+  color: #6366f1;
+}
+
+.ha-col[data-col="done"] .ha-col-head loomi-icon {
+  color: #10b981;
+}
+
+.ha-col-count {
+  color: var(--ha-ink-3);
+  font-weight: 400;
+}
+
+.ha-col-list {
+  display: block;
+  min-height: 6rem;
+  flex: 1;
+}
+
+.ha-issue {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--ha-line);
+  border-radius: 0.75rem;
+  background: var(--ha-raised);
+  cursor: grab;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    opacity 0.2s;
+}
+
+.ha-issue:hover,
+.ha-issue:focus-visible {
+  border-color: rgb(99 102 241 / 0.45);
+  outline: none;
+  box-shadow: 0 6px 16px -8px rgb(79 70 229 / 0.35);
+}
+
+.ha-issue.is-dragging {
+  opacity: 0.4;
+}
+
+.ha-col.is-over {
+  box-shadow: inset 0 0 0 1.5px rgb(99 102 241 / 0.5);
+}
+
+.ha-issue.is-dimmed {
+  opacity: 0.3;
+}
+
+.ha-issue-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ha-issue-id {
+  margin: 0;
+  color: var(--ha-ink-3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6875rem;
+}
+
+.ha-issue-title {
+  margin: 0;
+  color: var(--ha-ink);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ha-col[data-col="done"] .ha-issue-title {
+  color: var(--ha-ink-2);
+}
+
+.ha-issue-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ha-prio {
+  display: grid;
+  width: 1.3rem;
+  height: 1.3rem;
+  place-items: center;
+  border: 1px solid var(--ha-line);
+  border-radius: 0.35rem;
+  color: var(--ha-ink-2);
+}
+
+.ha-prio loomi-icon {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.ha-prio--urgent {
+  border-color: transparent;
+  background: #f97316;
+  color: white;
+}
+
+.ha-prio--high {
+  color: #ea580c;
+}
+
+.ha-points {
+  margin-left: auto;
+  color: var(--ha-ink-3);
+  font-size: 0.6875rem;
+}
+
+/* ---------- Drawers and modal ---------- */
+
+.ha-drawer {
+  display: grid;
+  gap: 1rem;
+  color: var(--ha-ink);
+  font-size: 0.875rem;
+}
+
+.ha-drawer-hero {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ha-drawer-hero h4,
+.ha-drawer-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ha-ink);
+}
+
+.ha-drawer-hero p {
+  margin: 0.1rem 0 0;
+  color: var(--ha-ink-3);
+}
+
+.ha-drawer > .ha-issue-id {
+  margin-bottom: -0.75rem;
+}
+
+.ha-facts {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--ha-line);
+  border-radius: 0.75rem;
+}
+
+.ha-facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.8rem;
+}
+
+.ha-facts > div + div {
+  border-top: 1px solid var(--ha-line);
+}
+
+.ha-facts dt {
+  color: var(--ha-ink-3);
+}
+
+.ha-facts dd {
+  margin: 0;
+  color: var(--ha-ink);
+  font-weight: 500;
+}
+
+.ha-drawer-sub {
+  margin: 0.25rem 0 -0.25rem;
+  color: var(--ha-ink-3);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ha-drawer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.ha-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.ha-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1024px) {
+  .ha-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ha-kpi:nth-child(3) {
+    border-left: 0;
+  }
+
+  .ha-kpi:nth-child(n + 3) {
+    border-top: 1px solid var(--ha-line);
+  }
+
+  .ha-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .ha-side {
+    display: none;
+  }
+
+  .ha-app--orbit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .ha-app {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.35rem;
+    border-radius: 1.1rem;
+  }
+
+  .ha-rail {
+    display: none;
+  }
+
+  .ha-main {
+    padding: 1rem;
+  }
+
+  .ha-kpi-row {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .ha-kpi-value {
+    font-size: 1.25rem;
+  }
+
+  .ha-search {
+    width: 100%;
+  }
+
+  .ha-table th:nth-child(2),
+  .ha-table td:nth-child(2),
+  .ha-table th:nth-child(5),
+  .ha-table td:nth-child(5) {
+    display: none;
+  }
+
+  .ha-board {
+    grid-template-columns: repeat(4, 15rem);
+  }
+
+  .ha-form-row {
+    grid-template-columns: 1fr;
+  }
 }

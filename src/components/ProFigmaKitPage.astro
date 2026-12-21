@@ -14,9 +14,9 @@ const workflow = [
 
 const deliverables = [
   { icon: "swatch", title: "12 variable collections", description: "Color, spacing, radius, typography, density, and component tokens for every preset." },
-  { icon: "squares-2x2", title: "Component blueprints", description: "Core and Pro JSON specifications with names and variants that map back to code." },
+  { icon: "squares-2x2", title: "Component library", description: "A Figma file (.fig) to import into your own account, with names and variants that match the code." },
   { icon: "rectangle-stack", title: "Layouts and screens", description: "Auto-layout patterns plus Admin, SaaS, CRM, and Analytics screen specifications." },
-  { icon: "document-text", title: "Library guidance", description: "Documentation, states, text styles, effects, changelog, and library assembly instructions." },
+  { icon: "document-text", title: "Guides", description: "Setup steps, text and effect styles, and a changelog." },
 ];
 ---
 
@@ -44,7 +44,7 @@ const deliverables = [
     <div class="truth-icon"><loomi-icon name="information-circle"></loomi-icon></div>
     <div>
       <h2 id="truth-heading">Know what the importer does</h2>
-      <p>The included offline plugin creates local <strong>Color</strong> and <strong>Size & Style</strong> variable collections. It does not generate finished Figma components or a published <code>.fig</code> team library; the kit includes blueprints and assembly guidance for that work.</p>
+      <p>The included offline plugin creates local <strong>Color</strong> and <strong>Size & Style</strong> variable collections. The components come separately, in the <code>LoomiUI-Pro-Library.fig</code> file. Import it into your own Figma account; it isn't a shared team library, so updates come as a new file.</p>
     </div>
   </section>
 
@@ -90,8 +90,8 @@ const deliverables = [
   </section>
 
   <section class="purchase-panel">
-    <div><p class="section-eyebrow">Included with LoomiUI Pro</p><h2>Start from the same system in design and code</h2><p>Get the generated Figma kit, all theme presets, templates, private packages, and future updates.</p></div>
-    <loomi-button color="primary" tag="a" href={PRO_LICENSING_URL}>View Pro licenses</loomi-button>
+    <div><p class="section-eyebrow">Included with LoomiUI Pro</p><h2>Start from the same system in design and code</h2><p>The Figma library and every theme come with any app you buy, with a year of updates.</p></div>
+    <loomi-button color="primary" tag="a" href={PRO_LICENSING_URL}>See prices</loomi-button>
   </section>
 </ProLandingShell>
 
