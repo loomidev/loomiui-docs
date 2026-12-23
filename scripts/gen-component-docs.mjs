@@ -533,23 +533,6 @@ function withLivePreviews(md, name) {
   });
 }
 
-// Pages whose code samples use <loomi-code-block> instead of Expressive Code.
-const CODE_BLOCK_PAGES = new Set(["button"]);
-
-/** Swap every fenced code sample for a <loomi-code-block> holding the same text. */
-function withCodeBlocks(md) {
-  return md.replace(/^```([\w-]+)\n([\s\S]*?)\n```$/gm, (_match, language, code) => {
-    const text = code
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      // Markdown ends a raw HTML block at the first blank line, so blank lines are
-      // written as character references instead.
-      .replace(/\n(?=[ \t]*\n)/g, "&#10;");
-    return `<div class="docs-code not-content">\n<loomi-code-block language="${language}" line-numbers>${text}</loomi-code-block>\n</div>\n`;
-  });
-}
-
 // Wipe and recreate flat — older versions of this script nested pages under a
 // per-category subdirectory (components/forms/button.md, etc.); clear that out so a
 // stale nested copy never lingers alongside the new flat one.
@@ -581,11 +564,9 @@ for (const name of COMPONENT_NAMES) {
   }
 
   const frontmatter = ["---", `title: ${titleCase(name)}`, `description: "${description}"`, "---", ""].join("\n");
-  const usesCodeBlocks = CODE_BLOCK_PAGES.has(name);
   const previewBody = withLivePreviews(fixLinks(body), name);
-  const finalBody = usesCodeBlocks ? withCodeBlocks(previewBody) : previewBody;
+  const finalBody = previewBody;
   const extraPackages = extraPackagesFor(name, body);
-  if (usesCodeBlocks) extraPackages.push("code-block");
 
   writeFileSync(resolve(DOCS, `${name}.md`), frontmatter + importScript(name, extraPackages) + finalBody);
   written++;

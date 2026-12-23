@@ -335,7 +335,7 @@ loomi-alert > p {
   @apply leading-none;
 }
 
-/* <loomi-code-block> samples (see withCodeBlocks in scripts/gen-component-docs.mjs). */
+/* <loomi-code-block> samples (see src/lib/rehype-code-blocks.mjs). */
 .docs-code {
   margin-block: 1rem;
   --loomi-code-font-size: 0.8125rem;
