@@ -2,6 +2,7 @@
  * Complete apps sold with Pro. `status` is shown to buyers, so only set it to
  * "available" once customers can buy and download the app from the portal:
  * that is what turns on its buy button. `slug` is the product name in the portal.
+ * `demo` is the app's public demo, running on its sample data.
  */
 export const APP_STATUS = {
   available: "Available",
@@ -12,6 +13,7 @@ export const APP_STATUS = {
 export const PRO_APPS = [
   {
     slug: "saas-starter",
+    demo: "https://saas-starter.demo.loomiui.com",
     name: "SaaS Starter",
     icon: "rocket-launch",
     status: "soon",
@@ -20,6 +22,7 @@ export const PRO_APPS = [
   },
   {
     slug: "booking",
+    demo: "https://booking.demo.loomiui.com",
     name: "Booking",
     icon: "calendar-days",
     status: "planned",
@@ -28,6 +31,7 @@ export const PRO_APPS = [
   },
   {
     slug: "help-desk",
+    demo: "https://help-desk.demo.loomiui.com",
     name: "Help desk",
     icon: "lifebuoy",
     status: "planned",
@@ -36,6 +40,7 @@ export const PRO_APPS = [
   },
   {
     slug: "invoicing",
+    demo: "https://invoicing.demo.loomiui.com",
     name: "Invoicing",
     icon: "document-text",
     status: "planned",
@@ -43,6 +48,7 @@ export const PRO_APPS = [
   },
   {
     slug: "crm",
+    demo: "https://crm.demo.loomiui.com",
     name: "CRM",
     icon: "users",
     status: "planned",
