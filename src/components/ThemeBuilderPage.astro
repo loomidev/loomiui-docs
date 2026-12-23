@@ -132,7 +132,7 @@ const lineHeightOptions = [{ label: "Tight · 1.4", value: "1.4" }, { label: "De
             </div>
 
             <h3 class="builder-subtitle">Export</h3>
-            <pre class="export-snippet"><code id="export-code"></code></pre>
+            <loomi-code-block id="export-code" class="export-snippet" language="ts" wrap></loomi-code-block>
           </aside>
 
           <section class="builder-preview-wrap" aria-label="Live theme preview">
@@ -237,6 +237,7 @@ const lineHeightOptions = [{ label: "Tight · 1.4", value: "1.4" }, { label: "De
 
     <script type="module" is:inline>
       import "@loomidev/button";
+      import "@loomidev/code-block";
       import "@loomidev/icon";
       import "@loomidev/input";
       import "@loomidev/tag";
@@ -262,7 +263,7 @@ const lineHeightOptions = [{ label: "Tight · 1.4", value: "1.4" }, { label: "De
       const fontFamilyInput = document.getElementById("font-family") as HTMLInputElement;
       const fontSizeSelect = document.getElementById("font-size-base") as BuilderSelect;
       const lineHeightSelect = document.getElementById("line-height-base") as BuilderSelect;
-      const exportCode = document.getElementById("export-code") as HTMLElement;
+      const exportCode = document.getElementById("export-code") as HTMLElement & { code: string };
       const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>(".mode-btn"));
       const resetButton = document.getElementById("reset-theme") as HTMLButtonElement;
       const copyCssButton = document.getElementById("copy-css") as HTMLButtonElement;
@@ -391,7 +392,7 @@ const lineHeightOptions = [{ label: "Tight · 1.4", value: "1.4" }, { label: "De
         (document.getElementById("radius-md-val") as HTMLElement).textContent = radius.md;
         (document.getElementById("radius-lg-val") as HTMLElement).textContent = radius.lg;
 
-        exportCode.textContent = `import { createTheme, palettes } from "@loomidev-pro/themes";
+        exportCode.code = `import { createTheme, palettes } from "@loomidev-pro/themes";
 
 const brand = createTheme({
   name: "brand",
@@ -766,14 +767,8 @@ const brand = createTheme({
     color: rgb(191 219 254);
   }
   .export-snippet {
-    overflow-x: auto;
-    border-radius: 0.75rem;
-    background: rgb(15 23 42);
-    color: rgb(226 232 240);
-    padding: 0.85rem 1rem;
+    display: block;
     font-size: 0.72rem;
-    line-height: 1.55;
-    white-space: pre-wrap;
   }
   .specimen-stack {
     display: grid;

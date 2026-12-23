@@ -143,8 +143,7 @@ us — for free — exactly the shape this site needed:
 - A **component override system** (`components: { Head, Pagination }` in
   `astro.config.mjs`) that let us swap in LoomiUI's own components without forking
   Starlight
-- `FileTree` for this page's directory diagram, and Expressive Code (see
-  [below](#code-blocks--line-numbers)) for every fenced code block
+- `FileTree` for this page's directory diagram
 
 The alternative seriously considered was **Storybook**, which has first-class web
 component support and would auto-generate prop tables from a
@@ -155,32 +154,20 @@ page) with previews embedded in context — not a component-isolation tool.
 
 ## Code blocks & line numbers
 
-Every fenced code block on this site is rendered by **[Expressive Code](https://expressive-code.com/)**
-(`astro-expressive-code`), which Starlight bundles and configures automatically — it's
-what gives every snippet syntax highlighting, the copy-to-clipboard button, frame/title
-support, and the red/green diff highlighting used in the npm-migration examples below.
+Every fenced code block on this site is rendered by LoomiUI's own
+[`<loomi-code-block>`](/components/code-block/), so the docs show the component exactly
+as you would use it. A small rehype plugin, `src/lib/rehype-code-blocks.mjs`, registered
+in `astro.config.mjs`, turns each fence into the element after Markdown is parsed. That
+covers `.md` and `.mdx` pages alike, including the generated component pages. Astro's
+own highlighting and Starlight's Expressive Code are switched off, because the component
+highlights the code itself.
 
-Line numbers are **not** part of Expressive Code's core — they're the separate
-[`@expressive-code/plugin-line-numbers`](https://expressive-code.com/plugins/line-numbers/)
-plugin, registered in `astro.config.mjs`:
-
-```js
-import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
-
-starlight({
-  expressiveCode: {
-    plugins: [pluginLineNumbers()],
-    defaultProps: { showLineNumbers: true },
-  },
-});
-```
-
-`defaultProps: { showLineNumbers: true }` turns them on for every code block site-wide.
-To opt a single block out, add `showLineNumbers=false` to its fence's meta string:
+Line numbers are on for every block. The fence's meta string can change that, and more:
 
 ````md
-```js showLineNumbers=false
-// no line numbers on this one
+```js title="main.js" {2} showLineNumbers=false
+import "@loomidev/button";
+// line 2 is highlighted, the file name shows in the header, no line numbers
 ```
 ````
 

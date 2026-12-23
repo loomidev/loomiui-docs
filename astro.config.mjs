@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import tailwindcss from "@tailwindcss/vite";
-import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
+import { rehypeCodeBlocks } from "./src/lib/rehype-code-blocks.mjs";
 import { buildImportMap } from "./src/lib/import-map.mjs";
 
 // See src/lib/import-map.mjs — shared with src/pages/index.astro, which sits outside
@@ -15,6 +15,11 @@ export default defineConfig({
     port: Number(process.env.PORT) || 4321,
     strictPort: true,
     allowedHosts: ["loomiui.test"],
+  },
+  markdown: {
+    // Leave fences unhighlighted: <loomi-code-block> highlights them itself.
+    syntaxHighlight: false,
+    rehypePlugins: [rehypeCodeBlocks],
   },
   vite: {
     // Tailwind here styles ONLY this docs site's own marketing chrome (the homepage in
@@ -41,10 +46,8 @@ export default defineConfig({
       },
       favicon: "/favicon.png",
       customCss: ["./src/styles/custom.css"],
-      expressiveCode: {
-        plugins: [pluginLineNumbers()],
-        defaultProps: { showLineNumbers: true },
-      },
+      // Code blocks are LoomiUI's own <loomi-code-block>; see src/lib/rehype-code-blocks.mjs.
+      expressiveCode: false,
       tableOfContents: {
         minHeadingLevel: 2,
         maxHeadingLevel: 4,

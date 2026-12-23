@@ -1107,16 +1107,7 @@ const packagesToImport = [...new Set(playgroundComponents.map((component) => com
             <div id="preview-host" class="playground-preview"></div>
           </div>
 
-          <div class="playground-code-block">
-            <div class="playground-code-header">
-              <span>HTML</span>
-              <button type="button" id="copy-code" class="playground-copy-button" aria-label="Copy HTML">
-                <loomi-icon name="clipboard-document" style="width:1rem;height:1rem"></loomi-icon>
-                <span id="copy-label">Copy</span>
-              </button>
-            </div>
-            <pre><code id="markup-code"></code></pre>
-          </div>
+          <loomi-code-block id="markup-code" class="playground-code" style="display:block;margin-top:1rem" language="html" filename="HTML" show-language="false" line-numbers></loomi-code-block>
         </div>
 
         <div class="playground-side">
@@ -1168,6 +1159,7 @@ const packagesToImport = [...new Set(playgroundComponents.map((component) => com
       const names = ${JSON.stringify(packagesToImport)};
       for (const name of names) { import("@loomidev/" + name); }
       import("@loomidev/button");
+      import("@loomidev/code-block");
       import("@loomidev/icon");
     `} />
 
@@ -1203,10 +1195,8 @@ const packagesToImport = [...new Set(playgroundComponents.map((component) => com
       const docsLink = document.getElementById("docs-link") as HTMLAnchorElement;
       const previewHost = document.getElementById("preview-host") as HTMLElement;
       const controlsHost = document.getElementById("controls") as HTMLElement;
-      const codeEl = document.getElementById("markup-code") as HTMLElement;
+      const codeEl = document.getElementById("markup-code") as HTMLElement & { code: string };
       const resetButton = document.getElementById("reset-props") as HTMLButtonElement;
-      const copyButton = document.getElementById("copy-code") as HTMLButtonElement;
-      const copyLabel = document.getElementById("copy-label") as HTMLElement;
 
       let active = components[0];
       let values: Record<string, string | number | boolean> = { ...active.defaults };
@@ -1223,11 +1213,6 @@ const packagesToImport = [...new Set(playgroundComponents.map((component) => com
       // generated markup in token spans. Values are delimited by `&quot;` — quotes
       // *inside* a value were escaped twice and read `&amp;quot;`, so the non-greedy
       // match can't end early.
-      function highlightMarkup(markup: string) {
-        return escapeHtml(markup)
-          .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="tok-tag">$2</span>')
-          .replace(/([\w-]+)(=)(&quot;.*?&quot;)/g, '<span class="tok-attr">$1</span>$2<span class="tok-str">$3</span>');
-      }
 
       function controlFor(key: string) {
         return active.controls.find((control) => control.key === key);
@@ -1274,7 +1259,7 @@ const packagesToImport = [...new Set(playgroundComponents.map((component) => com
       function renderPreview() {
         const markup = markupForCurrent();
         previewHost.innerHTML = markup;
-        codeEl.innerHTML = highlightMarkup(markup);
+        codeEl.code = markup;
       }
 
       function renderControl(control: Control) {
@@ -1370,15 +1355,6 @@ const packagesToImport = [...new Set(playgroundComponents.map((component) => com
         activate(event.detail.value);
       });
       resetButton.addEventListener("click", () => activate(active.key));
-      copyButton.addEventListener("click", async () => {
-        await navigator.clipboard?.writeText(codeEl.textContent ?? "");
-        copyButton.classList.add("is-copied");
-        copyLabel.textContent = "Copied";
-        window.setTimeout(() => {
-          copyButton.classList.remove("is-copied");
-          copyLabel.textContent = "Copy";
-        }, 1200);
-      });
 
       activate(active.key);
     </script>
