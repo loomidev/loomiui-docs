@@ -25,7 +25,7 @@ export const PRO_APPS = [
     demo: "https://booking.demo.loomiui.com",
     name: "Booking",
     icon: "calendar-days",
-    status: "planned",
+    status: "soon",
     description:
       "Let customers book a time online, and manage the calendar and staff behind it.",
   },
@@ -34,7 +34,7 @@ export const PRO_APPS = [
     demo: "https://help-desk.demo.loomiui.com",
     name: "Help desk",
     icon: "lifebuoy",
-    status: "planned",
+    status: "soon",
     description:
       "Collect customer questions in one shared inbox and answer them as a team.",
   },
@@ -43,7 +43,7 @@ export const PRO_APPS = [
     demo: "https://invoicing.demo.loomiui.com",
     name: "Invoicing",
     icon: "document-text",
-    status: "planned",
+    status: "soon",
     description: "Send invoices, take payments and see who still owes you.",
   },
   {
@@ -51,7 +51,7 @@ export const PRO_APPS = [
     demo: "https://crm.demo.loomiui.com",
     name: "CRM",
     icon: "users",
-    status: "planned",
+    status: "soon",
     description:
       "Keep track of contacts, companies and deals, from first call to signed contract.",
   },

@@ -12,7 +12,7 @@ import { APP_STATUS, PRO_APPS } from "../lib/pro-apps.mjs";
   </div>
   <ul class="apps-grid">
     {PRO_APPS.map((app) => (
-      <li class:list={["app-card", app.status !== "planned" && "is-lead"]}>
+      <li class:list={["app-card", app.status === "available" && "is-lead"]}>
         <div class="app-card-top">
           <span class="app-icon"><loomi-icon name={app.icon}></loomi-icon></span>
           <span class:list={["app-status", `is-${app.status}`]}>{APP_STATUS[app.status as keyof typeof APP_STATUS]}</span>
