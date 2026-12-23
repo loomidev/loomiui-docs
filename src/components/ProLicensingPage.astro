@@ -107,6 +107,7 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
             <div class="app-copy">
               <h3>{app.name}</h3>
               <p>{app.description}</p>
+              {app.demo && <a class="app-demo" href={app.demo} target="_blank" rel="noopener">Try the live demo</a>}
             </div>
             <p class="price"><strong data-solo={PRO_PRICES.solo.app} data-team={PRO_PRICES.team.app}>{PRO_PRICES.solo.app}</strong></p>
             <div class="app-action">
@@ -577,6 +578,20 @@ const salesLeadEndpoint = `${PRO_PORTAL_URL}/api/sales-lead`;
     margin: 0.2rem 0 0;
     font-size: 0.875rem;
     line-height: 1.5;
+  }
+  .app-copy .app-demo {
+    display: inline-block;
+    margin-top: 0.35rem;
+    color: rgb(37 99 235);
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .app-copy .app-demo:hover {
+    text-decoration: underline;
+  }
+  .dark .app-copy .app-demo {
+    color: rgb(147 197 253);
   }
   .app-action {
     grid-column: 2 / -1;

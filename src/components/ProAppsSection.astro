@@ -19,6 +19,7 @@ import { APP_STATUS, PRO_APPS } from "../lib/pro-apps.mjs";
         </div>
         <h3>{app.name}</h3>
         <p>{app.description}</p>
+        {app.demo && <a class="app-demo" href={app.demo} target="_blank" rel="noopener">Try the live demo</a>}
       </li>
     ))}
   </ul>
@@ -43,6 +44,9 @@ import { APP_STATUS, PRO_APPS } from "../lib/pro-apps.mjs";
   .app-card.is-lead h3 { font-size: 1.25rem; }
   .app-card p { max-width: 44rem; margin: .45rem 0 0; color: rgb(75 85 99); font-size: .875rem; line-height: 1.55; }
   .app-card.is-lead p { font-size: 1rem; }
+  .app-demo { display: inline-block; margin-top: .75rem; color: rgb(37 99 235); font-size: .875rem; font-weight: 650; text-decoration: none; }
+  .app-demo:hover { text-decoration: underline; }
+  :global(.dark) .app-demo { color: rgb(147 197 253); }
   :global(.dark) .apps-eyebrow { color: rgb(147 197 253); }
   :global(.dark) .apps-heading > p:last-child, :global(.dark) .app-card p { color: rgb(156 163 175); }
   :global(.dark) .app-card { border-color: rgb(55 65 81); background: rgb(17 24 39); }
